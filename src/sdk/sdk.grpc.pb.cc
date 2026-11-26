@@ -1263,5 +1263,221 @@ StreamEvmOracleServiceV1::Service::~Service() {
 }
 
 
+static const char* StreamIndexAggregatedOBServiceV1_method_names[] = {
+  "/kaikosdk.StreamIndexAggregatedOBServiceV1/Subscribe",
+};
+
+std::unique_ptr< StreamIndexAggregatedOBServiceV1::Stub> StreamIndexAggregatedOBServiceV1::NewStub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options) {
+  (void)options;
+  std::unique_ptr< StreamIndexAggregatedOBServiceV1::Stub> stub(new StreamIndexAggregatedOBServiceV1::Stub(channel, options));
+  return stub;
+}
+
+StreamIndexAggregatedOBServiceV1::Stub::Stub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options)
+  : channel_(channel), rpcmethod_Subscribe_(StreamIndexAggregatedOBServiceV1_method_names[0], options.suffix_for_stats(),::grpc::internal::RpcMethod::SERVER_STREAMING, channel)
+  {}
+
+::grpc::ClientReader< ::kaikosdk::StreamIndexAggregatedOBResponseV1>* StreamIndexAggregatedOBServiceV1::Stub::SubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamIndexAggregatedOBRequestV1& request) {
+  return ::grpc::internal::ClientReaderFactory< ::kaikosdk::StreamIndexAggregatedOBResponseV1>::Create(channel_.get(), rpcmethod_Subscribe_, context, request);
+}
+
+void StreamIndexAggregatedOBServiceV1::Stub::async::Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamIndexAggregatedOBRequestV1* request, ::grpc::ClientReadReactor< ::kaikosdk::StreamIndexAggregatedOBResponseV1>* reactor) {
+  ::grpc::internal::ClientCallbackReaderFactory< ::kaikosdk::StreamIndexAggregatedOBResponseV1>::Create(stub_->channel_.get(), stub_->rpcmethod_Subscribe_, context, request, reactor);
+}
+
+::grpc::ClientAsyncReader< ::kaikosdk::StreamIndexAggregatedOBResponseV1>* StreamIndexAggregatedOBServiceV1::Stub::AsyncSubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamIndexAggregatedOBRequestV1& request, ::grpc::CompletionQueue* cq, void* tag) {
+  return ::grpc::internal::ClientAsyncReaderFactory< ::kaikosdk::StreamIndexAggregatedOBResponseV1>::Create(channel_.get(), cq, rpcmethod_Subscribe_, context, request, true, tag);
+}
+
+::grpc::ClientAsyncReader< ::kaikosdk::StreamIndexAggregatedOBResponseV1>* StreamIndexAggregatedOBServiceV1::Stub::PrepareAsyncSubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamIndexAggregatedOBRequestV1& request, ::grpc::CompletionQueue* cq) {
+  return ::grpc::internal::ClientAsyncReaderFactory< ::kaikosdk::StreamIndexAggregatedOBResponseV1>::Create(channel_.get(), cq, rpcmethod_Subscribe_, context, request, false, nullptr);
+}
+
+StreamIndexAggregatedOBServiceV1::Service::Service() {
+  AddMethod(new ::grpc::internal::RpcServiceMethod(
+      StreamIndexAggregatedOBServiceV1_method_names[0],
+      ::grpc::internal::RpcMethod::SERVER_STREAMING,
+      new ::grpc::internal::ServerStreamingHandler< StreamIndexAggregatedOBServiceV1::Service, ::kaikosdk::StreamIndexAggregatedOBRequestV1, ::kaikosdk::StreamIndexAggregatedOBResponseV1>(
+          [](StreamIndexAggregatedOBServiceV1::Service* service,
+             ::grpc::ServerContext* ctx,
+             const ::kaikosdk::StreamIndexAggregatedOBRequestV1* req,
+             ::grpc::ServerWriter<::kaikosdk::StreamIndexAggregatedOBResponseV1>* writer) {
+               return service->Subscribe(ctx, req, writer);
+             }, this)));
+}
+
+StreamIndexAggregatedOBServiceV1::Service::~Service() {
+}
+
+::grpc::Status StreamIndexAggregatedOBServiceV1::Service::Subscribe(::grpc::ServerContext* context, const ::kaikosdk::StreamIndexAggregatedOBRequestV1* request, ::grpc::ServerWriter< ::kaikosdk::StreamIndexAggregatedOBResponseV1>* writer) {
+  (void) context;
+  (void) request;
+  (void) writer;
+  return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+}
+
+
+static const char* StreamIndexAggregatedOBReplayServiceV1_method_names[] = {
+  "/kaikosdk.StreamIndexAggregatedOBReplayServiceV1/Subscribe",
+};
+
+std::unique_ptr< StreamIndexAggregatedOBReplayServiceV1::Stub> StreamIndexAggregatedOBReplayServiceV1::NewStub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options) {
+  (void)options;
+  std::unique_ptr< StreamIndexAggregatedOBReplayServiceV1::Stub> stub(new StreamIndexAggregatedOBReplayServiceV1::Stub(channel, options));
+  return stub;
+}
+
+StreamIndexAggregatedOBReplayServiceV1::Stub::Stub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options)
+  : channel_(channel), rpcmethod_Subscribe_(StreamIndexAggregatedOBReplayServiceV1_method_names[0], options.suffix_for_stats(),::grpc::internal::RpcMethod::SERVER_STREAMING, channel)
+  {}
+
+::grpc::ClientReader< ::kaikosdk::StreamIndexAggregatedOBResponseV1>* StreamIndexAggregatedOBReplayServiceV1::Stub::SubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamIndexAggregatedOBReplayRequestV1& request) {
+  return ::grpc::internal::ClientReaderFactory< ::kaikosdk::StreamIndexAggregatedOBResponseV1>::Create(channel_.get(), rpcmethod_Subscribe_, context, request);
+}
+
+void StreamIndexAggregatedOBReplayServiceV1::Stub::async::Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamIndexAggregatedOBReplayRequestV1* request, ::grpc::ClientReadReactor< ::kaikosdk::StreamIndexAggregatedOBResponseV1>* reactor) {
+  ::grpc::internal::ClientCallbackReaderFactory< ::kaikosdk::StreamIndexAggregatedOBResponseV1>::Create(stub_->channel_.get(), stub_->rpcmethod_Subscribe_, context, request, reactor);
+}
+
+::grpc::ClientAsyncReader< ::kaikosdk::StreamIndexAggregatedOBResponseV1>* StreamIndexAggregatedOBReplayServiceV1::Stub::AsyncSubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamIndexAggregatedOBReplayRequestV1& request, ::grpc::CompletionQueue* cq, void* tag) {
+  return ::grpc::internal::ClientAsyncReaderFactory< ::kaikosdk::StreamIndexAggregatedOBResponseV1>::Create(channel_.get(), cq, rpcmethod_Subscribe_, context, request, true, tag);
+}
+
+::grpc::ClientAsyncReader< ::kaikosdk::StreamIndexAggregatedOBResponseV1>* StreamIndexAggregatedOBReplayServiceV1::Stub::PrepareAsyncSubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamIndexAggregatedOBReplayRequestV1& request, ::grpc::CompletionQueue* cq) {
+  return ::grpc::internal::ClientAsyncReaderFactory< ::kaikosdk::StreamIndexAggregatedOBResponseV1>::Create(channel_.get(), cq, rpcmethod_Subscribe_, context, request, false, nullptr);
+}
+
+StreamIndexAggregatedOBReplayServiceV1::Service::Service() {
+  AddMethod(new ::grpc::internal::RpcServiceMethod(
+      StreamIndexAggregatedOBReplayServiceV1_method_names[0],
+      ::grpc::internal::RpcMethod::SERVER_STREAMING,
+      new ::grpc::internal::ServerStreamingHandler< StreamIndexAggregatedOBReplayServiceV1::Service, ::kaikosdk::StreamIndexAggregatedOBReplayRequestV1, ::kaikosdk::StreamIndexAggregatedOBResponseV1>(
+          [](StreamIndexAggregatedOBReplayServiceV1::Service* service,
+             ::grpc::ServerContext* ctx,
+             const ::kaikosdk::StreamIndexAggregatedOBReplayRequestV1* req,
+             ::grpc::ServerWriter<::kaikosdk::StreamIndexAggregatedOBResponseV1>* writer) {
+               return service->Subscribe(ctx, req, writer);
+             }, this)));
+}
+
+StreamIndexAggregatedOBReplayServiceV1::Service::~Service() {
+}
+
+::grpc::Status StreamIndexAggregatedOBReplayServiceV1::Service::Subscribe(::grpc::ServerContext* context, const ::kaikosdk::StreamIndexAggregatedOBReplayRequestV1* request, ::grpc::ServerWriter< ::kaikosdk::StreamIndexAggregatedOBResponseV1>* writer) {
+  (void) context;
+  (void) request;
+  (void) writer;
+  return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+}
+
+
+static const char* StreamIndexOBRateServiceV1_method_names[] = {
+  "/kaikosdk.StreamIndexOBRateServiceV1/Subscribe",
+};
+
+std::unique_ptr< StreamIndexOBRateServiceV1::Stub> StreamIndexOBRateServiceV1::NewStub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options) {
+  (void)options;
+  std::unique_ptr< StreamIndexOBRateServiceV1::Stub> stub(new StreamIndexOBRateServiceV1::Stub(channel, options));
+  return stub;
+}
+
+StreamIndexOBRateServiceV1::Stub::Stub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options)
+  : channel_(channel), rpcmethod_Subscribe_(StreamIndexOBRateServiceV1_method_names[0], options.suffix_for_stats(),::grpc::internal::RpcMethod::SERVER_STREAMING, channel)
+  {}
+
+::grpc::ClientReader< ::kaikosdk::StreamIndexOBRateResponseV1>* StreamIndexOBRateServiceV1::Stub::SubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamIndexOBRateRequestV1& request) {
+  return ::grpc::internal::ClientReaderFactory< ::kaikosdk::StreamIndexOBRateResponseV1>::Create(channel_.get(), rpcmethod_Subscribe_, context, request);
+}
+
+void StreamIndexOBRateServiceV1::Stub::async::Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamIndexOBRateRequestV1* request, ::grpc::ClientReadReactor< ::kaikosdk::StreamIndexOBRateResponseV1>* reactor) {
+  ::grpc::internal::ClientCallbackReaderFactory< ::kaikosdk::StreamIndexOBRateResponseV1>::Create(stub_->channel_.get(), stub_->rpcmethod_Subscribe_, context, request, reactor);
+}
+
+::grpc::ClientAsyncReader< ::kaikosdk::StreamIndexOBRateResponseV1>* StreamIndexOBRateServiceV1::Stub::AsyncSubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamIndexOBRateRequestV1& request, ::grpc::CompletionQueue* cq, void* tag) {
+  return ::grpc::internal::ClientAsyncReaderFactory< ::kaikosdk::StreamIndexOBRateResponseV1>::Create(channel_.get(), cq, rpcmethod_Subscribe_, context, request, true, tag);
+}
+
+::grpc::ClientAsyncReader< ::kaikosdk::StreamIndexOBRateResponseV1>* StreamIndexOBRateServiceV1::Stub::PrepareAsyncSubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamIndexOBRateRequestV1& request, ::grpc::CompletionQueue* cq) {
+  return ::grpc::internal::ClientAsyncReaderFactory< ::kaikosdk::StreamIndexOBRateResponseV1>::Create(channel_.get(), cq, rpcmethod_Subscribe_, context, request, false, nullptr);
+}
+
+StreamIndexOBRateServiceV1::Service::Service() {
+  AddMethod(new ::grpc::internal::RpcServiceMethod(
+      StreamIndexOBRateServiceV1_method_names[0],
+      ::grpc::internal::RpcMethod::SERVER_STREAMING,
+      new ::grpc::internal::ServerStreamingHandler< StreamIndexOBRateServiceV1::Service, ::kaikosdk::StreamIndexOBRateRequestV1, ::kaikosdk::StreamIndexOBRateResponseV1>(
+          [](StreamIndexOBRateServiceV1::Service* service,
+             ::grpc::ServerContext* ctx,
+             const ::kaikosdk::StreamIndexOBRateRequestV1* req,
+             ::grpc::ServerWriter<::kaikosdk::StreamIndexOBRateResponseV1>* writer) {
+               return service->Subscribe(ctx, req, writer);
+             }, this)));
+}
+
+StreamIndexOBRateServiceV1::Service::~Service() {
+}
+
+::grpc::Status StreamIndexOBRateServiceV1::Service::Subscribe(::grpc::ServerContext* context, const ::kaikosdk::StreamIndexOBRateRequestV1* request, ::grpc::ServerWriter< ::kaikosdk::StreamIndexOBRateResponseV1>* writer) {
+  (void) context;
+  (void) request;
+  (void) writer;
+  return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+}
+
+
+static const char* StreamIndexOBRateReplayServiceV1_method_names[] = {
+  "/kaikosdk.StreamIndexOBRateReplayServiceV1/Subscribe",
+};
+
+std::unique_ptr< StreamIndexOBRateReplayServiceV1::Stub> StreamIndexOBRateReplayServiceV1::NewStub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options) {
+  (void)options;
+  std::unique_ptr< StreamIndexOBRateReplayServiceV1::Stub> stub(new StreamIndexOBRateReplayServiceV1::Stub(channel, options));
+  return stub;
+}
+
+StreamIndexOBRateReplayServiceV1::Stub::Stub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options)
+  : channel_(channel), rpcmethod_Subscribe_(StreamIndexOBRateReplayServiceV1_method_names[0], options.suffix_for_stats(),::grpc::internal::RpcMethod::SERVER_STREAMING, channel)
+  {}
+
+::grpc::ClientReader< ::kaikosdk::StreamIndexOBRateResponseV1>* StreamIndexOBRateReplayServiceV1::Stub::SubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamIndexOBRateReplayRequestV1& request) {
+  return ::grpc::internal::ClientReaderFactory< ::kaikosdk::StreamIndexOBRateResponseV1>::Create(channel_.get(), rpcmethod_Subscribe_, context, request);
+}
+
+void StreamIndexOBRateReplayServiceV1::Stub::async::Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamIndexOBRateReplayRequestV1* request, ::grpc::ClientReadReactor< ::kaikosdk::StreamIndexOBRateResponseV1>* reactor) {
+  ::grpc::internal::ClientCallbackReaderFactory< ::kaikosdk::StreamIndexOBRateResponseV1>::Create(stub_->channel_.get(), stub_->rpcmethod_Subscribe_, context, request, reactor);
+}
+
+::grpc::ClientAsyncReader< ::kaikosdk::StreamIndexOBRateResponseV1>* StreamIndexOBRateReplayServiceV1::Stub::AsyncSubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamIndexOBRateReplayRequestV1& request, ::grpc::CompletionQueue* cq, void* tag) {
+  return ::grpc::internal::ClientAsyncReaderFactory< ::kaikosdk::StreamIndexOBRateResponseV1>::Create(channel_.get(), cq, rpcmethod_Subscribe_, context, request, true, tag);
+}
+
+::grpc::ClientAsyncReader< ::kaikosdk::StreamIndexOBRateResponseV1>* StreamIndexOBRateReplayServiceV1::Stub::PrepareAsyncSubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamIndexOBRateReplayRequestV1& request, ::grpc::CompletionQueue* cq) {
+  return ::grpc::internal::ClientAsyncReaderFactory< ::kaikosdk::StreamIndexOBRateResponseV1>::Create(channel_.get(), cq, rpcmethod_Subscribe_, context, request, false, nullptr);
+}
+
+StreamIndexOBRateReplayServiceV1::Service::Service() {
+  AddMethod(new ::grpc::internal::RpcServiceMethod(
+      StreamIndexOBRateReplayServiceV1_method_names[0],
+      ::grpc::internal::RpcMethod::SERVER_STREAMING,
+      new ::grpc::internal::ServerStreamingHandler< StreamIndexOBRateReplayServiceV1::Service, ::kaikosdk::StreamIndexOBRateReplayRequestV1, ::kaikosdk::StreamIndexOBRateResponseV1>(
+          [](StreamIndexOBRateReplayServiceV1::Service* service,
+             ::grpc::ServerContext* ctx,
+             const ::kaikosdk::StreamIndexOBRateReplayRequestV1* req,
+             ::grpc::ServerWriter<::kaikosdk::StreamIndexOBRateResponseV1>* writer) {
+               return service->Subscribe(ctx, req, writer);
+             }, this)));
+}
+
+StreamIndexOBRateReplayServiceV1::Service::~Service() {
+}
+
+::grpc::Status StreamIndexOBRateReplayServiceV1::Service::Subscribe(::grpc::ServerContext* context, const ::kaikosdk::StreamIndexOBRateReplayRequestV1* request, ::grpc::ServerWriter< ::kaikosdk::StreamIndexOBRateResponseV1>* writer) {
+  (void) context;
+  (void) request;
+  (void) writer;
+  return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+}
+
+
 }  // namespace kaikosdk
 
