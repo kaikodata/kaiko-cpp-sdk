@@ -185,6 +185,7 @@ class StreamDerivativesInstrumentMetricsResponseV1 final :
     kCommodityFieldNumber = 4,
     kTsCollectionFieldNumber = 6,
     kTsEventFieldNumber = 7,
+    kTsExchangeFieldNumber = 8,
     kCommodityKindFieldNumber = 5,
   };
   // string value = 1;
@@ -279,6 +280,24 @@ class StreamDerivativesInstrumentMetricsResponseV1 final :
       ::PROTOBUF_NAMESPACE_ID::Timestamp* ts_event);
   ::PROTOBUF_NAMESPACE_ID::Timestamp* unsafe_arena_release_ts_event();
 
+  // .google.protobuf.Timestamp ts_exchange = 8;
+  bool has_ts_exchange() const;
+  private:
+  bool _internal_has_ts_exchange() const;
+  public:
+  void clear_ts_exchange();
+  const ::PROTOBUF_NAMESPACE_ID::Timestamp& ts_exchange() const;
+  PROTOBUF_NODISCARD ::PROTOBUF_NAMESPACE_ID::Timestamp* release_ts_exchange();
+  ::PROTOBUF_NAMESPACE_ID::Timestamp* mutable_ts_exchange();
+  void set_allocated_ts_exchange(::PROTOBUF_NAMESPACE_ID::Timestamp* ts_exchange);
+  private:
+  const ::PROTOBUF_NAMESPACE_ID::Timestamp& _internal_ts_exchange() const;
+  ::PROTOBUF_NAMESPACE_ID::Timestamp* _internal_mutable_ts_exchange();
+  public:
+  void unsafe_arena_set_allocated_ts_exchange(
+      ::PROTOBUF_NAMESPACE_ID::Timestamp* ts_exchange);
+  ::PROTOBUF_NAMESPACE_ID::Timestamp* unsafe_arena_release_ts_exchange();
+
   // .kaikosdk.StreamDerivativesInstrumentCommodityKindV1 commodity_kind = 5;
   void clear_commodity_kind();
   ::kaikosdk::StreamDerivativesInstrumentCommodityKindV1 commodity_kind() const;
@@ -302,6 +321,7 @@ class StreamDerivativesInstrumentMetricsResponseV1 final :
     ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr commodity_;
     ::PROTOBUF_NAMESPACE_ID::Timestamp* ts_collection_;
     ::PROTOBUF_NAMESPACE_ID::Timestamp* ts_event_;
+    ::PROTOBUF_NAMESPACE_ID::Timestamp* ts_exchange_;
     int commodity_kind_;
     mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   };
@@ -707,6 +727,91 @@ inline void StreamDerivativesInstrumentMetricsResponseV1::set_allocated_ts_event
   }
   _impl_.ts_event_ = ts_event;
   // @@protoc_insertion_point(field_set_allocated:kaikosdk.StreamDerivativesInstrumentMetricsResponseV1.ts_event)
+}
+
+// .google.protobuf.Timestamp ts_exchange = 8;
+inline bool StreamDerivativesInstrumentMetricsResponseV1::_internal_has_ts_exchange() const {
+  return this != internal_default_instance() && _impl_.ts_exchange_ != nullptr;
+}
+inline bool StreamDerivativesInstrumentMetricsResponseV1::has_ts_exchange() const {
+  return _internal_has_ts_exchange();
+}
+inline const ::PROTOBUF_NAMESPACE_ID::Timestamp& StreamDerivativesInstrumentMetricsResponseV1::_internal_ts_exchange() const {
+  const ::PROTOBUF_NAMESPACE_ID::Timestamp* p = _impl_.ts_exchange_;
+  return p != nullptr ? *p : reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Timestamp&>(
+      ::PROTOBUF_NAMESPACE_ID::_Timestamp_default_instance_);
+}
+inline const ::PROTOBUF_NAMESPACE_ID::Timestamp& StreamDerivativesInstrumentMetricsResponseV1::ts_exchange() const {
+  // @@protoc_insertion_point(field_get:kaikosdk.StreamDerivativesInstrumentMetricsResponseV1.ts_exchange)
+  return _internal_ts_exchange();
+}
+inline void StreamDerivativesInstrumentMetricsResponseV1::unsafe_arena_set_allocated_ts_exchange(
+    ::PROTOBUF_NAMESPACE_ID::Timestamp* ts_exchange) {
+  if (GetArenaForAllocation() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.ts_exchange_);
+  }
+  _impl_.ts_exchange_ = ts_exchange;
+  if (ts_exchange) {
+    
+  } else {
+    
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:kaikosdk.StreamDerivativesInstrumentMetricsResponseV1.ts_exchange)
+}
+inline ::PROTOBUF_NAMESPACE_ID::Timestamp* StreamDerivativesInstrumentMetricsResponseV1::release_ts_exchange() {
+  
+  ::PROTOBUF_NAMESPACE_ID::Timestamp* temp = _impl_.ts_exchange_;
+  _impl_.ts_exchange_ = nullptr;
+#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
+  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
+  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  if (GetArenaForAllocation() == nullptr) { delete old; }
+#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
+  if (GetArenaForAllocation() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
+  return temp;
+}
+inline ::PROTOBUF_NAMESPACE_ID::Timestamp* StreamDerivativesInstrumentMetricsResponseV1::unsafe_arena_release_ts_exchange() {
+  // @@protoc_insertion_point(field_release:kaikosdk.StreamDerivativesInstrumentMetricsResponseV1.ts_exchange)
+  
+  ::PROTOBUF_NAMESPACE_ID::Timestamp* temp = _impl_.ts_exchange_;
+  _impl_.ts_exchange_ = nullptr;
+  return temp;
+}
+inline ::PROTOBUF_NAMESPACE_ID::Timestamp* StreamDerivativesInstrumentMetricsResponseV1::_internal_mutable_ts_exchange() {
+  
+  if (_impl_.ts_exchange_ == nullptr) {
+    auto* p = CreateMaybeMessage<::PROTOBUF_NAMESPACE_ID::Timestamp>(GetArenaForAllocation());
+    _impl_.ts_exchange_ = p;
+  }
+  return _impl_.ts_exchange_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::Timestamp* StreamDerivativesInstrumentMetricsResponseV1::mutable_ts_exchange() {
+  ::PROTOBUF_NAMESPACE_ID::Timestamp* _msg = _internal_mutable_ts_exchange();
+  // @@protoc_insertion_point(field_mutable:kaikosdk.StreamDerivativesInstrumentMetricsResponseV1.ts_exchange)
+  return _msg;
+}
+inline void StreamDerivativesInstrumentMetricsResponseV1::set_allocated_ts_exchange(::PROTOBUF_NAMESPACE_ID::Timestamp* ts_exchange) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  if (message_arena == nullptr) {
+    delete reinterpret_cast< ::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.ts_exchange_);
+  }
+  if (ts_exchange) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+        ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(
+                reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(ts_exchange));
+    if (message_arena != submessage_arena) {
+      ts_exchange = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, ts_exchange, submessage_arena);
+    }
+    
+  } else {
+    
+  }
+  _impl_.ts_exchange_ = ts_exchange;
+  // @@protoc_insertion_point(field_set_allocated:kaikosdk.StreamDerivativesInstrumentMetricsResponseV1.ts_exchange)
 }
 
 #ifdef __GNUC__

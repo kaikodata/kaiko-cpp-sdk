@@ -29,6 +29,7 @@ PROTOBUF_CONSTEXPR StreamDerivativesInstrumentMetricsResponseV1::StreamDerivativ
   , /*decltype(_impl_.commodity_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
   , /*decltype(_impl_.ts_collection_)*/nullptr
   , /*decltype(_impl_.ts_event_)*/nullptr
+  , /*decltype(_impl_.ts_exchange_)*/nullptr
   , /*decltype(_impl_.commodity_kind_)*/0
   , /*decltype(_impl_._cached_size_)*/{}} {}
 struct StreamDerivativesInstrumentMetricsResponseV1DefaultTypeInternal {
@@ -59,6 +60,7 @@ const uint32_t TableStruct_sdk_2fstream_2fderivatives_5finstrument_5fmetrics_5fv
   PROTOBUF_FIELD_OFFSET(::kaikosdk::StreamDerivativesInstrumentMetricsResponseV1, _impl_.commodity_kind_),
   PROTOBUF_FIELD_OFFSET(::kaikosdk::StreamDerivativesInstrumentMetricsResponseV1, _impl_.ts_collection_),
   PROTOBUF_FIELD_OFFSET(::kaikosdk::StreamDerivativesInstrumentMetricsResponseV1, _impl_.ts_event_),
+  PROTOBUF_FIELD_OFFSET(::kaikosdk::StreamDerivativesInstrumentMetricsResponseV1, _impl_.ts_exchange_),
 };
 static const ::_pbi::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) = {
   { 0, -1, -1, sizeof(::kaikosdk::StreamDerivativesInstrumentMetricsResponseV1)},
@@ -73,20 +75,21 @@ const char descriptor_table_protodef_sdk_2fstream_2fderivatives_5finstrument_5fm
   "ics_v1/response.proto\022\010kaikosdk\032\037google/"
   "protobuf/timestamp.proto\032Asdk/stream/der"
   "ivatives_instrument_metrics_v1/commodity"
-  "_kind.proto\"\250\002\n,StreamDerivativesInstrum"
+  "_kind.proto\"\331\002\n,StreamDerivativesInstrum"
   "entMetricsResponseV1\022\r\n\005value\030\001 \001(\t\022\025\n\rl"
   "egacy_symbol\030\002 \001(\t\022\020\n\010exchange\030\003 \001(\t\022\021\n\t"
   "commodity\030\004 \001(\t\022L\n\016commodity_kind\030\005 \001(\0162"
   "4.kaikosdk.StreamDerivativesInstrumentCo"
   "mmodityKindV1\0221\n\rts_collection\030\006 \001(\0132\032.g"
   "oogle.protobuf.Timestamp\022,\n\010ts_event\030\007 \001"
-  "(\0132\032.google.protobuf.TimestampB\331\001\n6com.k"
-  "aiko.sdk.stream.derivatives_instrument_m"
-  "etrics_v1P\001Zlgithub.com/kaikodata/kaiko-"
-  "go-sdk/stream/derivatives_instrument_met"
-  "rics_v1;derivatives_instrument_metrics_v"
-  "1\252\002.KaikoSdk.Stream.DerivativesInstrumen"
-  "tMetricsV1b\006proto3"
+  "(\0132\032.google.protobuf.Timestamp\022/\n\013ts_exc"
+  "hange\030\010 \001(\0132\032.google.protobuf.TimestampB"
+  "\331\001\n6com.kaiko.sdk.stream.derivatives_ins"
+  "trument_metrics_v1P\001Zlgithub.com/kaikoda"
+  "ta/kaiko-go-sdk/stream/derivatives_instr"
+  "ument_metrics_v1;derivatives_instrument_"
+  "metrics_v1\252\002.KaikoSdk.Stream.Derivatives"
+  "InstrumentMetricsV1b\006proto3"
   ;
 static const ::_pbi::DescriptorTable* const descriptor_table_sdk_2fstream_2fderivatives_5finstrument_5fmetrics_5fv1_2fresponse_2eproto_deps[2] = {
   &::descriptor_table_google_2fprotobuf_2ftimestamp_2eproto,
@@ -94,7 +97,7 @@ static const ::_pbi::DescriptorTable* const descriptor_table_sdk_2fstream_2fderi
 };
 static ::_pbi::once_flag descriptor_table_sdk_2fstream_2fderivatives_5finstrument_5fmetrics_5fv1_2fresponse_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_sdk_2fstream_2fderivatives_5finstrument_5fmetrics_5fv1_2fresponse_2eproto = {
-    false, false, 698, descriptor_table_protodef_sdk_2fstream_2fderivatives_5finstrument_5fmetrics_5fv1_2fresponse_2eproto,
+    false, false, 747, descriptor_table_protodef_sdk_2fstream_2fderivatives_5finstrument_5fmetrics_5fv1_2fresponse_2eproto,
     "sdk/stream/derivatives_instrument_metrics_v1/response.proto",
     &descriptor_table_sdk_2fstream_2fderivatives_5finstrument_5fmetrics_5fv1_2fresponse_2eproto_once, descriptor_table_sdk_2fstream_2fderivatives_5finstrument_5fmetrics_5fv1_2fresponse_2eproto_deps, 2, 1,
     schemas, file_default_instances, TableStruct_sdk_2fstream_2fderivatives_5finstrument_5fmetrics_5fv1_2fresponse_2eproto::offsets,
@@ -115,6 +118,7 @@ class StreamDerivativesInstrumentMetricsResponseV1::_Internal {
  public:
   static const ::PROTOBUF_NAMESPACE_ID::Timestamp& ts_collection(const StreamDerivativesInstrumentMetricsResponseV1* msg);
   static const ::PROTOBUF_NAMESPACE_ID::Timestamp& ts_event(const StreamDerivativesInstrumentMetricsResponseV1* msg);
+  static const ::PROTOBUF_NAMESPACE_ID::Timestamp& ts_exchange(const StreamDerivativesInstrumentMetricsResponseV1* msg);
 };
 
 const ::PROTOBUF_NAMESPACE_ID::Timestamp&
@@ -124,6 +128,10 @@ StreamDerivativesInstrumentMetricsResponseV1::_Internal::ts_collection(const Str
 const ::PROTOBUF_NAMESPACE_ID::Timestamp&
 StreamDerivativesInstrumentMetricsResponseV1::_Internal::ts_event(const StreamDerivativesInstrumentMetricsResponseV1* msg) {
   return *msg->_impl_.ts_event_;
+}
+const ::PROTOBUF_NAMESPACE_ID::Timestamp&
+StreamDerivativesInstrumentMetricsResponseV1::_Internal::ts_exchange(const StreamDerivativesInstrumentMetricsResponseV1* msg) {
+  return *msg->_impl_.ts_exchange_;
 }
 void StreamDerivativesInstrumentMetricsResponseV1::clear_ts_collection() {
   if (GetArenaForAllocation() == nullptr && _impl_.ts_collection_ != nullptr) {
@@ -136,6 +144,12 @@ void StreamDerivativesInstrumentMetricsResponseV1::clear_ts_event() {
     delete _impl_.ts_event_;
   }
   _impl_.ts_event_ = nullptr;
+}
+void StreamDerivativesInstrumentMetricsResponseV1::clear_ts_exchange() {
+  if (GetArenaForAllocation() == nullptr && _impl_.ts_exchange_ != nullptr) {
+    delete _impl_.ts_exchange_;
+  }
+  _impl_.ts_exchange_ = nullptr;
 }
 StreamDerivativesInstrumentMetricsResponseV1::StreamDerivativesInstrumentMetricsResponseV1(::PROTOBUF_NAMESPACE_ID::Arena* arena,
                          bool is_message_owned)
@@ -153,6 +167,7 @@ StreamDerivativesInstrumentMetricsResponseV1::StreamDerivativesInstrumentMetrics
     , decltype(_impl_.commodity_){}
     , decltype(_impl_.ts_collection_){nullptr}
     , decltype(_impl_.ts_event_){nullptr}
+    , decltype(_impl_.ts_exchange_){nullptr}
     , decltype(_impl_.commodity_kind_){}
     , /*decltype(_impl_._cached_size_)*/{}};
 
@@ -195,6 +210,9 @@ StreamDerivativesInstrumentMetricsResponseV1::StreamDerivativesInstrumentMetrics
   if (from._internal_has_ts_event()) {
     _this->_impl_.ts_event_ = new ::PROTOBUF_NAMESPACE_ID::Timestamp(*from._impl_.ts_event_);
   }
+  if (from._internal_has_ts_exchange()) {
+    _this->_impl_.ts_exchange_ = new ::PROTOBUF_NAMESPACE_ID::Timestamp(*from._impl_.ts_exchange_);
+  }
   _this->_impl_.commodity_kind_ = from._impl_.commodity_kind_;
   // @@protoc_insertion_point(copy_constructor:kaikosdk.StreamDerivativesInstrumentMetricsResponseV1)
 }
@@ -210,6 +228,7 @@ inline void StreamDerivativesInstrumentMetricsResponseV1::SharedCtor(
     , decltype(_impl_.commodity_){}
     , decltype(_impl_.ts_collection_){nullptr}
     , decltype(_impl_.ts_event_){nullptr}
+    , decltype(_impl_.ts_exchange_){nullptr}
     , decltype(_impl_.commodity_kind_){0}
     , /*decltype(_impl_._cached_size_)*/{}
   };
@@ -248,6 +267,7 @@ inline void StreamDerivativesInstrumentMetricsResponseV1::SharedDtor() {
   _impl_.commodity_.Destroy();
   if (this != internal_default_instance()) delete _impl_.ts_collection_;
   if (this != internal_default_instance()) delete _impl_.ts_event_;
+  if (this != internal_default_instance()) delete _impl_.ts_exchange_;
 }
 
 void StreamDerivativesInstrumentMetricsResponseV1::SetCachedSize(int size) const {
@@ -272,6 +292,10 @@ void StreamDerivativesInstrumentMetricsResponseV1::Clear() {
     delete _impl_.ts_event_;
   }
   _impl_.ts_event_ = nullptr;
+  if (GetArenaForAllocation() == nullptr && _impl_.ts_exchange_ != nullptr) {
+    delete _impl_.ts_exchange_;
+  }
+  _impl_.ts_exchange_ = nullptr;
   _impl_.commodity_kind_ = 0;
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
 }
@@ -343,6 +367,14 @@ const char* StreamDerivativesInstrumentMetricsResponseV1::_InternalParse(const c
       case 7:
         if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 58)) {
           ptr = ctx->ParseMessage(_internal_mutable_ts_event(), ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // .google.protobuf.Timestamp ts_exchange = 8;
+      case 8:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 66)) {
+          ptr = ctx->ParseMessage(_internal_mutable_ts_exchange(), ptr);
           CHK_(ptr);
         } else
           goto handle_unusual;
@@ -437,6 +469,13 @@ uint8_t* StreamDerivativesInstrumentMetricsResponseV1::_InternalSerialize(
         _Internal::ts_event(this).GetCachedSize(), target, stream);
   }
 
+  // .google.protobuf.Timestamp ts_exchange = 8;
+  if (this->_internal_has_ts_exchange()) {
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+      InternalWriteMessage(8, _Internal::ts_exchange(this),
+        _Internal::ts_exchange(this).GetCachedSize(), target, stream);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
@@ -495,6 +534,13 @@ size_t StreamDerivativesInstrumentMetricsResponseV1::ByteSizeLong() const {
         *_impl_.ts_event_);
   }
 
+  // .google.protobuf.Timestamp ts_exchange = 8;
+  if (this->_internal_has_ts_exchange()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
+        *_impl_.ts_exchange_);
+  }
+
   // .kaikosdk.StreamDerivativesInstrumentCommodityKindV1 commodity_kind = 5;
   if (this->_internal_commodity_kind() != 0) {
     total_size += 1 +
@@ -538,6 +584,10 @@ void StreamDerivativesInstrumentMetricsResponseV1::MergeImpl(::PROTOBUF_NAMESPAC
   if (from._internal_has_ts_event()) {
     _this->_internal_mutable_ts_event()->::PROTOBUF_NAMESPACE_ID::Timestamp::MergeFrom(
         from._internal_ts_event());
+  }
+  if (from._internal_has_ts_exchange()) {
+    _this->_internal_mutable_ts_exchange()->::PROTOBUF_NAMESPACE_ID::Timestamp::MergeFrom(
+        from._internal_ts_exchange());
   }
   if (from._internal_commodity_kind() != 0) {
     _this->_internal_set_commodity_kind(from._internal_commodity_kind());
