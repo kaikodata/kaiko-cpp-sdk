@@ -29,6 +29,7 @@
 #include <google/protobuf/message.h>
 #include <google/protobuf/repeated_field.h>  // IWYU pragma: export
 #include <google/protobuf/extension_set.h>  // IWYU pragma: export
+#include <google/protobuf/generated_enum_reflection.h>
 #include <google/protobuf/unknown_field_set.h>
 #include <google/protobuf/timestamp.pb.h>
 #include "sdk/core/data_interval.pb.h"
@@ -55,6 +56,9 @@ extern FallbackInfoDefaultTypeInternal _FallbackInfo_default_instance_;
 class StreamIndexServiceLastMicroPrice;
 struct StreamIndexServiceLastMicroPriceDefaultTypeInternal;
 extern StreamIndexServiceLastMicroPriceDefaultTypeInternal _StreamIndexServiceLastMicroPrice_default_instance_;
+class StreamIndexServiceQuarantine;
+struct StreamIndexServiceQuarantineDefaultTypeInternal;
+extern StreamIndexServiceQuarantineDefaultTypeInternal _StreamIndexServiceQuarantine_default_instance_;
 class StreamIndexServiceResponseBaseAsset;
 struct StreamIndexServiceResponseBaseAssetDefaultTypeInternal;
 extern StreamIndexServiceResponseBaseAssetDefaultTypeInternal _StreamIndexServiceResponseBaseAsset_default_instance_;
@@ -77,6 +81,7 @@ extern StreamIndexServiceUnderlyingTradeDefaultTypeInternal _StreamIndexServiceU
 PROTOBUF_NAMESPACE_OPEN
 template<> ::kaikosdk::FallbackInfo* Arena::CreateMaybeMessage<::kaikosdk::FallbackInfo>(Arena*);
 template<> ::kaikosdk::StreamIndexServiceLastMicroPrice* Arena::CreateMaybeMessage<::kaikosdk::StreamIndexServiceLastMicroPrice>(Arena*);
+template<> ::kaikosdk::StreamIndexServiceQuarantine* Arena::CreateMaybeMessage<::kaikosdk::StreamIndexServiceQuarantine>(Arena*);
 template<> ::kaikosdk::StreamIndexServiceResponseBaseAsset* Arena::CreateMaybeMessage<::kaikosdk::StreamIndexServiceResponseBaseAsset>(Arena*);
 template<> ::kaikosdk::StreamIndexServiceResponseInstruments* Arena::CreateMaybeMessage<::kaikosdk::StreamIndexServiceResponseInstruments>(Arena*);
 template<> ::kaikosdk::StreamIndexServiceResponsePairs* Arena::CreateMaybeMessage<::kaikosdk::StreamIndexServiceResponsePairs>(Arena*);
@@ -86,6 +91,60 @@ template<> ::kaikosdk::StreamIndexServiceUnderlyingTrade* Arena::CreateMaybeMess
 PROTOBUF_NAMESPACE_CLOSE
 namespace kaikosdk {
 
+enum KaikoStatus : int {
+  KAIKO_STATUS_UNKNOWN = 0,
+  KAIKO_STATUS_OPEN = 1,
+  KAIKO_STATUS_HALTED = 2,
+  KaikoStatus_INT_MIN_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::min(),
+  KaikoStatus_INT_MAX_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::max()
+};
+bool KaikoStatus_IsValid(int value);
+constexpr KaikoStatus KaikoStatus_MIN = KAIKO_STATUS_UNKNOWN;
+constexpr KaikoStatus KaikoStatus_MAX = KAIKO_STATUS_HALTED;
+constexpr int KaikoStatus_ARRAYSIZE = KaikoStatus_MAX + 1;
+
+const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* KaikoStatus_descriptor();
+template<typename T>
+inline const std::string& KaikoStatus_Name(T enum_t_value) {
+  static_assert(::std::is_same<T, KaikoStatus>::value ||
+    ::std::is_integral<T>::value,
+    "Incorrect type passed to function KaikoStatus_Name.");
+  return ::PROTOBUF_NAMESPACE_ID::internal::NameOfEnum(
+    KaikoStatus_descriptor(), enum_t_value);
+}
+inline bool KaikoStatus_Parse(
+    ::PROTOBUF_NAMESPACE_ID::ConstStringParam name, KaikoStatus* value) {
+  return ::PROTOBUF_NAMESPACE_ID::internal::ParseNamedEnum<KaikoStatus>(
+    KaikoStatus_descriptor(), name, value);
+}
+enum QuarantineCause : int {
+  QUARANTINE_CAUSE_UNKNOWN = 0,
+  QUARANTINE_CAUSE_HELD = 1,
+  QUARANTINE_CAUSE_AUTO = 2,
+  QUARANTINE_CAUSE_INVALID = 3,
+  QUARANTINE_CAUSE_UPSTREAM = 4,
+  QuarantineCause_INT_MIN_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::min(),
+  QuarantineCause_INT_MAX_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::max()
+};
+bool QuarantineCause_IsValid(int value);
+constexpr QuarantineCause QuarantineCause_MIN = QUARANTINE_CAUSE_UNKNOWN;
+constexpr QuarantineCause QuarantineCause_MAX = QUARANTINE_CAUSE_UPSTREAM;
+constexpr int QuarantineCause_ARRAYSIZE = QuarantineCause_MAX + 1;
+
+const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* QuarantineCause_descriptor();
+template<typename T>
+inline const std::string& QuarantineCause_Name(T enum_t_value) {
+  static_assert(::std::is_same<T, QuarantineCause>::value ||
+    ::std::is_integral<T>::value,
+    "Incorrect type passed to function QuarantineCause_Name.");
+  return ::PROTOBUF_NAMESPACE_ID::internal::NameOfEnum(
+    QuarantineCause_descriptor(), enum_t_value);
+}
+inline bool QuarantineCause_Parse(
+    ::PROTOBUF_NAMESPACE_ID::ConstStringParam name, QuarantineCause* value) {
+  return ::PROTOBUF_NAMESPACE_ID::internal::ParseNamedEnum<QuarantineCause>(
+    QuarantineCause_descriptor(), name, value);
+}
 // ===================================================================
 
 class StreamIndexServiceResponsePercentage final :
@@ -1429,6 +1488,174 @@ class FallbackInfo final :
 };
 // -------------------------------------------------------------------
 
+class StreamIndexServiceQuarantine final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:kaikosdk.StreamIndexServiceQuarantine) */ {
+ public:
+  inline StreamIndexServiceQuarantine() : StreamIndexServiceQuarantine(nullptr) {}
+  ~StreamIndexServiceQuarantine() override;
+  explicit PROTOBUF_CONSTEXPR StreamIndexServiceQuarantine(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  StreamIndexServiceQuarantine(const StreamIndexServiceQuarantine& from);
+  StreamIndexServiceQuarantine(StreamIndexServiceQuarantine&& from) noexcept
+    : StreamIndexServiceQuarantine() {
+    *this = ::std::move(from);
+  }
+
+  inline StreamIndexServiceQuarantine& operator=(const StreamIndexServiceQuarantine& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline StreamIndexServiceQuarantine& operator=(StreamIndexServiceQuarantine&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const StreamIndexServiceQuarantine& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const StreamIndexServiceQuarantine* internal_default_instance() {
+    return reinterpret_cast<const StreamIndexServiceQuarantine*>(
+               &_StreamIndexServiceQuarantine_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    7;
+
+  friend void swap(StreamIndexServiceQuarantine& a, StreamIndexServiceQuarantine& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(StreamIndexServiceQuarantine* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(StreamIndexServiceQuarantine* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  StreamIndexServiceQuarantine* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<StreamIndexServiceQuarantine>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const StreamIndexServiceQuarantine& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const StreamIndexServiceQuarantine& from) {
+    StreamIndexServiceQuarantine::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(StreamIndexServiceQuarantine* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "kaikosdk.StreamIndexServiceQuarantine";
+  }
+  protected:
+  explicit StreamIndexServiceQuarantine(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kSinceFieldNumber = 2,
+    kCauseFieldNumber = 1,
+  };
+  // .google.protobuf.Timestamp since = 2;
+  bool has_since() const;
+  private:
+  bool _internal_has_since() const;
+  public:
+  void clear_since();
+  const ::PROTOBUF_NAMESPACE_ID::Timestamp& since() const;
+  PROTOBUF_NODISCARD ::PROTOBUF_NAMESPACE_ID::Timestamp* release_since();
+  ::PROTOBUF_NAMESPACE_ID::Timestamp* mutable_since();
+  void set_allocated_since(::PROTOBUF_NAMESPACE_ID::Timestamp* since);
+  private:
+  const ::PROTOBUF_NAMESPACE_ID::Timestamp& _internal_since() const;
+  ::PROTOBUF_NAMESPACE_ID::Timestamp* _internal_mutable_since();
+  public:
+  void unsafe_arena_set_allocated_since(
+      ::PROTOBUF_NAMESPACE_ID::Timestamp* since);
+  ::PROTOBUF_NAMESPACE_ID::Timestamp* unsafe_arena_release_since();
+
+  // .kaikosdk.QuarantineCause cause = 1;
+  void clear_cause();
+  ::kaikosdk::QuarantineCause cause() const;
+  void set_cause(::kaikosdk::QuarantineCause value);
+  private:
+  ::kaikosdk::QuarantineCause _internal_cause() const;
+  void _internal_set_cause(::kaikosdk::QuarantineCause value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:kaikosdk.StreamIndexServiceQuarantine)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::Timestamp* since_;
+    int cause_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_sdk_2fstream_2findex_5fv1_2fresponse_2eproto;
+};
+// -------------------------------------------------------------------
+
 class StreamIndexServiceResponseV1 final :
     public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:kaikosdk.StreamIndexServiceResponseV1) */ {
  public:
@@ -1477,7 +1704,7 @@ class StreamIndexServiceResponseV1 final :
                &_StreamIndexServiceResponseV1_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    7;
+    8;
 
   friend void swap(StreamIndexServiceResponseV1& a, StreamIndexServiceResponseV1& b) {
     a.Swap(&b);
@@ -1565,8 +1792,10 @@ class StreamIndexServiceResponseV1 final :
     kFallbackInfoFieldNumber = 13,
     kLastMicroPriceFieldNumber = 14,
     kInitialPublicationTsFieldNumber = 17,
+    kQuarantineFieldNumber = 19,
     kCommodityFieldNumber = 2,
     kRestatementStatusFieldNumber = 15,
+    kKaikoStatusFieldNumber = 20,
   };
   // repeated .kaikosdk.StreamIndexServiceResponseBaseAsset bases = 5;
   int bases_size() const;
@@ -1832,6 +2061,24 @@ class StreamIndexServiceResponseV1 final :
       ::PROTOBUF_NAMESPACE_ID::Timestamp* initial_publication_ts);
   ::PROTOBUF_NAMESPACE_ID::Timestamp* unsafe_arena_release_initial_publication_ts();
 
+  // .kaikosdk.StreamIndexServiceQuarantine quarantine = 19;
+  bool has_quarantine() const;
+  private:
+  bool _internal_has_quarantine() const;
+  public:
+  void clear_quarantine();
+  const ::kaikosdk::StreamIndexServiceQuarantine& quarantine() const;
+  PROTOBUF_NODISCARD ::kaikosdk::StreamIndexServiceQuarantine* release_quarantine();
+  ::kaikosdk::StreamIndexServiceQuarantine* mutable_quarantine();
+  void set_allocated_quarantine(::kaikosdk::StreamIndexServiceQuarantine* quarantine);
+  private:
+  const ::kaikosdk::StreamIndexServiceQuarantine& _internal_quarantine() const;
+  ::kaikosdk::StreamIndexServiceQuarantine* _internal_mutable_quarantine();
+  public:
+  void unsafe_arena_set_allocated_quarantine(
+      ::kaikosdk::StreamIndexServiceQuarantine* quarantine);
+  ::kaikosdk::StreamIndexServiceQuarantine* unsafe_arena_release_quarantine();
+
   // .kaikosdk.StreamIndexCommodity commodity = 2;
   void clear_commodity();
   ::kaikosdk::StreamIndexCommodity commodity() const;
@@ -1852,6 +2099,15 @@ class StreamIndexServiceResponseV1 final :
   private:
   bool _internal_restatement_status() const;
   void _internal_set_restatement_status(bool value);
+  public:
+
+  // .kaikosdk.KaikoStatus kaiko_status = 20;
+  void clear_kaiko_status();
+  ::kaikosdk::KaikoStatus kaiko_status() const;
+  void set_kaiko_status(::kaikosdk::KaikoStatus value);
+  private:
+  ::kaikosdk::KaikoStatus _internal_kaiko_status() const;
+  void _internal_set_kaiko_status(::kaikosdk::KaikoStatus value);
   public:
 
   // @@protoc_insertion_point(class_scope:kaikosdk.StreamIndexServiceResponseV1)
@@ -1879,8 +2135,10 @@ class StreamIndexServiceResponseV1 final :
     ::kaikosdk::FallbackInfo* fallback_info_;
     ::kaikosdk::StreamIndexServiceLastMicroPrice* last_micro_price_;
     ::PROTOBUF_NAMESPACE_ID::Timestamp* initial_publication_ts_;
+    ::kaikosdk::StreamIndexServiceQuarantine* quarantine_;
     int commodity_;
     bool restatement_status_;
+    int kaiko_status_;
   };
   union { Impl_ _impl_; };
   friend struct ::TableStruct_sdk_2fstream_2findex_5fv1_2fresponse_2eproto;
@@ -3030,6 +3288,115 @@ inline void FallbackInfo::set_allocated_fallback_interval(::kaikosdk::DataInterv
 
 // -------------------------------------------------------------------
 
+// StreamIndexServiceQuarantine
+
+// .kaikosdk.QuarantineCause cause = 1;
+inline void StreamIndexServiceQuarantine::clear_cause() {
+  _impl_.cause_ = 0;
+}
+inline ::kaikosdk::QuarantineCause StreamIndexServiceQuarantine::_internal_cause() const {
+  return static_cast< ::kaikosdk::QuarantineCause >(_impl_.cause_);
+}
+inline ::kaikosdk::QuarantineCause StreamIndexServiceQuarantine::cause() const {
+  // @@protoc_insertion_point(field_get:kaikosdk.StreamIndexServiceQuarantine.cause)
+  return _internal_cause();
+}
+inline void StreamIndexServiceQuarantine::_internal_set_cause(::kaikosdk::QuarantineCause value) {
+  
+  _impl_.cause_ = value;
+}
+inline void StreamIndexServiceQuarantine::set_cause(::kaikosdk::QuarantineCause value) {
+  _internal_set_cause(value);
+  // @@protoc_insertion_point(field_set:kaikosdk.StreamIndexServiceQuarantine.cause)
+}
+
+// .google.protobuf.Timestamp since = 2;
+inline bool StreamIndexServiceQuarantine::_internal_has_since() const {
+  return this != internal_default_instance() && _impl_.since_ != nullptr;
+}
+inline bool StreamIndexServiceQuarantine::has_since() const {
+  return _internal_has_since();
+}
+inline const ::PROTOBUF_NAMESPACE_ID::Timestamp& StreamIndexServiceQuarantine::_internal_since() const {
+  const ::PROTOBUF_NAMESPACE_ID::Timestamp* p = _impl_.since_;
+  return p != nullptr ? *p : reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Timestamp&>(
+      ::PROTOBUF_NAMESPACE_ID::_Timestamp_default_instance_);
+}
+inline const ::PROTOBUF_NAMESPACE_ID::Timestamp& StreamIndexServiceQuarantine::since() const {
+  // @@protoc_insertion_point(field_get:kaikosdk.StreamIndexServiceQuarantine.since)
+  return _internal_since();
+}
+inline void StreamIndexServiceQuarantine::unsafe_arena_set_allocated_since(
+    ::PROTOBUF_NAMESPACE_ID::Timestamp* since) {
+  if (GetArenaForAllocation() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.since_);
+  }
+  _impl_.since_ = since;
+  if (since) {
+    
+  } else {
+    
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:kaikosdk.StreamIndexServiceQuarantine.since)
+}
+inline ::PROTOBUF_NAMESPACE_ID::Timestamp* StreamIndexServiceQuarantine::release_since() {
+  
+  ::PROTOBUF_NAMESPACE_ID::Timestamp* temp = _impl_.since_;
+  _impl_.since_ = nullptr;
+#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
+  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
+  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  if (GetArenaForAllocation() == nullptr) { delete old; }
+#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
+  if (GetArenaForAllocation() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
+  return temp;
+}
+inline ::PROTOBUF_NAMESPACE_ID::Timestamp* StreamIndexServiceQuarantine::unsafe_arena_release_since() {
+  // @@protoc_insertion_point(field_release:kaikosdk.StreamIndexServiceQuarantine.since)
+  
+  ::PROTOBUF_NAMESPACE_ID::Timestamp* temp = _impl_.since_;
+  _impl_.since_ = nullptr;
+  return temp;
+}
+inline ::PROTOBUF_NAMESPACE_ID::Timestamp* StreamIndexServiceQuarantine::_internal_mutable_since() {
+  
+  if (_impl_.since_ == nullptr) {
+    auto* p = CreateMaybeMessage<::PROTOBUF_NAMESPACE_ID::Timestamp>(GetArenaForAllocation());
+    _impl_.since_ = p;
+  }
+  return _impl_.since_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::Timestamp* StreamIndexServiceQuarantine::mutable_since() {
+  ::PROTOBUF_NAMESPACE_ID::Timestamp* _msg = _internal_mutable_since();
+  // @@protoc_insertion_point(field_mutable:kaikosdk.StreamIndexServiceQuarantine.since)
+  return _msg;
+}
+inline void StreamIndexServiceQuarantine::set_allocated_since(::PROTOBUF_NAMESPACE_ID::Timestamp* since) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  if (message_arena == nullptr) {
+    delete reinterpret_cast< ::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.since_);
+  }
+  if (since) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+        ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(
+                reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(since));
+    if (message_arena != submessage_arena) {
+      since = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, since, submessage_arena);
+    }
+    
+  } else {
+    
+  }
+  _impl_.since_ = since;
+  // @@protoc_insertion_point(field_set_allocated:kaikosdk.StreamIndexServiceQuarantine.since)
+}
+
+// -------------------------------------------------------------------
+
 // StreamIndexServiceResponseV1
 
 // string index_code = 1;
@@ -4128,9 +4495,121 @@ inline void StreamIndexServiceResponseV1::set_allocated_incident_id(std::string*
   // @@protoc_insertion_point(field_set_allocated:kaikosdk.StreamIndexServiceResponseV1.incident_id)
 }
 
+// .kaikosdk.StreamIndexServiceQuarantine quarantine = 19;
+inline bool StreamIndexServiceResponseV1::_internal_has_quarantine() const {
+  return this != internal_default_instance() && _impl_.quarantine_ != nullptr;
+}
+inline bool StreamIndexServiceResponseV1::has_quarantine() const {
+  return _internal_has_quarantine();
+}
+inline void StreamIndexServiceResponseV1::clear_quarantine() {
+  if (GetArenaForAllocation() == nullptr && _impl_.quarantine_ != nullptr) {
+    delete _impl_.quarantine_;
+  }
+  _impl_.quarantine_ = nullptr;
+}
+inline const ::kaikosdk::StreamIndexServiceQuarantine& StreamIndexServiceResponseV1::_internal_quarantine() const {
+  const ::kaikosdk::StreamIndexServiceQuarantine* p = _impl_.quarantine_;
+  return p != nullptr ? *p : reinterpret_cast<const ::kaikosdk::StreamIndexServiceQuarantine&>(
+      ::kaikosdk::_StreamIndexServiceQuarantine_default_instance_);
+}
+inline const ::kaikosdk::StreamIndexServiceQuarantine& StreamIndexServiceResponseV1::quarantine() const {
+  // @@protoc_insertion_point(field_get:kaikosdk.StreamIndexServiceResponseV1.quarantine)
+  return _internal_quarantine();
+}
+inline void StreamIndexServiceResponseV1::unsafe_arena_set_allocated_quarantine(
+    ::kaikosdk::StreamIndexServiceQuarantine* quarantine) {
+  if (GetArenaForAllocation() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.quarantine_);
+  }
+  _impl_.quarantine_ = quarantine;
+  if (quarantine) {
+    
+  } else {
+    
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:kaikosdk.StreamIndexServiceResponseV1.quarantine)
+}
+inline ::kaikosdk::StreamIndexServiceQuarantine* StreamIndexServiceResponseV1::release_quarantine() {
+  
+  ::kaikosdk::StreamIndexServiceQuarantine* temp = _impl_.quarantine_;
+  _impl_.quarantine_ = nullptr;
+#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
+  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
+  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  if (GetArenaForAllocation() == nullptr) { delete old; }
+#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
+  if (GetArenaForAllocation() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
+  return temp;
+}
+inline ::kaikosdk::StreamIndexServiceQuarantine* StreamIndexServiceResponseV1::unsafe_arena_release_quarantine() {
+  // @@protoc_insertion_point(field_release:kaikosdk.StreamIndexServiceResponseV1.quarantine)
+  
+  ::kaikosdk::StreamIndexServiceQuarantine* temp = _impl_.quarantine_;
+  _impl_.quarantine_ = nullptr;
+  return temp;
+}
+inline ::kaikosdk::StreamIndexServiceQuarantine* StreamIndexServiceResponseV1::_internal_mutable_quarantine() {
+  
+  if (_impl_.quarantine_ == nullptr) {
+    auto* p = CreateMaybeMessage<::kaikosdk::StreamIndexServiceQuarantine>(GetArenaForAllocation());
+    _impl_.quarantine_ = p;
+  }
+  return _impl_.quarantine_;
+}
+inline ::kaikosdk::StreamIndexServiceQuarantine* StreamIndexServiceResponseV1::mutable_quarantine() {
+  ::kaikosdk::StreamIndexServiceQuarantine* _msg = _internal_mutable_quarantine();
+  // @@protoc_insertion_point(field_mutable:kaikosdk.StreamIndexServiceResponseV1.quarantine)
+  return _msg;
+}
+inline void StreamIndexServiceResponseV1::set_allocated_quarantine(::kaikosdk::StreamIndexServiceQuarantine* quarantine) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  if (message_arena == nullptr) {
+    delete _impl_.quarantine_;
+  }
+  if (quarantine) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+        ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(quarantine);
+    if (message_arena != submessage_arena) {
+      quarantine = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, quarantine, submessage_arena);
+    }
+    
+  } else {
+    
+  }
+  _impl_.quarantine_ = quarantine;
+  // @@protoc_insertion_point(field_set_allocated:kaikosdk.StreamIndexServiceResponseV1.quarantine)
+}
+
+// .kaikosdk.KaikoStatus kaiko_status = 20;
+inline void StreamIndexServiceResponseV1::clear_kaiko_status() {
+  _impl_.kaiko_status_ = 0;
+}
+inline ::kaikosdk::KaikoStatus StreamIndexServiceResponseV1::_internal_kaiko_status() const {
+  return static_cast< ::kaikosdk::KaikoStatus >(_impl_.kaiko_status_);
+}
+inline ::kaikosdk::KaikoStatus StreamIndexServiceResponseV1::kaiko_status() const {
+  // @@protoc_insertion_point(field_get:kaikosdk.StreamIndexServiceResponseV1.kaiko_status)
+  return _internal_kaiko_status();
+}
+inline void StreamIndexServiceResponseV1::_internal_set_kaiko_status(::kaikosdk::KaikoStatus value) {
+  
+  _impl_.kaiko_status_ = value;
+}
+inline void StreamIndexServiceResponseV1::set_kaiko_status(::kaikosdk::KaikoStatus value) {
+  _internal_set_kaiko_status(value);
+  // @@protoc_insertion_point(field_set:kaikosdk.StreamIndexServiceResponseV1.kaiko_status)
+}
+
 #ifdef __GNUC__
   #pragma GCC diagnostic pop
 #endif  // __GNUC__
+// -------------------------------------------------------------------
+
 // -------------------------------------------------------------------
 
 // -------------------------------------------------------------------
@@ -4149,6 +4628,21 @@ inline void StreamIndexServiceResponseV1::set_allocated_incident_id(std::string*
 // @@protoc_insertion_point(namespace_scope)
 
 }  // namespace kaikosdk
+
+PROTOBUF_NAMESPACE_OPEN
+
+template <> struct is_proto_enum< ::kaikosdk::KaikoStatus> : ::std::true_type {};
+template <>
+inline const EnumDescriptor* GetEnumDescriptor< ::kaikosdk::KaikoStatus>() {
+  return ::kaikosdk::KaikoStatus_descriptor();
+}
+template <> struct is_proto_enum< ::kaikosdk::QuarantineCause> : ::std::true_type {};
+template <>
+inline const EnumDescriptor* GetEnumDescriptor< ::kaikosdk::QuarantineCause>() {
+  return ::kaikosdk::QuarantineCause_descriptor();
+}
+
+PROTOBUF_NAMESPACE_CLOSE
 
 // @@protoc_insertion_point(global_scope)
 

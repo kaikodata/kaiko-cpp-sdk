@@ -131,6 +131,20 @@ struct FallbackInfoDefaultTypeInternal {
   };
 };
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 FallbackInfoDefaultTypeInternal _FallbackInfo_default_instance_;
+PROTOBUF_CONSTEXPR StreamIndexServiceQuarantine::StreamIndexServiceQuarantine(
+    ::_pbi::ConstantInitialized): _impl_{
+    /*decltype(_impl_.since_)*/nullptr
+  , /*decltype(_impl_.cause_)*/0
+  , /*decltype(_impl_._cached_size_)*/{}} {}
+struct StreamIndexServiceQuarantineDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR StreamIndexServiceQuarantineDefaultTypeInternal()
+      : _instance(::_pbi::ConstantInitialized{}) {}
+  ~StreamIndexServiceQuarantineDefaultTypeInternal() {}
+  union {
+    StreamIndexServiceQuarantine _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 StreamIndexServiceQuarantineDefaultTypeInternal _StreamIndexServiceQuarantine_default_instance_;
 PROTOBUF_CONSTEXPR StreamIndexServiceResponseV1::StreamIndexServiceResponseV1(
     ::_pbi::ConstantInitialized): _impl_{
     /*decltype(_impl_._has_bits_)*/{}
@@ -150,8 +164,10 @@ PROTOBUF_CONSTEXPR StreamIndexServiceResponseV1::StreamIndexServiceResponseV1(
   , /*decltype(_impl_.fallback_info_)*/nullptr
   , /*decltype(_impl_.last_micro_price_)*/nullptr
   , /*decltype(_impl_.initial_publication_ts_)*/nullptr
+  , /*decltype(_impl_.quarantine_)*/nullptr
   , /*decltype(_impl_.commodity_)*/0
-  , /*decltype(_impl_.restatement_status_)*/false} {}
+  , /*decltype(_impl_.restatement_status_)*/false
+  , /*decltype(_impl_.kaiko_status_)*/0} {}
 struct StreamIndexServiceResponseV1DefaultTypeInternal {
   PROTOBUF_CONSTEXPR StreamIndexServiceResponseV1DefaultTypeInternal()
       : _instance(::_pbi::ConstantInitialized{}) {}
@@ -162,8 +178,8 @@ struct StreamIndexServiceResponseV1DefaultTypeInternal {
 };
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 StreamIndexServiceResponseV1DefaultTypeInternal _StreamIndexServiceResponseV1_default_instance_;
 }  // namespace kaikosdk
-static ::_pb::Metadata file_level_metadata_sdk_2fstream_2findex_5fv1_2fresponse_2eproto[8];
-static constexpr ::_pb::EnumDescriptor const** file_level_enum_descriptors_sdk_2fstream_2findex_5fv1_2fresponse_2eproto = nullptr;
+static ::_pb::Metadata file_level_metadata_sdk_2fstream_2findex_5fv1_2fresponse_2eproto[9];
+static const ::_pb::EnumDescriptor* file_level_enum_descriptors_sdk_2fstream_2findex_5fv1_2fresponse_2eproto[2];
 static constexpr ::_pb::ServiceDescriptor const** file_level_service_descriptors_sdk_2fstream_2findex_5fv1_2fresponse_2eproto = nullptr;
 
 const uint32_t TableStruct_sdk_2fstream_2findex_5fv1_2fresponse_2eproto::offsets[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) = {
@@ -238,6 +254,14 @@ const uint32_t TableStruct_sdk_2fstream_2findex_5fv1_2fresponse_2eproto::offsets
   0,
   1,
   ~0u,
+  ~0u,  // no _has_bits_
+  PROTOBUF_FIELD_OFFSET(::kaikosdk::StreamIndexServiceQuarantine, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  ~0u,  // no _inlined_string_donated_
+  PROTOBUF_FIELD_OFFSET(::kaikosdk::StreamIndexServiceQuarantine, _impl_.cause_),
+  PROTOBUF_FIELD_OFFSET(::kaikosdk::StreamIndexServiceQuarantine, _impl_.since_),
   PROTOBUF_FIELD_OFFSET(::kaikosdk::StreamIndexServiceResponseV1, _impl_._has_bits_),
   PROTOBUF_FIELD_OFFSET(::kaikosdk::StreamIndexServiceResponseV1, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -261,6 +285,8 @@ const uint32_t TableStruct_sdk_2fstream_2findex_5fv1_2fresponse_2eproto::offsets
   PROTOBUF_FIELD_OFFSET(::kaikosdk::StreamIndexServiceResponseV1, _impl_.correction_id_),
   PROTOBUF_FIELD_OFFSET(::kaikosdk::StreamIndexServiceResponseV1, _impl_.initial_publication_ts_),
   PROTOBUF_FIELD_OFFSET(::kaikosdk::StreamIndexServiceResponseV1, _impl_.incident_id_),
+  PROTOBUF_FIELD_OFFSET(::kaikosdk::StreamIndexServiceResponseV1, _impl_.quarantine_),
+  PROTOBUF_FIELD_OFFSET(::kaikosdk::StreamIndexServiceResponseV1, _impl_.kaiko_status_),
   ~0u,
   ~0u,
   ~0u,
@@ -278,6 +304,8 @@ const uint32_t TableStruct_sdk_2fstream_2findex_5fv1_2fresponse_2eproto::offsets
   0,
   3,
   1,
+  ~0u,
+  ~0u,
 };
 static const ::_pbi::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) = {
   { 0, -1, -1, sizeof(::kaikosdk::StreamIndexServiceResponsePercentage)},
@@ -287,7 +315,8 @@ static const ::_pbi::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protode
   { 39, -1, -1, sizeof(::kaikosdk::StreamIndexServiceLastMicroPrice)},
   { 49, -1, -1, sizeof(::kaikosdk::StreamIndexServiceResponseBaseAsset)},
   { 57, 67, -1, sizeof(::kaikosdk::FallbackInfo)},
-  { 71, 94, -1, sizeof(::kaikosdk::StreamIndexServiceResponseV1)},
+  { 71, -1, -1, sizeof(::kaikosdk::StreamIndexServiceQuarantine)},
+  { 79, 104, -1, sizeof(::kaikosdk::StreamIndexServiceResponseV1)},
 };
 
 static const ::_pb::Message* const file_default_instances[] = {
@@ -298,6 +327,7 @@ static const ::_pb::Message* const file_default_instances[] = {
   &::kaikosdk::_StreamIndexServiceLastMicroPrice_default_instance_._instance,
   &::kaikosdk::_StreamIndexServiceResponseBaseAsset_default_instance_._instance,
   &::kaikosdk::_FallbackInfo_default_instance_._instance,
+  &::kaikosdk::_StreamIndexServiceQuarantine_default_instance_._instance,
   &::kaikosdk::_StreamIndexServiceResponseV1_default_instance_._instance,
 };
 
@@ -332,32 +362,44 @@ const char descriptor_table_protodef_sdk_2fstream_2findex_5fv1_2fresponse_2eprot
   "imestampH\002\210\001\001\0221\n\021fallback_interval\030\004 \001(\013"
   "2\026.kaikosdk.DataIntervalB\020\n\016_fallback_us"
   "edB\022\n\020_fallback_sourceB\025\n\023_fallback_time"
-  "stamp\"\352\006\n\034StreamIndexServiceResponseV1\022\022"
-  "\n\nindex_code\030\001 \001(\t\0221\n\tcommodity\030\002 \001(\0162\036."
-  "kaikosdk.StreamIndexCommodity\022(\n\010interva"
-  "l\030\003 \001(\0132\026.kaikosdk.DataInterval\022\r\n\005quote"
-  "\030\004 \001(\t\022<\n\005bases\030\005 \003(\0132-.kaikosdk.StreamI"
-  "ndexServiceResponseBaseAsset\022\021\n\texchange"
-  "s\030\006 \003(\t\022C\n\013percentages\030\007 \003(\0132..kaikosdk."
-  "StreamIndexServiceResponsePercentage\022,\n\010"
-  "ts_event\030\010 \001(\0132\032.google.protobuf.Timesta"
-  "mp\022\023\n\013sequence_id\030\t \001(\t\0224\n\020last_ingest_t"
-  "ime\030\n \001(\0132\032.google.protobuf.Timestamp\022:\n"
-  "\030last_anomaly_ingest_time\030\014 \001(\0132\030.kaikos"
-  "dk.TimestampValue\022-\n\rfallback_info\030\r \001(\013"
-  "2\026.kaikosdk.FallbackInfo\022I\n\020last_micro_p"
-  "rice\030\016 \001(\0132*.kaikosdk.StreamIndexService"
-  "LastMicroPriceH\000\210\001\001\022\037\n\022restatement_statu"
-  "s\030\017 \001(\010H\001\210\001\001\022\032\n\rcorrection_id\030\020 \001(\tH\002\210\001\001"
-  "\022\?\n\026initial_publication_ts\030\021 \001(\0132\032.googl"
-  "e.protobuf.TimestampH\003\210\001\001\022\030\n\013incident_id"
-  "\030\022 \001(\tH\004\210\001\001B\023\n\021_last_micro_priceB\025\n\023_res"
-  "tatement_statusB\020\n\016_correction_idB\031\n\027_in"
-  "itial_publication_tsB\016\n\014_incident_idJ\004\010\013"
-  "\020\014Bw\n\035com.kaiko.sdk.stream.index_v1P\001Z:g"
-  "ithub.com/kaikodata/kaiko-go-sdk/stream/"
-  "index_v1;index_v1\252\002\027KaikoSdk.Stream.Inde"
-  "xV1b\006proto3"
+  "stamp\"s\n\034StreamIndexServiceQuarantine\022(\n"
+  "\005cause\030\001 \001(\0162\031.kaikosdk.QuarantineCause\022"
+  ")\n\005since\030\002 \001(\0132\032.google.protobuf.Timesta"
+  "mp\"\323\007\n\034StreamIndexServiceResponseV1\022\022\n\ni"
+  "ndex_code\030\001 \001(\t\0221\n\tcommodity\030\002 \001(\0162\036.kai"
+  "kosdk.StreamIndexCommodity\022(\n\010interval\030\003"
+  " \001(\0132\026.kaikosdk.DataInterval\022\r\n\005quote\030\004 "
+  "\001(\t\022<\n\005bases\030\005 \003(\0132-.kaikosdk.StreamInde"
+  "xServiceResponseBaseAsset\022\021\n\texchanges\030\006"
+  " \003(\t\022C\n\013percentages\030\007 \003(\0132..kaikosdk.Str"
+  "eamIndexServiceResponsePercentage\022,\n\010ts_"
+  "event\030\010 \001(\0132\032.google.protobuf.Timestamp\022"
+  "\023\n\013sequence_id\030\t \001(\t\0224\n\020last_ingest_time"
+  "\030\n \001(\0132\032.google.protobuf.Timestamp\022:\n\030la"
+  "st_anomaly_ingest_time\030\014 \001(\0132\030.kaikosdk."
+  "TimestampValue\022-\n\rfallback_info\030\r \001(\0132\026."
+  "kaikosdk.FallbackInfo\022I\n\020last_micro_pric"
+  "e\030\016 \001(\0132*.kaikosdk.StreamIndexServiceLas"
+  "tMicroPriceH\000\210\001\001\022\037\n\022restatement_status\030\017"
+  " \001(\010H\001\210\001\001\022\032\n\rcorrection_id\030\020 \001(\tH\002\210\001\001\022\?\n"
+  "\026initial_publication_ts\030\021 \001(\0132\032.google.p"
+  "rotobuf.TimestampH\003\210\001\001\022\030\n\013incident_id\030\022 "
+  "\001(\tH\004\210\001\001\022:\n\nquarantine\030\023 \001(\0132&.kaikosdk."
+  "StreamIndexServiceQuarantine\022+\n\014kaiko_st"
+  "atus\030\024 \001(\0162\025.kaikosdk.KaikoStatusB\023\n\021_la"
+  "st_micro_priceB\025\n\023_restatement_statusB\020\n"
+  "\016_correction_idB\031\n\027_initial_publication_"
+  "tsB\016\n\014_incident_idJ\004\010\013\020\014*W\n\013KaikoStatus\022"
+  "\030\n\024KAIKO_STATUS_UNKNOWN\020\000\022\025\n\021KAIKO_STATU"
+  "S_OPEN\020\001\022\027\n\023KAIKO_STATUS_HALTED\020\002*\242\001\n\017Qu"
+  "arantineCause\022\034\n\030QUARANTINE_CAUSE_UNKNOW"
+  "N\020\000\022\031\n\025QUARANTINE_CAUSE_HELD\020\001\022\031\n\025QUARAN"
+  "TINE_CAUSE_AUTO\020\002\022\034\n\030QUARANTINE_CAUSE_IN"
+  "VALID\020\003\022\035\n\031QUARANTINE_CAUSE_UPSTREAM\020\004Bw"
+  "\n\035com.kaiko.sdk.stream.index_v1P\001Z:githu"
+  "b.com/kaikodata/kaiko-go-sdk/stream/inde"
+  "x_v1;index_v1\252\002\027KaikoSdk.Stream.IndexV1b"
+  "\006proto3"
   ;
 static const ::_pbi::DescriptorTable* const descriptor_table_sdk_2fstream_2findex_5fv1_2fresponse_2eproto_deps[4] = {
   &::descriptor_table_google_2fprotobuf_2ftimestamp_2eproto,
@@ -367,9 +409,9 @@ static const ::_pbi::DescriptorTable* const descriptor_table_sdk_2fstream_2finde
 };
 static ::_pbi::once_flag descriptor_table_sdk_2fstream_2findex_5fv1_2fresponse_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_sdk_2fstream_2findex_5fv1_2fresponse_2eproto = {
-    false, false, 2211, descriptor_table_protodef_sdk_2fstream_2findex_5fv1_2fresponse_2eproto,
+    false, false, 2687, descriptor_table_protodef_sdk_2fstream_2findex_5fv1_2fresponse_2eproto,
     "sdk/stream/index_v1/response.proto",
-    &descriptor_table_sdk_2fstream_2findex_5fv1_2fresponse_2eproto_once, descriptor_table_sdk_2fstream_2findex_5fv1_2fresponse_2eproto_deps, 4, 8,
+    &descriptor_table_sdk_2fstream_2findex_5fv1_2fresponse_2eproto_once, descriptor_table_sdk_2fstream_2findex_5fv1_2fresponse_2eproto_deps, 4, 9,
     schemas, file_default_instances, TableStruct_sdk_2fstream_2findex_5fv1_2fresponse_2eproto::offsets,
     file_level_metadata_sdk_2fstream_2findex_5fv1_2fresponse_2eproto, file_level_enum_descriptors_sdk_2fstream_2findex_5fv1_2fresponse_2eproto,
     file_level_service_descriptors_sdk_2fstream_2findex_5fv1_2fresponse_2eproto,
@@ -381,6 +423,38 @@ PROTOBUF_ATTRIBUTE_WEAK const ::_pbi::DescriptorTable* descriptor_table_sdk_2fst
 // Force running AddDescriptors() at dynamic initialization time.
 PROTOBUF_ATTRIBUTE_INIT_PRIORITY2 static ::_pbi::AddDescriptorsRunner dynamic_init_dummy_sdk_2fstream_2findex_5fv1_2fresponse_2eproto(&descriptor_table_sdk_2fstream_2findex_5fv1_2fresponse_2eproto);
 namespace kaikosdk {
+const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* KaikoStatus_descriptor() {
+  ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(&descriptor_table_sdk_2fstream_2findex_5fv1_2fresponse_2eproto);
+  return file_level_enum_descriptors_sdk_2fstream_2findex_5fv1_2fresponse_2eproto[0];
+}
+bool KaikoStatus_IsValid(int value) {
+  switch (value) {
+    case 0:
+    case 1:
+    case 2:
+      return true;
+    default:
+      return false;
+  }
+}
+
+const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* QuarantineCause_descriptor() {
+  ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(&descriptor_table_sdk_2fstream_2findex_5fv1_2fresponse_2eproto);
+  return file_level_enum_descriptors_sdk_2fstream_2findex_5fv1_2fresponse_2eproto[1];
+}
+bool QuarantineCause_IsValid(int value) {
+  switch (value) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+      return true;
+    default:
+      return false;
+  }
+}
+
 
 // ===================================================================
 
@@ -2556,6 +2630,239 @@ void FallbackInfo::InternalSwap(FallbackInfo* other) {
 
 // ===================================================================
 
+class StreamIndexServiceQuarantine::_Internal {
+ public:
+  static const ::PROTOBUF_NAMESPACE_ID::Timestamp& since(const StreamIndexServiceQuarantine* msg);
+};
+
+const ::PROTOBUF_NAMESPACE_ID::Timestamp&
+StreamIndexServiceQuarantine::_Internal::since(const StreamIndexServiceQuarantine* msg) {
+  return *msg->_impl_.since_;
+}
+void StreamIndexServiceQuarantine::clear_since() {
+  if (GetArenaForAllocation() == nullptr && _impl_.since_ != nullptr) {
+    delete _impl_.since_;
+  }
+  _impl_.since_ = nullptr;
+}
+StreamIndexServiceQuarantine::StreamIndexServiceQuarantine(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                         bool is_message_owned)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
+  SharedCtor(arena, is_message_owned);
+  // @@protoc_insertion_point(arena_constructor:kaikosdk.StreamIndexServiceQuarantine)
+}
+StreamIndexServiceQuarantine::StreamIndexServiceQuarantine(const StreamIndexServiceQuarantine& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  StreamIndexServiceQuarantine* const _this = this; (void)_this;
+  new (&_impl_) Impl_{
+      decltype(_impl_.since_){nullptr}
+    , decltype(_impl_.cause_){}
+    , /*decltype(_impl_._cached_size_)*/{}};
+
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  if (from._internal_has_since()) {
+    _this->_impl_.since_ = new ::PROTOBUF_NAMESPACE_ID::Timestamp(*from._impl_.since_);
+  }
+  _this->_impl_.cause_ = from._impl_.cause_;
+  // @@protoc_insertion_point(copy_constructor:kaikosdk.StreamIndexServiceQuarantine)
+}
+
+inline void StreamIndexServiceQuarantine::SharedCtor(
+    ::_pb::Arena* arena, bool is_message_owned) {
+  (void)arena;
+  (void)is_message_owned;
+  new (&_impl_) Impl_{
+      decltype(_impl_.since_){nullptr}
+    , decltype(_impl_.cause_){0}
+    , /*decltype(_impl_._cached_size_)*/{}
+  };
+}
+
+StreamIndexServiceQuarantine::~StreamIndexServiceQuarantine() {
+  // @@protoc_insertion_point(destructor:kaikosdk.StreamIndexServiceQuarantine)
+  if (auto *arena = _internal_metadata_.DeleteReturnArena<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>()) {
+  (void)arena;
+    return;
+  }
+  SharedDtor();
+}
+
+inline void StreamIndexServiceQuarantine::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+  if (this != internal_default_instance()) delete _impl_.since_;
+}
+
+void StreamIndexServiceQuarantine::SetCachedSize(int size) const {
+  _impl_._cached_size_.Set(size);
+}
+
+void StreamIndexServiceQuarantine::Clear() {
+// @@protoc_insertion_point(message_clear_start:kaikosdk.StreamIndexServiceQuarantine)
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  if (GetArenaForAllocation() == nullptr && _impl_.since_ != nullptr) {
+    delete _impl_.since_;
+  }
+  _impl_.since_ = nullptr;
+  _impl_.cause_ = 0;
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* StreamIndexServiceQuarantine::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  while (!ctx->Done(&ptr)) {
+    uint32_t tag;
+    ptr = ::_pbi::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // .kaikosdk.QuarantineCause cause = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 8)) {
+          uint64_t val = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+          _internal_set_cause(static_cast<::kaikosdk::QuarantineCause>(val));
+        } else
+          goto handle_unusual;
+        continue;
+      // .google.protobuf.Timestamp since = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 18)) {
+          ptr = ctx->ParseMessage(_internal_mutable_since(), ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      default:
+        goto handle_unusual;
+    }  // switch
+  handle_unusual:
+    if ((tag == 0) || ((tag & 7) == 4)) {
+      CHK_(ptr);
+      ctx->SetLastTag(tag);
+      goto message_done;
+    }
+    ptr = UnknownFieldParse(
+        tag,
+        _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+        ptr, ctx);
+    CHK_(ptr != nullptr);
+  }  // while
+message_done:
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto message_done;
+#undef CHK_
+}
+
+uint8_t* StreamIndexServiceQuarantine::_InternalSerialize(
+    uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:kaikosdk.StreamIndexServiceQuarantine)
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  // .kaikosdk.QuarantineCause cause = 1;
+  if (this->_internal_cause() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteEnumToArray(
+      1, this->_internal_cause(), target);
+  }
+
+  // .google.protobuf.Timestamp since = 2;
+  if (this->_internal_has_since()) {
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+      InternalWriteMessage(2, _Internal::since(this),
+        _Internal::since(this).GetCachedSize(), target, stream);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:kaikosdk.StreamIndexServiceQuarantine)
+  return target;
+}
+
+size_t StreamIndexServiceQuarantine::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:kaikosdk.StreamIndexServiceQuarantine)
+  size_t total_size = 0;
+
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // .google.protobuf.Timestamp since = 2;
+  if (this->_internal_has_since()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
+        *_impl_.since_);
+  }
+
+  // .kaikosdk.QuarantineCause cause = 1;
+  if (this->_internal_cause() != 0) {
+    total_size += 1 +
+      ::_pbi::WireFormatLite::EnumSize(this->_internal_cause());
+  }
+
+  return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
+}
+
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData StreamIndexServiceQuarantine::_class_data_ = {
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSourceCheck,
+    StreamIndexServiceQuarantine::MergeImpl
+};
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*StreamIndexServiceQuarantine::GetClassData() const { return &_class_data_; }
+
+
+void StreamIndexServiceQuarantine::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg) {
+  auto* const _this = static_cast<StreamIndexServiceQuarantine*>(&to_msg);
+  auto& from = static_cast<const StreamIndexServiceQuarantine&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:kaikosdk.StreamIndexServiceQuarantine)
+  GOOGLE_DCHECK_NE(&from, _this);
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  if (from._internal_has_since()) {
+    _this->_internal_mutable_since()->::PROTOBUF_NAMESPACE_ID::Timestamp::MergeFrom(
+        from._internal_since());
+  }
+  if (from._internal_cause() != 0) {
+    _this->_internal_set_cause(from._internal_cause());
+  }
+  _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void StreamIndexServiceQuarantine::CopyFrom(const StreamIndexServiceQuarantine& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:kaikosdk.StreamIndexServiceQuarantine)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool StreamIndexServiceQuarantine::IsInitialized() const {
+  return true;
+}
+
+void StreamIndexServiceQuarantine::InternalSwap(StreamIndexServiceQuarantine* other) {
+  using std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  ::PROTOBUF_NAMESPACE_ID::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(StreamIndexServiceQuarantine, _impl_.cause_)
+      + sizeof(StreamIndexServiceQuarantine::_impl_.cause_)
+      - PROTOBUF_FIELD_OFFSET(StreamIndexServiceQuarantine, _impl_.since_)>(
+          reinterpret_cast<char*>(&_impl_.since_),
+          reinterpret_cast<char*>(&other->_impl_.since_));
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata StreamIndexServiceQuarantine::GetMetadata() const {
+  return ::_pbi::AssignDescriptors(
+      &descriptor_table_sdk_2fstream_2findex_5fv1_2fresponse_2eproto_getter, &descriptor_table_sdk_2fstream_2findex_5fv1_2fresponse_2eproto_once,
+      file_level_metadata_sdk_2fstream_2findex_5fv1_2fresponse_2eproto[7]);
+}
+
+// ===================================================================
+
 class StreamIndexServiceResponseV1::_Internal {
  public:
   using HasBits = decltype(std::declval<StreamIndexServiceResponseV1>()._impl_._has_bits_);
@@ -2581,6 +2888,7 @@ class StreamIndexServiceResponseV1::_Internal {
   static void set_has_incident_id(HasBits* has_bits) {
     (*has_bits)[0] |= 2u;
   }
+  static const ::kaikosdk::StreamIndexServiceQuarantine& quarantine(const StreamIndexServiceResponseV1* msg);
 };
 
 const ::kaikosdk::DataInterval&
@@ -2610,6 +2918,10 @@ StreamIndexServiceResponseV1::_Internal::last_micro_price(const StreamIndexServi
 const ::PROTOBUF_NAMESPACE_ID::Timestamp&
 StreamIndexServiceResponseV1::_Internal::initial_publication_ts(const StreamIndexServiceResponseV1* msg) {
   return *msg->_impl_.initial_publication_ts_;
+}
+const ::kaikosdk::StreamIndexServiceQuarantine&
+StreamIndexServiceResponseV1::_Internal::quarantine(const StreamIndexServiceResponseV1* msg) {
+  return *msg->_impl_.quarantine_;
 }
 void StreamIndexServiceResponseV1::clear_interval() {
   if (GetArenaForAllocation() == nullptr && _impl_.interval_ != nullptr) {
@@ -2666,8 +2978,10 @@ StreamIndexServiceResponseV1::StreamIndexServiceResponseV1(const StreamIndexServ
     , decltype(_impl_.fallback_info_){nullptr}
     , decltype(_impl_.last_micro_price_){nullptr}
     , decltype(_impl_.initial_publication_ts_){nullptr}
+    , decltype(_impl_.quarantine_){nullptr}
     , decltype(_impl_.commodity_){}
-    , decltype(_impl_.restatement_status_){}};
+    , decltype(_impl_.restatement_status_){}
+    , decltype(_impl_.kaiko_status_){}};
 
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
   _impl_.index_code_.InitDefault();
@@ -2731,9 +3045,12 @@ StreamIndexServiceResponseV1::StreamIndexServiceResponseV1(const StreamIndexServ
   if (from._internal_has_initial_publication_ts()) {
     _this->_impl_.initial_publication_ts_ = new ::PROTOBUF_NAMESPACE_ID::Timestamp(*from._impl_.initial_publication_ts_);
   }
+  if (from._internal_has_quarantine()) {
+    _this->_impl_.quarantine_ = new ::kaikosdk::StreamIndexServiceQuarantine(*from._impl_.quarantine_);
+  }
   ::memcpy(&_impl_.commodity_, &from._impl_.commodity_,
-    static_cast<size_t>(reinterpret_cast<char*>(&_impl_.restatement_status_) -
-    reinterpret_cast<char*>(&_impl_.commodity_)) + sizeof(_impl_.restatement_status_));
+    static_cast<size_t>(reinterpret_cast<char*>(&_impl_.kaiko_status_) -
+    reinterpret_cast<char*>(&_impl_.commodity_)) + sizeof(_impl_.kaiko_status_));
   // @@protoc_insertion_point(copy_constructor:kaikosdk.StreamIndexServiceResponseV1)
 }
 
@@ -2759,8 +3076,10 @@ inline void StreamIndexServiceResponseV1::SharedCtor(
     , decltype(_impl_.fallback_info_){nullptr}
     , decltype(_impl_.last_micro_price_){nullptr}
     , decltype(_impl_.initial_publication_ts_){nullptr}
+    , decltype(_impl_.quarantine_){nullptr}
     , decltype(_impl_.commodity_){0}
     , decltype(_impl_.restatement_status_){false}
+    , decltype(_impl_.kaiko_status_){0}
   };
   _impl_.index_code_.InitDefault();
   #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
@@ -2810,6 +3129,7 @@ inline void StreamIndexServiceResponseV1::SharedDtor() {
   if (this != internal_default_instance()) delete _impl_.fallback_info_;
   if (this != internal_default_instance()) delete _impl_.last_micro_price_;
   if (this != internal_default_instance()) delete _impl_.initial_publication_ts_;
+  if (this != internal_default_instance()) delete _impl_.quarantine_;
 }
 
 void StreamIndexServiceResponseV1::SetCachedSize(int size) const {
@@ -2867,8 +3187,13 @@ void StreamIndexServiceResponseV1::Clear() {
       _impl_.initial_publication_ts_->Clear();
     }
   }
+  if (GetArenaForAllocation() == nullptr && _impl_.quarantine_ != nullptr) {
+    delete _impl_.quarantine_;
+  }
+  _impl_.quarantine_ = nullptr;
   _impl_.commodity_ = 0;
   _impl_.restatement_status_ = false;
+  _impl_.kaiko_status_ = 0;
   _impl_._has_bits_.Clear();
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
 }
@@ -3045,6 +3370,23 @@ const char* StreamIndexServiceResponseV1::_InternalParse(const char* ptr, ::_pbi
         } else
           goto handle_unusual;
         continue;
+      // .kaikosdk.StreamIndexServiceQuarantine quarantine = 19;
+      case 19:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 154)) {
+          ptr = ctx->ParseMessage(_internal_mutable_quarantine(), ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // .kaikosdk.KaikoStatus kaiko_status = 20;
+      case 20:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 160)) {
+          uint64_t val = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+          _internal_set_kaiko_status(static_cast<::kaikosdk::KaikoStatus>(val));
+        } else
+          goto handle_unusual;
+        continue;
       default:
         goto handle_unusual;
     }  // switch
@@ -3213,6 +3555,20 @@ uint8_t* StreamIndexServiceResponseV1::_InternalSerialize(
         18, this->_internal_incident_id(), target);
   }
 
+  // .kaikosdk.StreamIndexServiceQuarantine quarantine = 19;
+  if (this->_internal_has_quarantine()) {
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+      InternalWriteMessage(19, _Internal::quarantine(this),
+        _Internal::quarantine(this).GetCachedSize(), target, stream);
+  }
+
+  // .kaikosdk.KaikoStatus kaiko_status = 20;
+  if (this->_internal_kaiko_status() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteEnumToArray(
+      20, this->_internal_kaiko_status(), target);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
@@ -3340,6 +3696,13 @@ size_t StreamIndexServiceResponseV1::ByteSizeLong() const {
     }
 
   }
+  // .kaikosdk.StreamIndexServiceQuarantine quarantine = 19;
+  if (this->_internal_has_quarantine()) {
+    total_size += 2 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
+        *_impl_.quarantine_);
+  }
+
   // .kaikosdk.StreamIndexCommodity commodity = 2;
   if (this->_internal_commodity() != 0) {
     total_size += 1 +
@@ -3349,6 +3712,12 @@ size_t StreamIndexServiceResponseV1::ByteSizeLong() const {
   // optional bool restatement_status = 15;
   if (cached_has_bits & 0x00000010u) {
     total_size += 1 + 1;
+  }
+
+  // .kaikosdk.KaikoStatus kaiko_status = 20;
+  if (this->_internal_kaiko_status() != 0) {
+    total_size += 2 +
+      ::_pbi::WireFormatLite::EnumSize(this->_internal_kaiko_status());
   }
 
   return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
@@ -3420,11 +3789,18 @@ void StreamIndexServiceResponseV1::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& t
           from._internal_initial_publication_ts());
     }
   }
+  if (from._internal_has_quarantine()) {
+    _this->_internal_mutable_quarantine()->::kaikosdk::StreamIndexServiceQuarantine::MergeFrom(
+        from._internal_quarantine());
+  }
   if (from._internal_commodity() != 0) {
     _this->_internal_set_commodity(from._internal_commodity());
   }
   if (cached_has_bits & 0x00000010u) {
     _this->_internal_set_restatement_status(from._internal_restatement_status());
+  }
+  if (from._internal_kaiko_status() != 0) {
+    _this->_internal_set_kaiko_status(from._internal_kaiko_status());
   }
   _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
 }
@@ -3470,8 +3846,8 @@ void StreamIndexServiceResponseV1::InternalSwap(StreamIndexServiceResponseV1* ot
       &other->_impl_.incident_id_, rhs_arena
   );
   ::PROTOBUF_NAMESPACE_ID::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(StreamIndexServiceResponseV1, _impl_.restatement_status_)
-      + sizeof(StreamIndexServiceResponseV1::_impl_.restatement_status_)
+      PROTOBUF_FIELD_OFFSET(StreamIndexServiceResponseV1, _impl_.kaiko_status_)
+      + sizeof(StreamIndexServiceResponseV1::_impl_.kaiko_status_)
       - PROTOBUF_FIELD_OFFSET(StreamIndexServiceResponseV1, _impl_.interval_)>(
           reinterpret_cast<char*>(&_impl_.interval_),
           reinterpret_cast<char*>(&other->_impl_.interval_));
@@ -3480,7 +3856,7 @@ void StreamIndexServiceResponseV1::InternalSwap(StreamIndexServiceResponseV1* ot
 ::PROTOBUF_NAMESPACE_ID::Metadata StreamIndexServiceResponseV1::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_sdk_2fstream_2findex_5fv1_2fresponse_2eproto_getter, &descriptor_table_sdk_2fstream_2findex_5fv1_2fresponse_2eproto_once,
-      file_level_metadata_sdk_2fstream_2findex_5fv1_2fresponse_2eproto[7]);
+      file_level_metadata_sdk_2fstream_2findex_5fv1_2fresponse_2eproto[8]);
 }
 
 // @@protoc_insertion_point(namespace_scope)
@@ -3513,6 +3889,10 @@ Arena::CreateMaybeMessage< ::kaikosdk::StreamIndexServiceResponseBaseAsset >(Are
 template<> PROTOBUF_NOINLINE ::kaikosdk::FallbackInfo*
 Arena::CreateMaybeMessage< ::kaikosdk::FallbackInfo >(Arena* arena) {
   return Arena::CreateMessageInternal< ::kaikosdk::FallbackInfo >(arena);
+}
+template<> PROTOBUF_NOINLINE ::kaikosdk::StreamIndexServiceQuarantine*
+Arena::CreateMaybeMessage< ::kaikosdk::StreamIndexServiceQuarantine >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::kaikosdk::StreamIndexServiceQuarantine >(arena);
 }
 template<> PROTOBUF_NOINLINE ::kaikosdk::StreamIndexServiceResponseV1*
 Arena::CreateMaybeMessage< ::kaikosdk::StreamIndexServiceResponseV1 >(Arena* arena) {

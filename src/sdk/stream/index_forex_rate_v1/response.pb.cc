@@ -85,8 +85,10 @@ PROTOBUF_CONSTEXPR StreamIndexForexRateServiceResponseV1::StreamIndexForexRateSe
   , /*decltype(_impl_.composition_)*/nullptr
   , /*decltype(_impl_.ts_event_)*/nullptr
   , /*decltype(_impl_.detail_)*/nullptr
+  , /*decltype(_impl_.quarantine_)*/nullptr
   , /*decltype(_impl_.price_)*/0
   , /*decltype(_impl_.commodity_)*/0
+  , /*decltype(_impl_.kaiko_status_)*/0
   , /*decltype(_impl_._cached_size_)*/{}} {}
 struct StreamIndexForexRateServiceResponseV1DefaultTypeInternal {
   PROTOBUF_CONSTEXPR StreamIndexForexRateServiceResponseV1DefaultTypeInternal()
@@ -149,6 +151,8 @@ const uint32_t TableStruct_sdk_2fstream_2findex_5fforex_5frate_5fv1_2fresponse_2
   PROTOBUF_FIELD_OFFSET(::kaikosdk::StreamIndexForexRateServiceResponseV1, _impl_.price_),
   PROTOBUF_FIELD_OFFSET(::kaikosdk::StreamIndexForexRateServiceResponseV1, _impl_.ts_event_),
   PROTOBUF_FIELD_OFFSET(::kaikosdk::StreamIndexForexRateServiceResponseV1, _impl_.detail_),
+  PROTOBUF_FIELD_OFFSET(::kaikosdk::StreamIndexForexRateServiceResponseV1, _impl_.kaiko_status_),
+  PROTOBUF_FIELD_OFFSET(::kaikosdk::StreamIndexForexRateServiceResponseV1, _impl_.quarantine_),
 };
 static const ::_pbi::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) = {
   { 0, -1, -1, sizeof(::kaikosdk::StreamForexIndexPublic)},
@@ -170,43 +174,48 @@ const char descriptor_table_protodef_sdk_2fstream_2findex_5fforex_5frate_5fv1_2f
   "\n-sdk/stream/index_forex_rate_v1/respons"
   "e.proto\022\010kaikosdk\032\037google/protobuf/times"
   "tamp.proto\032\034sdk/core/data_interval.proto"
-  "\032#sdk/stream/index_v1/commodity.proto\"T\n"
-  "\026StreamForexIndexPublic\022\014\n\004name\030\001 \001(\t\022,\n"
-  "\010ts_event\030\002 \001(\0132\032.google.protobuf.Timest"
-  "amp\"c\n\026StreamForexIndexDetail\022\014\n\004name\030\001 "
-  "\001(\t\022\r\n\005price\030\002 \001(\001\022,\n\010ts_event\030\003 \001(\0132\032.g"
-  "oogle.protobuf.Timestamp\"\217\001\n%StreamForex"
-  "IndexServiceResponseDetail\0224\n\nunderlying"
-  "\030\001 \001(\0132 .kaikosdk.StreamForexIndexDetail"
-  "\0220\n\006fxrate\030\002 \001(\0132 .kaikosdk.StreamForexI"
-  "ndexDetail\"\217\001\n%StreamForexIndexServiceRe"
-  "sponsePublic\0224\n\nunderlying\030\001 \001(\0132 .kaiko"
-  "sdk.StreamForexIndexPublic\0220\n\006fxrate\030\002 \001"
-  "(\0132 .kaikosdk.StreamForexIndexPublic\"\334\002\n"
-  "%StreamIndexForexRateServiceResponseV1\022\022"
-  "\n\nindex_code\030\001 \001(\t\0221\n\tcommodity\030\002 \001(\0162\036."
-  "kaikosdk.StreamIndexCommodity\022(\n\010interva"
-  "l\030\003 \001(\0132\026.kaikosdk.DataInterval\022D\n\013compo"
-  "sition\030\004 \001(\0132/.kaikosdk.StreamForexIndex"
-  "ServiceResponsePublic\022\r\n\005price\030\005 \001(\001\022,\n\010"
-  "ts_event\030\006 \001(\0132\032.google.protobuf.Timesta"
-  "mp\022\?\n\006detail\030\007 \001(\0132/.kaikosdk.StreamFore"
-  "xIndexServiceResponseDetailB\241\001\n(com.kaik"
-  "o.sdk.stream.index_forex_rate_v1P\001ZPgith"
-  "ub.com/kaikodata/kaiko-go-sdk/stream/ind"
-  "ex_forex_rate_v1;index_forex_rate_v1\252\002 K"
-  "aikoSdk.Stream.IndexForexRateV1b\006proto3"
+  "\032#sdk/stream/index_v1/commodity.proto\032\"s"
+  "dk/stream/index_v1/response.proto\"T\n\026Str"
+  "eamForexIndexPublic\022\014\n\004name\030\001 \001(\t\022,\n\010ts_"
+  "event\030\002 \001(\0132\032.google.protobuf.Timestamp\""
+  "c\n\026StreamForexIndexDetail\022\014\n\004name\030\001 \001(\t\022"
+  "\r\n\005price\030\002 \001(\001\022,\n\010ts_event\030\003 \001(\0132\032.googl"
+  "e.protobuf.Timestamp\"\217\001\n%StreamForexInde"
+  "xServiceResponseDetail\0224\n\nunderlying\030\001 \001"
+  "(\0132 .kaikosdk.StreamForexIndexDetail\0220\n\006"
+  "fxrate\030\002 \001(\0132 .kaikosdk.StreamForexIndex"
+  "Detail\"\217\001\n%StreamForexIndexServiceRespon"
+  "sePublic\0224\n\nunderlying\030\001 \001(\0132 .kaikosdk."
+  "StreamForexIndexPublic\0220\n\006fxrate\030\002 \001(\0132 "
+  ".kaikosdk.StreamForexIndexPublic\"\305\003\n%Str"
+  "eamIndexForexRateServiceResponseV1\022\022\n\nin"
+  "dex_code\030\001 \001(\t\0221\n\tcommodity\030\002 \001(\0162\036.kaik"
+  "osdk.StreamIndexCommodity\022(\n\010interval\030\003 "
+  "\001(\0132\026.kaikosdk.DataInterval\022D\n\013compositi"
+  "on\030\004 \001(\0132/.kaikosdk.StreamForexIndexServ"
+  "iceResponsePublic\022\r\n\005price\030\005 \001(\001\022,\n\010ts_e"
+  "vent\030\006 \001(\0132\032.google.protobuf.Timestamp\022\?"
+  "\n\006detail\030\007 \001(\0132/.kaikosdk.StreamForexInd"
+  "exServiceResponseDetail\022+\n\014kaiko_status\030"
+  "\010 \001(\0162\025.kaikosdk.KaikoStatus\022:\n\nquaranti"
+  "ne\030\t \001(\0132&.kaikosdk.StreamIndexServiceQu"
+  "arantineB\241\001\n(com.kaiko.sdk.stream.index_"
+  "forex_rate_v1P\001ZPgithub.com/kaikodata/ka"
+  "iko-go-sdk/stream/index_forex_rate_v1;in"
+  "dex_forex_rate_v1\252\002 KaikoSdk.Stream.Inde"
+  "xForexRateV1b\006proto3"
   ;
-static const ::_pbi::DescriptorTable* const descriptor_table_sdk_2fstream_2findex_5fforex_5frate_5fv1_2fresponse_2eproto_deps[3] = {
+static const ::_pbi::DescriptorTable* const descriptor_table_sdk_2fstream_2findex_5fforex_5frate_5fv1_2fresponse_2eproto_deps[4] = {
   &::descriptor_table_google_2fprotobuf_2ftimestamp_2eproto,
   &::descriptor_table_sdk_2fcore_2fdata_5finterval_2eproto,
   &::descriptor_table_sdk_2fstream_2findex_5fv1_2fcommodity_2eproto,
+  &::descriptor_table_sdk_2fstream_2findex_5fv1_2fresponse_2eproto,
 };
 static ::_pbi::once_flag descriptor_table_sdk_2fstream_2findex_5fforex_5frate_5fv1_2fresponse_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_sdk_2fstream_2findex_5fforex_5frate_5fv1_2fresponse_2eproto = {
-    false, false, 1159, descriptor_table_protodef_sdk_2fstream_2findex_5fforex_5frate_5fv1_2fresponse_2eproto,
+    false, false, 1300, descriptor_table_protodef_sdk_2fstream_2findex_5fforex_5frate_5fv1_2fresponse_2eproto,
     "sdk/stream/index_forex_rate_v1/response.proto",
-    &descriptor_table_sdk_2fstream_2findex_5fforex_5frate_5fv1_2fresponse_2eproto_once, descriptor_table_sdk_2fstream_2findex_5fforex_5frate_5fv1_2fresponse_2eproto_deps, 3, 5,
+    &descriptor_table_sdk_2fstream_2findex_5fforex_5frate_5fv1_2fresponse_2eproto_once, descriptor_table_sdk_2fstream_2findex_5fforex_5frate_5fv1_2fresponse_2eproto_deps, 4, 5,
     schemas, file_default_instances, TableStruct_sdk_2fstream_2findex_5fforex_5frate_5fv1_2fresponse_2eproto::offsets,
     file_level_metadata_sdk_2fstream_2findex_5fforex_5frate_5fv1_2fresponse_2eproto, file_level_enum_descriptors_sdk_2fstream_2findex_5fforex_5frate_5fv1_2fresponse_2eproto,
     file_level_service_descriptors_sdk_2fstream_2findex_5fforex_5frate_5fv1_2fresponse_2eproto,
@@ -1250,6 +1259,7 @@ class StreamIndexForexRateServiceResponseV1::_Internal {
   static const ::kaikosdk::StreamForexIndexServiceResponsePublic& composition(const StreamIndexForexRateServiceResponseV1* msg);
   static const ::PROTOBUF_NAMESPACE_ID::Timestamp& ts_event(const StreamIndexForexRateServiceResponseV1* msg);
   static const ::kaikosdk::StreamForexIndexServiceResponseDetail& detail(const StreamIndexForexRateServiceResponseV1* msg);
+  static const ::kaikosdk::StreamIndexServiceQuarantine& quarantine(const StreamIndexForexRateServiceResponseV1* msg);
 };
 
 const ::kaikosdk::DataInterval&
@@ -1268,6 +1278,10 @@ const ::kaikosdk::StreamForexIndexServiceResponseDetail&
 StreamIndexForexRateServiceResponseV1::_Internal::detail(const StreamIndexForexRateServiceResponseV1* msg) {
   return *msg->_impl_.detail_;
 }
+const ::kaikosdk::StreamIndexServiceQuarantine&
+StreamIndexForexRateServiceResponseV1::_Internal::quarantine(const StreamIndexForexRateServiceResponseV1* msg) {
+  return *msg->_impl_.quarantine_;
+}
 void StreamIndexForexRateServiceResponseV1::clear_interval() {
   if (GetArenaForAllocation() == nullptr && _impl_.interval_ != nullptr) {
     delete _impl_.interval_;
@@ -1279,6 +1293,12 @@ void StreamIndexForexRateServiceResponseV1::clear_ts_event() {
     delete _impl_.ts_event_;
   }
   _impl_.ts_event_ = nullptr;
+}
+void StreamIndexForexRateServiceResponseV1::clear_quarantine() {
+  if (GetArenaForAllocation() == nullptr && _impl_.quarantine_ != nullptr) {
+    delete _impl_.quarantine_;
+  }
+  _impl_.quarantine_ = nullptr;
 }
 StreamIndexForexRateServiceResponseV1::StreamIndexForexRateServiceResponseV1(::PROTOBUF_NAMESPACE_ID::Arena* arena,
                          bool is_message_owned)
@@ -1295,8 +1315,10 @@ StreamIndexForexRateServiceResponseV1::StreamIndexForexRateServiceResponseV1(con
     , decltype(_impl_.composition_){nullptr}
     , decltype(_impl_.ts_event_){nullptr}
     , decltype(_impl_.detail_){nullptr}
+    , decltype(_impl_.quarantine_){nullptr}
     , decltype(_impl_.price_){}
     , decltype(_impl_.commodity_){}
+    , decltype(_impl_.kaiko_status_){}
     , /*decltype(_impl_._cached_size_)*/{}};
 
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
@@ -1320,9 +1342,12 @@ StreamIndexForexRateServiceResponseV1::StreamIndexForexRateServiceResponseV1(con
   if (from._internal_has_detail()) {
     _this->_impl_.detail_ = new ::kaikosdk::StreamForexIndexServiceResponseDetail(*from._impl_.detail_);
   }
+  if (from._internal_has_quarantine()) {
+    _this->_impl_.quarantine_ = new ::kaikosdk::StreamIndexServiceQuarantine(*from._impl_.quarantine_);
+  }
   ::memcpy(&_impl_.price_, &from._impl_.price_,
-    static_cast<size_t>(reinterpret_cast<char*>(&_impl_.commodity_) -
-    reinterpret_cast<char*>(&_impl_.price_)) + sizeof(_impl_.commodity_));
+    static_cast<size_t>(reinterpret_cast<char*>(&_impl_.kaiko_status_) -
+    reinterpret_cast<char*>(&_impl_.price_)) + sizeof(_impl_.kaiko_status_));
   // @@protoc_insertion_point(copy_constructor:kaikosdk.StreamIndexForexRateServiceResponseV1)
 }
 
@@ -1336,8 +1361,10 @@ inline void StreamIndexForexRateServiceResponseV1::SharedCtor(
     , decltype(_impl_.composition_){nullptr}
     , decltype(_impl_.ts_event_){nullptr}
     , decltype(_impl_.detail_){nullptr}
+    , decltype(_impl_.quarantine_){nullptr}
     , decltype(_impl_.price_){0}
     , decltype(_impl_.commodity_){0}
+    , decltype(_impl_.kaiko_status_){0}
     , /*decltype(_impl_._cached_size_)*/{}
   };
   _impl_.index_code_.InitDefault();
@@ -1362,6 +1389,7 @@ inline void StreamIndexForexRateServiceResponseV1::SharedDtor() {
   if (this != internal_default_instance()) delete _impl_.composition_;
   if (this != internal_default_instance()) delete _impl_.ts_event_;
   if (this != internal_default_instance()) delete _impl_.detail_;
+  if (this != internal_default_instance()) delete _impl_.quarantine_;
 }
 
 void StreamIndexForexRateServiceResponseV1::SetCachedSize(int size) const {
@@ -1391,9 +1419,13 @@ void StreamIndexForexRateServiceResponseV1::Clear() {
     delete _impl_.detail_;
   }
   _impl_.detail_ = nullptr;
+  if (GetArenaForAllocation() == nullptr && _impl_.quarantine_ != nullptr) {
+    delete _impl_.quarantine_;
+  }
+  _impl_.quarantine_ = nullptr;
   ::memset(&_impl_.price_, 0, static_cast<size_t>(
-      reinterpret_cast<char*>(&_impl_.commodity_) -
-      reinterpret_cast<char*>(&_impl_.price_)) + sizeof(_impl_.commodity_));
+      reinterpret_cast<char*>(&_impl_.kaiko_status_) -
+      reinterpret_cast<char*>(&_impl_.price_)) + sizeof(_impl_.kaiko_status_));
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
 }
 
@@ -1458,6 +1490,23 @@ const char* StreamIndexForexRateServiceResponseV1::_InternalParse(const char* pt
       case 7:
         if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 58)) {
           ptr = ctx->ParseMessage(_internal_mutable_detail(), ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // .kaikosdk.KaikoStatus kaiko_status = 8;
+      case 8:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 64)) {
+          uint64_t val = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+          _internal_set_kaiko_status(static_cast<::kaikosdk::KaikoStatus>(val));
+        } else
+          goto handle_unusual;
+        continue;
+      // .kaikosdk.StreamIndexServiceQuarantine quarantine = 9;
+      case 9:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 74)) {
+          ptr = ctx->ParseMessage(_internal_mutable_quarantine(), ptr);
           CHK_(ptr);
         } else
           goto handle_unusual;
@@ -1546,6 +1595,20 @@ uint8_t* StreamIndexForexRateServiceResponseV1::_InternalSerialize(
         _Internal::detail(this).GetCachedSize(), target, stream);
   }
 
+  // .kaikosdk.KaikoStatus kaiko_status = 8;
+  if (this->_internal_kaiko_status() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteEnumToArray(
+      8, this->_internal_kaiko_status(), target);
+  }
+
+  // .kaikosdk.StreamIndexServiceQuarantine quarantine = 9;
+  if (this->_internal_has_quarantine()) {
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+      InternalWriteMessage(9, _Internal::quarantine(this),
+        _Internal::quarantine(this).GetCachedSize(), target, stream);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
@@ -1597,6 +1660,13 @@ size_t StreamIndexForexRateServiceResponseV1::ByteSizeLong() const {
         *_impl_.detail_);
   }
 
+  // .kaikosdk.StreamIndexServiceQuarantine quarantine = 9;
+  if (this->_internal_has_quarantine()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
+        *_impl_.quarantine_);
+  }
+
   // double price = 5;
   static_assert(sizeof(uint64_t) == sizeof(double), "Code assumes uint64_t and double are the same size.");
   double tmp_price = this->_internal_price();
@@ -1610,6 +1680,12 @@ size_t StreamIndexForexRateServiceResponseV1::ByteSizeLong() const {
   if (this->_internal_commodity() != 0) {
     total_size += 1 +
       ::_pbi::WireFormatLite::EnumSize(this->_internal_commodity());
+  }
+
+  // .kaikosdk.KaikoStatus kaiko_status = 8;
+  if (this->_internal_kaiko_status() != 0) {
+    total_size += 1 +
+      ::_pbi::WireFormatLite::EnumSize(this->_internal_kaiko_status());
   }
 
   return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
@@ -1649,6 +1725,10 @@ void StreamIndexForexRateServiceResponseV1::MergeImpl(::PROTOBUF_NAMESPACE_ID::M
     _this->_internal_mutable_detail()->::kaikosdk::StreamForexIndexServiceResponseDetail::MergeFrom(
         from._internal_detail());
   }
+  if (from._internal_has_quarantine()) {
+    _this->_internal_mutable_quarantine()->::kaikosdk::StreamIndexServiceQuarantine::MergeFrom(
+        from._internal_quarantine());
+  }
   static_assert(sizeof(uint64_t) == sizeof(double), "Code assumes uint64_t and double are the same size.");
   double tmp_price = from._internal_price();
   uint64_t raw_price;
@@ -1658,6 +1738,9 @@ void StreamIndexForexRateServiceResponseV1::MergeImpl(::PROTOBUF_NAMESPACE_ID::M
   }
   if (from._internal_commodity() != 0) {
     _this->_internal_set_commodity(from._internal_commodity());
+  }
+  if (from._internal_kaiko_status() != 0) {
+    _this->_internal_set_kaiko_status(from._internal_kaiko_status());
   }
   _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
 }
@@ -1683,8 +1766,8 @@ void StreamIndexForexRateServiceResponseV1::InternalSwap(StreamIndexForexRateSer
       &other->_impl_.index_code_, rhs_arena
   );
   ::PROTOBUF_NAMESPACE_ID::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(StreamIndexForexRateServiceResponseV1, _impl_.commodity_)
-      + sizeof(StreamIndexForexRateServiceResponseV1::_impl_.commodity_)
+      PROTOBUF_FIELD_OFFSET(StreamIndexForexRateServiceResponseV1, _impl_.kaiko_status_)
+      + sizeof(StreamIndexForexRateServiceResponseV1::_impl_.kaiko_status_)
       - PROTOBUF_FIELD_OFFSET(StreamIndexForexRateServiceResponseV1, _impl_.interval_)>(
           reinterpret_cast<char*>(&_impl_.interval_),
           reinterpret_cast<char*>(&other->_impl_.interval_));

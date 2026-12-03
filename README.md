@@ -81,6 +81,7 @@ int main() {
 All services expose a `Subscribe` RPC that returns a server-side stream.
 
 - `StreamTradesServiceV1` -- Real-time trades
+- `StreamLiquidationEventsServiceV1` -- Liquidation events
 - `StreamMarketUpdateServiceV1` -- Market updates
 - `StreamAggregatedQuoteServiceV2` -- Aggregated quotes
 - `StreamAggregatedPriceServiceV1` -- Aggregated prices
@@ -91,6 +92,10 @@ All services expose a `Subscribe` RPC that returns a server-side stream.
 - `StreamAggregatesSpotDirectExchangeRateV2ServiceV1` -- Direct exchange rates
 - `StreamOrderbookL2ServiceV1` -- Level 2 order book
 - `StreamOrderbookL2ReplayServiceV1` -- Level 2 order book replay
+- `StreamIndexOBRateServiceV1` -- Order-book based index rates
+- `StreamIndexOBRateReplayServiceV1` -- Order-book based index rates replay
+- `StreamIndexAggregatedOBServiceV1` -- Consolidated order book behind an order-book rate
+- `StreamIndexAggregatedOBReplayServiceV1` -- Consolidated order book replay
 - `StreamIndexServiceV1` -- Index values
 - `StreamIndexMultiAssetsServiceV1` -- Multi-asset index values
 - `StreamIndexForexRateServiceV1` -- Index forex rates
@@ -100,7 +105,6 @@ All services expose a `Subscribe` RPC that returns a server-side stream.
 - `StreamDerivativesInstrumentMetricsServiceV1` -- Derivatives instrument metrics
 - `StreamIvSviParametersServiceV1` -- IV SVI parameters
 - `StreamStakingRatesServiceV1` -- Staking rates
-- `StreamCantonOracleServiceV1` -- Signed Canton pull-oracle data (crypto / NAV feeds)
 - `StreamCantonOracleServiceV2` -- Signed Canton pull-oracle payloads V2
 - `StreamEvmOracleServiceV1` -- EVM pull-oracle EIP-712 signed prices
 

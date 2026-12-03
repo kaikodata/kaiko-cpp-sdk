@@ -3598,1266 +3598,6 @@ class StreamOrderbookL2ReplayServiceV1 final {
   typedef WithSplitStreamingMethod_Subscribe<Service > StreamedService;
 };
 
-// Service for streaming Constant Duration Indices V1
-class StreamConstantDurationIndicesServiceV1 final {
- public:
-  static constexpr char const* service_full_name() {
-    return "kaikosdk.StreamConstantDurationIndicesServiceV1";
-  }
-  class StubInterface {
-   public:
-    virtual ~StubInterface() {}
-    // Subscribe
-    std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>> Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1& request) {
-      return std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>>(SubscribeRaw(context, request));
-    }
-    std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>> AsyncSubscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1& request, ::grpc::CompletionQueue* cq, void* tag) {
-      return std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>>(AsyncSubscribeRaw(context, request, cq, tag));
-    }
-    std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>> PrepareAsyncSubscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1& request, ::grpc::CompletionQueue* cq) {
-      return std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>>(PrepareAsyncSubscribeRaw(context, request, cq));
-    }
-    class async_interface {
-     public:
-      virtual ~async_interface() {}
-      // Subscribe
-      virtual void Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1* request, ::grpc::ClientReadReactor< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>* reactor) = 0;
-    };
-    typedef class async_interface experimental_async_interface;
-    virtual class async_interface* async() { return nullptr; }
-    class async_interface* experimental_async() { return async(); }
-   private:
-    virtual ::grpc::ClientReaderInterface< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>* SubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1& request) = 0;
-    virtual ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>* AsyncSubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1& request, ::grpc::CompletionQueue* cq, void* tag) = 0;
-    virtual ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>* PrepareAsyncSubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1& request, ::grpc::CompletionQueue* cq) = 0;
-  };
-  class Stub final : public StubInterface {
-   public:
-    Stub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options = ::grpc::StubOptions());
-    std::unique_ptr< ::grpc::ClientReader< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>> Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1& request) {
-      return std::unique_ptr< ::grpc::ClientReader< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>>(SubscribeRaw(context, request));
-    }
-    std::unique_ptr< ::grpc::ClientAsyncReader< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>> AsyncSubscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1& request, ::grpc::CompletionQueue* cq, void* tag) {
-      return std::unique_ptr< ::grpc::ClientAsyncReader< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>>(AsyncSubscribeRaw(context, request, cq, tag));
-    }
-    std::unique_ptr< ::grpc::ClientAsyncReader< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>> PrepareAsyncSubscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1& request, ::grpc::CompletionQueue* cq) {
-      return std::unique_ptr< ::grpc::ClientAsyncReader< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>>(PrepareAsyncSubscribeRaw(context, request, cq));
-    }
-    class async final :
-      public StubInterface::async_interface {
-     public:
-      void Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1* request, ::grpc::ClientReadReactor< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>* reactor) override;
-     private:
-      friend class Stub;
-      explicit async(Stub* stub): stub_(stub) { }
-      Stub* stub() { return stub_; }
-      Stub* stub_;
-    };
-    class async* async() override { return &async_stub_; }
-
-   private:
-    std::shared_ptr< ::grpc::ChannelInterface> channel_;
-    class async async_stub_{this};
-    ::grpc::ClientReader< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>* SubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1& request) override;
-    ::grpc::ClientAsyncReader< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>* AsyncSubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1& request, ::grpc::CompletionQueue* cq, void* tag) override;
-    ::grpc::ClientAsyncReader< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>* PrepareAsyncSubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1& request, ::grpc::CompletionQueue* cq) override;
-    const ::grpc::internal::RpcMethod rpcmethod_Subscribe_;
-  };
-  static std::unique_ptr<Stub> NewStub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options = ::grpc::StubOptions());
-
-  class Service : public ::grpc::Service {
-   public:
-    Service();
-    virtual ~Service();
-    // Subscribe
-    virtual ::grpc::Status Subscribe(::grpc::ServerContext* context, const ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1* request, ::grpc::ServerWriter< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>* writer);
-  };
-  template <class BaseClass>
-  class WithAsyncMethod_Subscribe : public BaseClass {
-   private:
-    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
-   public:
-    WithAsyncMethod_Subscribe() {
-      ::grpc::Service::MarkMethodAsync(0);
-    }
-    ~WithAsyncMethod_Subscribe() override {
-      BaseClassMustBeDerivedFromService(this);
-    }
-    // disable synchronous version of this method
-    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>* /*writer*/) override {
-      abort();
-      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
-    }
-    void RequestSubscribe(::grpc::ServerContext* context, ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1* request, ::grpc::ServerAsyncWriter< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>* writer, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncServerStreaming(0, context, request, writer, new_call_cq, notification_cq, tag);
-    }
-  };
-  typedef WithAsyncMethod_Subscribe<Service > AsyncService;
-  template <class BaseClass>
-  class WithCallbackMethod_Subscribe : public BaseClass {
-   private:
-    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
-   public:
-    WithCallbackMethod_Subscribe() {
-      ::grpc::Service::MarkMethodCallback(0,
-          new ::grpc::internal::CallbackServerStreamingHandler< ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1, ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>(
-            [this](
-                   ::grpc::CallbackServerContext* context, const ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1* request) { return this->Subscribe(context, request); }));
-    }
-    ~WithCallbackMethod_Subscribe() override {
-      BaseClassMustBeDerivedFromService(this);
-    }
-    // disable synchronous version of this method
-    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>* /*writer*/) override {
-      abort();
-      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
-    }
-    virtual ::grpc::ServerWriteReactor< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>* Subscribe(
-      ::grpc::CallbackServerContext* /*context*/, const ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1* /*request*/)  { return nullptr; }
-  };
-  typedef WithCallbackMethod_Subscribe<Service > CallbackService;
-  typedef CallbackService ExperimentalCallbackService;
-  template <class BaseClass>
-  class WithGenericMethod_Subscribe : public BaseClass {
-   private:
-    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
-   public:
-    WithGenericMethod_Subscribe() {
-      ::grpc::Service::MarkMethodGeneric(0);
-    }
-    ~WithGenericMethod_Subscribe() override {
-      BaseClassMustBeDerivedFromService(this);
-    }
-    // disable synchronous version of this method
-    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>* /*writer*/) override {
-      abort();
-      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
-    }
-  };
-  template <class BaseClass>
-  class WithRawMethod_Subscribe : public BaseClass {
-   private:
-    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
-   public:
-    WithRawMethod_Subscribe() {
-      ::grpc::Service::MarkMethodRaw(0);
-    }
-    ~WithRawMethod_Subscribe() override {
-      BaseClassMustBeDerivedFromService(this);
-    }
-    // disable synchronous version of this method
-    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>* /*writer*/) override {
-      abort();
-      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
-    }
-    void RequestSubscribe(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncWriter< ::grpc::ByteBuffer>* writer, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncServerStreaming(0, context, request, writer, new_call_cq, notification_cq, tag);
-    }
-  };
-  template <class BaseClass>
-  class WithRawCallbackMethod_Subscribe : public BaseClass {
-   private:
-    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
-   public:
-    WithRawCallbackMethod_Subscribe() {
-      ::grpc::Service::MarkMethodRawCallback(0,
-          new ::grpc::internal::CallbackServerStreamingHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
-            [this](
-                   ::grpc::CallbackServerContext* context, const::grpc::ByteBuffer* request) { return this->Subscribe(context, request); }));
-    }
-    ~WithRawCallbackMethod_Subscribe() override {
-      BaseClassMustBeDerivedFromService(this);
-    }
-    // disable synchronous version of this method
-    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>* /*writer*/) override {
-      abort();
-      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
-    }
-    virtual ::grpc::ServerWriteReactor< ::grpc::ByteBuffer>* Subscribe(
-      ::grpc::CallbackServerContext* /*context*/, const ::grpc::ByteBuffer* /*request*/)  { return nullptr; }
-  };
-  typedef Service StreamedUnaryService;
-  template <class BaseClass>
-  class WithSplitStreamingMethod_Subscribe : public BaseClass {
-   private:
-    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
-   public:
-    WithSplitStreamingMethod_Subscribe() {
-      ::grpc::Service::MarkMethodStreamed(0,
-        new ::grpc::internal::SplitServerStreamingHandler<
-          ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1, ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>(
-            [this](::grpc::ServerContext* context,
-                   ::grpc::ServerSplitStreamer<
-                     ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1, ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>* streamer) {
-                       return this->StreamedSubscribe(context,
-                         streamer);
-                  }));
-    }
-    ~WithSplitStreamingMethod_Subscribe() override {
-      BaseClassMustBeDerivedFromService(this);
-    }
-    // disable regular version of this method
-    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>* /*writer*/) override {
-      abort();
-      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
-    }
-    // replace default version of method with split streamed
-    virtual ::grpc::Status StreamedSubscribe(::grpc::ServerContext* context, ::grpc::ServerSplitStreamer< ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1,::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>* server_split_streamer) = 0;
-  };
-  typedef WithSplitStreamingMethod_Subscribe<Service > SplitStreamedService;
-  typedef WithSplitStreamingMethod_Subscribe<Service > StreamedService;
-};
-
-// Service for streaming Composite Indices V1
-class StreamCompositeIndicesServiceV1 final {
- public:
-  static constexpr char const* service_full_name() {
-    return "kaikosdk.StreamCompositeIndicesServiceV1";
-  }
-  class StubInterface {
-   public:
-    virtual ~StubInterface() {}
-    // Subscribe
-    std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>> Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamCompositeIndicesServiceRequestV1& request) {
-      return std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>>(SubscribeRaw(context, request));
-    }
-    std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>> AsyncSubscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamCompositeIndicesServiceRequestV1& request, ::grpc::CompletionQueue* cq, void* tag) {
-      return std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>>(AsyncSubscribeRaw(context, request, cq, tag));
-    }
-    std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>> PrepareAsyncSubscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamCompositeIndicesServiceRequestV1& request, ::grpc::CompletionQueue* cq) {
-      return std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>>(PrepareAsyncSubscribeRaw(context, request, cq));
-    }
-    class async_interface {
-     public:
-      virtual ~async_interface() {}
-      // Subscribe
-      virtual void Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamCompositeIndicesServiceRequestV1* request, ::grpc::ClientReadReactor< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>* reactor) = 0;
-    };
-    typedef class async_interface experimental_async_interface;
-    virtual class async_interface* async() { return nullptr; }
-    class async_interface* experimental_async() { return async(); }
-   private:
-    virtual ::grpc::ClientReaderInterface< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>* SubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamCompositeIndicesServiceRequestV1& request) = 0;
-    virtual ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>* AsyncSubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamCompositeIndicesServiceRequestV1& request, ::grpc::CompletionQueue* cq, void* tag) = 0;
-    virtual ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>* PrepareAsyncSubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamCompositeIndicesServiceRequestV1& request, ::grpc::CompletionQueue* cq) = 0;
-  };
-  class Stub final : public StubInterface {
-   public:
-    Stub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options = ::grpc::StubOptions());
-    std::unique_ptr< ::grpc::ClientReader< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>> Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamCompositeIndicesServiceRequestV1& request) {
-      return std::unique_ptr< ::grpc::ClientReader< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>>(SubscribeRaw(context, request));
-    }
-    std::unique_ptr< ::grpc::ClientAsyncReader< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>> AsyncSubscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamCompositeIndicesServiceRequestV1& request, ::grpc::CompletionQueue* cq, void* tag) {
-      return std::unique_ptr< ::grpc::ClientAsyncReader< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>>(AsyncSubscribeRaw(context, request, cq, tag));
-    }
-    std::unique_ptr< ::grpc::ClientAsyncReader< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>> PrepareAsyncSubscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamCompositeIndicesServiceRequestV1& request, ::grpc::CompletionQueue* cq) {
-      return std::unique_ptr< ::grpc::ClientAsyncReader< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>>(PrepareAsyncSubscribeRaw(context, request, cq));
-    }
-    class async final :
-      public StubInterface::async_interface {
-     public:
-      void Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamCompositeIndicesServiceRequestV1* request, ::grpc::ClientReadReactor< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>* reactor) override;
-     private:
-      friend class Stub;
-      explicit async(Stub* stub): stub_(stub) { }
-      Stub* stub() { return stub_; }
-      Stub* stub_;
-    };
-    class async* async() override { return &async_stub_; }
-
-   private:
-    std::shared_ptr< ::grpc::ChannelInterface> channel_;
-    class async async_stub_{this};
-    ::grpc::ClientReader< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>* SubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamCompositeIndicesServiceRequestV1& request) override;
-    ::grpc::ClientAsyncReader< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>* AsyncSubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamCompositeIndicesServiceRequestV1& request, ::grpc::CompletionQueue* cq, void* tag) override;
-    ::grpc::ClientAsyncReader< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>* PrepareAsyncSubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamCompositeIndicesServiceRequestV1& request, ::grpc::CompletionQueue* cq) override;
-    const ::grpc::internal::RpcMethod rpcmethod_Subscribe_;
-  };
-  static std::unique_ptr<Stub> NewStub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options = ::grpc::StubOptions());
-
-  class Service : public ::grpc::Service {
-   public:
-    Service();
-    virtual ~Service();
-    // Subscribe
-    virtual ::grpc::Status Subscribe(::grpc::ServerContext* context, const ::kaikosdk::StreamCompositeIndicesServiceRequestV1* request, ::grpc::ServerWriter< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>* writer);
-  };
-  template <class BaseClass>
-  class WithAsyncMethod_Subscribe : public BaseClass {
-   private:
-    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
-   public:
-    WithAsyncMethod_Subscribe() {
-      ::grpc::Service::MarkMethodAsync(0);
-    }
-    ~WithAsyncMethod_Subscribe() override {
-      BaseClassMustBeDerivedFromService(this);
-    }
-    // disable synchronous version of this method
-    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamCompositeIndicesServiceRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>* /*writer*/) override {
-      abort();
-      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
-    }
-    void RequestSubscribe(::grpc::ServerContext* context, ::kaikosdk::StreamCompositeIndicesServiceRequestV1* request, ::grpc::ServerAsyncWriter< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>* writer, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncServerStreaming(0, context, request, writer, new_call_cq, notification_cq, tag);
-    }
-  };
-  typedef WithAsyncMethod_Subscribe<Service > AsyncService;
-  template <class BaseClass>
-  class WithCallbackMethod_Subscribe : public BaseClass {
-   private:
-    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
-   public:
-    WithCallbackMethod_Subscribe() {
-      ::grpc::Service::MarkMethodCallback(0,
-          new ::grpc::internal::CallbackServerStreamingHandler< ::kaikosdk::StreamCompositeIndicesServiceRequestV1, ::kaikosdk::StreamCompositeIndicesServiceResponseV1>(
-            [this](
-                   ::grpc::CallbackServerContext* context, const ::kaikosdk::StreamCompositeIndicesServiceRequestV1* request) { return this->Subscribe(context, request); }));
-    }
-    ~WithCallbackMethod_Subscribe() override {
-      BaseClassMustBeDerivedFromService(this);
-    }
-    // disable synchronous version of this method
-    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamCompositeIndicesServiceRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>* /*writer*/) override {
-      abort();
-      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
-    }
-    virtual ::grpc::ServerWriteReactor< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>* Subscribe(
-      ::grpc::CallbackServerContext* /*context*/, const ::kaikosdk::StreamCompositeIndicesServiceRequestV1* /*request*/)  { return nullptr; }
-  };
-  typedef WithCallbackMethod_Subscribe<Service > CallbackService;
-  typedef CallbackService ExperimentalCallbackService;
-  template <class BaseClass>
-  class WithGenericMethod_Subscribe : public BaseClass {
-   private:
-    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
-   public:
-    WithGenericMethod_Subscribe() {
-      ::grpc::Service::MarkMethodGeneric(0);
-    }
-    ~WithGenericMethod_Subscribe() override {
-      BaseClassMustBeDerivedFromService(this);
-    }
-    // disable synchronous version of this method
-    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamCompositeIndicesServiceRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>* /*writer*/) override {
-      abort();
-      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
-    }
-  };
-  template <class BaseClass>
-  class WithRawMethod_Subscribe : public BaseClass {
-   private:
-    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
-   public:
-    WithRawMethod_Subscribe() {
-      ::grpc::Service::MarkMethodRaw(0);
-    }
-    ~WithRawMethod_Subscribe() override {
-      BaseClassMustBeDerivedFromService(this);
-    }
-    // disable synchronous version of this method
-    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamCompositeIndicesServiceRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>* /*writer*/) override {
-      abort();
-      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
-    }
-    void RequestSubscribe(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncWriter< ::grpc::ByteBuffer>* writer, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncServerStreaming(0, context, request, writer, new_call_cq, notification_cq, tag);
-    }
-  };
-  template <class BaseClass>
-  class WithRawCallbackMethod_Subscribe : public BaseClass {
-   private:
-    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
-   public:
-    WithRawCallbackMethod_Subscribe() {
-      ::grpc::Service::MarkMethodRawCallback(0,
-          new ::grpc::internal::CallbackServerStreamingHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
-            [this](
-                   ::grpc::CallbackServerContext* context, const::grpc::ByteBuffer* request) { return this->Subscribe(context, request); }));
-    }
-    ~WithRawCallbackMethod_Subscribe() override {
-      BaseClassMustBeDerivedFromService(this);
-    }
-    // disable synchronous version of this method
-    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamCompositeIndicesServiceRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>* /*writer*/) override {
-      abort();
-      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
-    }
-    virtual ::grpc::ServerWriteReactor< ::grpc::ByteBuffer>* Subscribe(
-      ::grpc::CallbackServerContext* /*context*/, const ::grpc::ByteBuffer* /*request*/)  { return nullptr; }
-  };
-  typedef Service StreamedUnaryService;
-  template <class BaseClass>
-  class WithSplitStreamingMethod_Subscribe : public BaseClass {
-   private:
-    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
-   public:
-    WithSplitStreamingMethod_Subscribe() {
-      ::grpc::Service::MarkMethodStreamed(0,
-        new ::grpc::internal::SplitServerStreamingHandler<
-          ::kaikosdk::StreamCompositeIndicesServiceRequestV1, ::kaikosdk::StreamCompositeIndicesServiceResponseV1>(
-            [this](::grpc::ServerContext* context,
-                   ::grpc::ServerSplitStreamer<
-                     ::kaikosdk::StreamCompositeIndicesServiceRequestV1, ::kaikosdk::StreamCompositeIndicesServiceResponseV1>* streamer) {
-                       return this->StreamedSubscribe(context,
-                         streamer);
-                  }));
-    }
-    ~WithSplitStreamingMethod_Subscribe() override {
-      BaseClassMustBeDerivedFromService(this);
-    }
-    // disable regular version of this method
-    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamCompositeIndicesServiceRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>* /*writer*/) override {
-      abort();
-      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
-    }
-    // replace default version of method with split streamed
-    virtual ::grpc::Status StreamedSubscribe(::grpc::ServerContext* context, ::grpc::ServerSplitStreamer< ::kaikosdk::StreamCompositeIndicesServiceRequestV1,::kaikosdk::StreamCompositeIndicesServiceResponseV1>* server_split_streamer) = 0;
-  };
-  typedef WithSplitStreamingMethod_Subscribe<Service > SplitStreamedService;
-  typedef WithSplitStreamingMethod_Subscribe<Service > StreamedService;
-};
-
-// Service for streaming Staking Rates V1
-class StreamStakingRatesServiceV1 final {
- public:
-  static constexpr char const* service_full_name() {
-    return "kaikosdk.StreamStakingRatesServiceV1";
-  }
-  class StubInterface {
-   public:
-    virtual ~StubInterface() {}
-    // Subscribe
-    std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamStakingRatesServiceResponseV1>> Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamStakingRatesServiceRequestV1& request) {
-      return std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamStakingRatesServiceResponseV1>>(SubscribeRaw(context, request));
-    }
-    std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamStakingRatesServiceResponseV1>> AsyncSubscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamStakingRatesServiceRequestV1& request, ::grpc::CompletionQueue* cq, void* tag) {
-      return std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamStakingRatesServiceResponseV1>>(AsyncSubscribeRaw(context, request, cq, tag));
-    }
-    std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamStakingRatesServiceResponseV1>> PrepareAsyncSubscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamStakingRatesServiceRequestV1& request, ::grpc::CompletionQueue* cq) {
-      return std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamStakingRatesServiceResponseV1>>(PrepareAsyncSubscribeRaw(context, request, cq));
-    }
-    class async_interface {
-     public:
-      virtual ~async_interface() {}
-      // Subscribe
-      virtual void Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamStakingRatesServiceRequestV1* request, ::grpc::ClientReadReactor< ::kaikosdk::StreamStakingRatesServiceResponseV1>* reactor) = 0;
-    };
-    typedef class async_interface experimental_async_interface;
-    virtual class async_interface* async() { return nullptr; }
-    class async_interface* experimental_async() { return async(); }
-   private:
-    virtual ::grpc::ClientReaderInterface< ::kaikosdk::StreamStakingRatesServiceResponseV1>* SubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamStakingRatesServiceRequestV1& request) = 0;
-    virtual ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamStakingRatesServiceResponseV1>* AsyncSubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamStakingRatesServiceRequestV1& request, ::grpc::CompletionQueue* cq, void* tag) = 0;
-    virtual ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamStakingRatesServiceResponseV1>* PrepareAsyncSubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamStakingRatesServiceRequestV1& request, ::grpc::CompletionQueue* cq) = 0;
-  };
-  class Stub final : public StubInterface {
-   public:
-    Stub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options = ::grpc::StubOptions());
-    std::unique_ptr< ::grpc::ClientReader< ::kaikosdk::StreamStakingRatesServiceResponseV1>> Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamStakingRatesServiceRequestV1& request) {
-      return std::unique_ptr< ::grpc::ClientReader< ::kaikosdk::StreamStakingRatesServiceResponseV1>>(SubscribeRaw(context, request));
-    }
-    std::unique_ptr< ::grpc::ClientAsyncReader< ::kaikosdk::StreamStakingRatesServiceResponseV1>> AsyncSubscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamStakingRatesServiceRequestV1& request, ::grpc::CompletionQueue* cq, void* tag) {
-      return std::unique_ptr< ::grpc::ClientAsyncReader< ::kaikosdk::StreamStakingRatesServiceResponseV1>>(AsyncSubscribeRaw(context, request, cq, tag));
-    }
-    std::unique_ptr< ::grpc::ClientAsyncReader< ::kaikosdk::StreamStakingRatesServiceResponseV1>> PrepareAsyncSubscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamStakingRatesServiceRequestV1& request, ::grpc::CompletionQueue* cq) {
-      return std::unique_ptr< ::grpc::ClientAsyncReader< ::kaikosdk::StreamStakingRatesServiceResponseV1>>(PrepareAsyncSubscribeRaw(context, request, cq));
-    }
-    class async final :
-      public StubInterface::async_interface {
-     public:
-      void Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamStakingRatesServiceRequestV1* request, ::grpc::ClientReadReactor< ::kaikosdk::StreamStakingRatesServiceResponseV1>* reactor) override;
-     private:
-      friend class Stub;
-      explicit async(Stub* stub): stub_(stub) { }
-      Stub* stub() { return stub_; }
-      Stub* stub_;
-    };
-    class async* async() override { return &async_stub_; }
-
-   private:
-    std::shared_ptr< ::grpc::ChannelInterface> channel_;
-    class async async_stub_{this};
-    ::grpc::ClientReader< ::kaikosdk::StreamStakingRatesServiceResponseV1>* SubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamStakingRatesServiceRequestV1& request) override;
-    ::grpc::ClientAsyncReader< ::kaikosdk::StreamStakingRatesServiceResponseV1>* AsyncSubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamStakingRatesServiceRequestV1& request, ::grpc::CompletionQueue* cq, void* tag) override;
-    ::grpc::ClientAsyncReader< ::kaikosdk::StreamStakingRatesServiceResponseV1>* PrepareAsyncSubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamStakingRatesServiceRequestV1& request, ::grpc::CompletionQueue* cq) override;
-    const ::grpc::internal::RpcMethod rpcmethod_Subscribe_;
-  };
-  static std::unique_ptr<Stub> NewStub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options = ::grpc::StubOptions());
-
-  class Service : public ::grpc::Service {
-   public:
-    Service();
-    virtual ~Service();
-    // Subscribe
-    virtual ::grpc::Status Subscribe(::grpc::ServerContext* context, const ::kaikosdk::StreamStakingRatesServiceRequestV1* request, ::grpc::ServerWriter< ::kaikosdk::StreamStakingRatesServiceResponseV1>* writer);
-  };
-  template <class BaseClass>
-  class WithAsyncMethod_Subscribe : public BaseClass {
-   private:
-    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
-   public:
-    WithAsyncMethod_Subscribe() {
-      ::grpc::Service::MarkMethodAsync(0);
-    }
-    ~WithAsyncMethod_Subscribe() override {
-      BaseClassMustBeDerivedFromService(this);
-    }
-    // disable synchronous version of this method
-    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamStakingRatesServiceRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamStakingRatesServiceResponseV1>* /*writer*/) override {
-      abort();
-      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
-    }
-    void RequestSubscribe(::grpc::ServerContext* context, ::kaikosdk::StreamStakingRatesServiceRequestV1* request, ::grpc::ServerAsyncWriter< ::kaikosdk::StreamStakingRatesServiceResponseV1>* writer, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncServerStreaming(0, context, request, writer, new_call_cq, notification_cq, tag);
-    }
-  };
-  typedef WithAsyncMethod_Subscribe<Service > AsyncService;
-  template <class BaseClass>
-  class WithCallbackMethod_Subscribe : public BaseClass {
-   private:
-    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
-   public:
-    WithCallbackMethod_Subscribe() {
-      ::grpc::Service::MarkMethodCallback(0,
-          new ::grpc::internal::CallbackServerStreamingHandler< ::kaikosdk::StreamStakingRatesServiceRequestV1, ::kaikosdk::StreamStakingRatesServiceResponseV1>(
-            [this](
-                   ::grpc::CallbackServerContext* context, const ::kaikosdk::StreamStakingRatesServiceRequestV1* request) { return this->Subscribe(context, request); }));
-    }
-    ~WithCallbackMethod_Subscribe() override {
-      BaseClassMustBeDerivedFromService(this);
-    }
-    // disable synchronous version of this method
-    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamStakingRatesServiceRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamStakingRatesServiceResponseV1>* /*writer*/) override {
-      abort();
-      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
-    }
-    virtual ::grpc::ServerWriteReactor< ::kaikosdk::StreamStakingRatesServiceResponseV1>* Subscribe(
-      ::grpc::CallbackServerContext* /*context*/, const ::kaikosdk::StreamStakingRatesServiceRequestV1* /*request*/)  { return nullptr; }
-  };
-  typedef WithCallbackMethod_Subscribe<Service > CallbackService;
-  typedef CallbackService ExperimentalCallbackService;
-  template <class BaseClass>
-  class WithGenericMethod_Subscribe : public BaseClass {
-   private:
-    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
-   public:
-    WithGenericMethod_Subscribe() {
-      ::grpc::Service::MarkMethodGeneric(0);
-    }
-    ~WithGenericMethod_Subscribe() override {
-      BaseClassMustBeDerivedFromService(this);
-    }
-    // disable synchronous version of this method
-    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamStakingRatesServiceRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamStakingRatesServiceResponseV1>* /*writer*/) override {
-      abort();
-      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
-    }
-  };
-  template <class BaseClass>
-  class WithRawMethod_Subscribe : public BaseClass {
-   private:
-    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
-   public:
-    WithRawMethod_Subscribe() {
-      ::grpc::Service::MarkMethodRaw(0);
-    }
-    ~WithRawMethod_Subscribe() override {
-      BaseClassMustBeDerivedFromService(this);
-    }
-    // disable synchronous version of this method
-    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamStakingRatesServiceRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamStakingRatesServiceResponseV1>* /*writer*/) override {
-      abort();
-      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
-    }
-    void RequestSubscribe(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncWriter< ::grpc::ByteBuffer>* writer, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncServerStreaming(0, context, request, writer, new_call_cq, notification_cq, tag);
-    }
-  };
-  template <class BaseClass>
-  class WithRawCallbackMethod_Subscribe : public BaseClass {
-   private:
-    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
-   public:
-    WithRawCallbackMethod_Subscribe() {
-      ::grpc::Service::MarkMethodRawCallback(0,
-          new ::grpc::internal::CallbackServerStreamingHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
-            [this](
-                   ::grpc::CallbackServerContext* context, const::grpc::ByteBuffer* request) { return this->Subscribe(context, request); }));
-    }
-    ~WithRawCallbackMethod_Subscribe() override {
-      BaseClassMustBeDerivedFromService(this);
-    }
-    // disable synchronous version of this method
-    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamStakingRatesServiceRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamStakingRatesServiceResponseV1>* /*writer*/) override {
-      abort();
-      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
-    }
-    virtual ::grpc::ServerWriteReactor< ::grpc::ByteBuffer>* Subscribe(
-      ::grpc::CallbackServerContext* /*context*/, const ::grpc::ByteBuffer* /*request*/)  { return nullptr; }
-  };
-  typedef Service StreamedUnaryService;
-  template <class BaseClass>
-  class WithSplitStreamingMethod_Subscribe : public BaseClass {
-   private:
-    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
-   public:
-    WithSplitStreamingMethod_Subscribe() {
-      ::grpc::Service::MarkMethodStreamed(0,
-        new ::grpc::internal::SplitServerStreamingHandler<
-          ::kaikosdk::StreamStakingRatesServiceRequestV1, ::kaikosdk::StreamStakingRatesServiceResponseV1>(
-            [this](::grpc::ServerContext* context,
-                   ::grpc::ServerSplitStreamer<
-                     ::kaikosdk::StreamStakingRatesServiceRequestV1, ::kaikosdk::StreamStakingRatesServiceResponseV1>* streamer) {
-                       return this->StreamedSubscribe(context,
-                         streamer);
-                  }));
-    }
-    ~WithSplitStreamingMethod_Subscribe() override {
-      BaseClassMustBeDerivedFromService(this);
-    }
-    // disable regular version of this method
-    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamStakingRatesServiceRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamStakingRatesServiceResponseV1>* /*writer*/) override {
-      abort();
-      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
-    }
-    // replace default version of method with split streamed
-    virtual ::grpc::Status StreamedSubscribe(::grpc::ServerContext* context, ::grpc::ServerSplitStreamer< ::kaikosdk::StreamStakingRatesServiceRequestV1,::kaikosdk::StreamStakingRatesServiceResponseV1>* server_split_streamer) = 0;
-  };
-  typedef WithSplitStreamingMethod_Subscribe<Service > SplitStreamedService;
-  typedef WithSplitStreamingMethod_Subscribe<Service > StreamedService;
-};
-
-// Service for streaming signed Canton pull-oracle data V1 (crypto brr / nav feeds)
-class StreamCantonOracleServiceV1 final {
- public:
-  static constexpr char const* service_full_name() {
-    return "kaikosdk.StreamCantonOracleServiceV1";
-  }
-  class StubInterface {
-   public:
-    virtual ~StubInterface() {}
-    // Subscribe
-    std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamCantonOracleServiceResponseV1>> Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamCantonOracleServiceRequestV1& request) {
-      return std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamCantonOracleServiceResponseV1>>(SubscribeRaw(context, request));
-    }
-    std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamCantonOracleServiceResponseV1>> AsyncSubscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamCantonOracleServiceRequestV1& request, ::grpc::CompletionQueue* cq, void* tag) {
-      return std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamCantonOracleServiceResponseV1>>(AsyncSubscribeRaw(context, request, cq, tag));
-    }
-    std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamCantonOracleServiceResponseV1>> PrepareAsyncSubscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamCantonOracleServiceRequestV1& request, ::grpc::CompletionQueue* cq) {
-      return std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamCantonOracleServiceResponseV1>>(PrepareAsyncSubscribeRaw(context, request, cq));
-    }
-    class async_interface {
-     public:
-      virtual ~async_interface() {}
-      // Subscribe
-      virtual void Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamCantonOracleServiceRequestV1* request, ::grpc::ClientReadReactor< ::kaikosdk::StreamCantonOracleServiceResponseV1>* reactor) = 0;
-    };
-    typedef class async_interface experimental_async_interface;
-    virtual class async_interface* async() { return nullptr; }
-    class async_interface* experimental_async() { return async(); }
-   private:
-    virtual ::grpc::ClientReaderInterface< ::kaikosdk::StreamCantonOracleServiceResponseV1>* SubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamCantonOracleServiceRequestV1& request) = 0;
-    virtual ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamCantonOracleServiceResponseV1>* AsyncSubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamCantonOracleServiceRequestV1& request, ::grpc::CompletionQueue* cq, void* tag) = 0;
-    virtual ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamCantonOracleServiceResponseV1>* PrepareAsyncSubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamCantonOracleServiceRequestV1& request, ::grpc::CompletionQueue* cq) = 0;
-  };
-  class Stub final : public StubInterface {
-   public:
-    Stub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options = ::grpc::StubOptions());
-    std::unique_ptr< ::grpc::ClientReader< ::kaikosdk::StreamCantonOracleServiceResponseV1>> Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamCantonOracleServiceRequestV1& request) {
-      return std::unique_ptr< ::grpc::ClientReader< ::kaikosdk::StreamCantonOracleServiceResponseV1>>(SubscribeRaw(context, request));
-    }
-    std::unique_ptr< ::grpc::ClientAsyncReader< ::kaikosdk::StreamCantonOracleServiceResponseV1>> AsyncSubscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamCantonOracleServiceRequestV1& request, ::grpc::CompletionQueue* cq, void* tag) {
-      return std::unique_ptr< ::grpc::ClientAsyncReader< ::kaikosdk::StreamCantonOracleServiceResponseV1>>(AsyncSubscribeRaw(context, request, cq, tag));
-    }
-    std::unique_ptr< ::grpc::ClientAsyncReader< ::kaikosdk::StreamCantonOracleServiceResponseV1>> PrepareAsyncSubscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamCantonOracleServiceRequestV1& request, ::grpc::CompletionQueue* cq) {
-      return std::unique_ptr< ::grpc::ClientAsyncReader< ::kaikosdk::StreamCantonOracleServiceResponseV1>>(PrepareAsyncSubscribeRaw(context, request, cq));
-    }
-    class async final :
-      public StubInterface::async_interface {
-     public:
-      void Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamCantonOracleServiceRequestV1* request, ::grpc::ClientReadReactor< ::kaikosdk::StreamCantonOracleServiceResponseV1>* reactor) override;
-     private:
-      friend class Stub;
-      explicit async(Stub* stub): stub_(stub) { }
-      Stub* stub() { return stub_; }
-      Stub* stub_;
-    };
-    class async* async() override { return &async_stub_; }
-
-   private:
-    std::shared_ptr< ::grpc::ChannelInterface> channel_;
-    class async async_stub_{this};
-    ::grpc::ClientReader< ::kaikosdk::StreamCantonOracleServiceResponseV1>* SubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamCantonOracleServiceRequestV1& request) override;
-    ::grpc::ClientAsyncReader< ::kaikosdk::StreamCantonOracleServiceResponseV1>* AsyncSubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamCantonOracleServiceRequestV1& request, ::grpc::CompletionQueue* cq, void* tag) override;
-    ::grpc::ClientAsyncReader< ::kaikosdk::StreamCantonOracleServiceResponseV1>* PrepareAsyncSubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamCantonOracleServiceRequestV1& request, ::grpc::CompletionQueue* cq) override;
-    const ::grpc::internal::RpcMethod rpcmethod_Subscribe_;
-  };
-  static std::unique_ptr<Stub> NewStub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options = ::grpc::StubOptions());
-
-  class Service : public ::grpc::Service {
-   public:
-    Service();
-    virtual ~Service();
-    // Subscribe
-    virtual ::grpc::Status Subscribe(::grpc::ServerContext* context, const ::kaikosdk::StreamCantonOracleServiceRequestV1* request, ::grpc::ServerWriter< ::kaikosdk::StreamCantonOracleServiceResponseV1>* writer);
-  };
-  template <class BaseClass>
-  class WithAsyncMethod_Subscribe : public BaseClass {
-   private:
-    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
-   public:
-    WithAsyncMethod_Subscribe() {
-      ::grpc::Service::MarkMethodAsync(0);
-    }
-    ~WithAsyncMethod_Subscribe() override {
-      BaseClassMustBeDerivedFromService(this);
-    }
-    // disable synchronous version of this method
-    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamCantonOracleServiceRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamCantonOracleServiceResponseV1>* /*writer*/) override {
-      abort();
-      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
-    }
-    void RequestSubscribe(::grpc::ServerContext* context, ::kaikosdk::StreamCantonOracleServiceRequestV1* request, ::grpc::ServerAsyncWriter< ::kaikosdk::StreamCantonOracleServiceResponseV1>* writer, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncServerStreaming(0, context, request, writer, new_call_cq, notification_cq, tag);
-    }
-  };
-  typedef WithAsyncMethod_Subscribe<Service > AsyncService;
-  template <class BaseClass>
-  class WithCallbackMethod_Subscribe : public BaseClass {
-   private:
-    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
-   public:
-    WithCallbackMethod_Subscribe() {
-      ::grpc::Service::MarkMethodCallback(0,
-          new ::grpc::internal::CallbackServerStreamingHandler< ::kaikosdk::StreamCantonOracleServiceRequestV1, ::kaikosdk::StreamCantonOracleServiceResponseV1>(
-            [this](
-                   ::grpc::CallbackServerContext* context, const ::kaikosdk::StreamCantonOracleServiceRequestV1* request) { return this->Subscribe(context, request); }));
-    }
-    ~WithCallbackMethod_Subscribe() override {
-      BaseClassMustBeDerivedFromService(this);
-    }
-    // disable synchronous version of this method
-    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamCantonOracleServiceRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamCantonOracleServiceResponseV1>* /*writer*/) override {
-      abort();
-      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
-    }
-    virtual ::grpc::ServerWriteReactor< ::kaikosdk::StreamCantonOracleServiceResponseV1>* Subscribe(
-      ::grpc::CallbackServerContext* /*context*/, const ::kaikosdk::StreamCantonOracleServiceRequestV1* /*request*/)  { return nullptr; }
-  };
-  typedef WithCallbackMethod_Subscribe<Service > CallbackService;
-  typedef CallbackService ExperimentalCallbackService;
-  template <class BaseClass>
-  class WithGenericMethod_Subscribe : public BaseClass {
-   private:
-    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
-   public:
-    WithGenericMethod_Subscribe() {
-      ::grpc::Service::MarkMethodGeneric(0);
-    }
-    ~WithGenericMethod_Subscribe() override {
-      BaseClassMustBeDerivedFromService(this);
-    }
-    // disable synchronous version of this method
-    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamCantonOracleServiceRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamCantonOracleServiceResponseV1>* /*writer*/) override {
-      abort();
-      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
-    }
-  };
-  template <class BaseClass>
-  class WithRawMethod_Subscribe : public BaseClass {
-   private:
-    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
-   public:
-    WithRawMethod_Subscribe() {
-      ::grpc::Service::MarkMethodRaw(0);
-    }
-    ~WithRawMethod_Subscribe() override {
-      BaseClassMustBeDerivedFromService(this);
-    }
-    // disable synchronous version of this method
-    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamCantonOracleServiceRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamCantonOracleServiceResponseV1>* /*writer*/) override {
-      abort();
-      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
-    }
-    void RequestSubscribe(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncWriter< ::grpc::ByteBuffer>* writer, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncServerStreaming(0, context, request, writer, new_call_cq, notification_cq, tag);
-    }
-  };
-  template <class BaseClass>
-  class WithRawCallbackMethod_Subscribe : public BaseClass {
-   private:
-    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
-   public:
-    WithRawCallbackMethod_Subscribe() {
-      ::grpc::Service::MarkMethodRawCallback(0,
-          new ::grpc::internal::CallbackServerStreamingHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
-            [this](
-                   ::grpc::CallbackServerContext* context, const::grpc::ByteBuffer* request) { return this->Subscribe(context, request); }));
-    }
-    ~WithRawCallbackMethod_Subscribe() override {
-      BaseClassMustBeDerivedFromService(this);
-    }
-    // disable synchronous version of this method
-    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamCantonOracleServiceRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamCantonOracleServiceResponseV1>* /*writer*/) override {
-      abort();
-      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
-    }
-    virtual ::grpc::ServerWriteReactor< ::grpc::ByteBuffer>* Subscribe(
-      ::grpc::CallbackServerContext* /*context*/, const ::grpc::ByteBuffer* /*request*/)  { return nullptr; }
-  };
-  typedef Service StreamedUnaryService;
-  template <class BaseClass>
-  class WithSplitStreamingMethod_Subscribe : public BaseClass {
-   private:
-    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
-   public:
-    WithSplitStreamingMethod_Subscribe() {
-      ::grpc::Service::MarkMethodStreamed(0,
-        new ::grpc::internal::SplitServerStreamingHandler<
-          ::kaikosdk::StreamCantonOracleServiceRequestV1, ::kaikosdk::StreamCantonOracleServiceResponseV1>(
-            [this](::grpc::ServerContext* context,
-                   ::grpc::ServerSplitStreamer<
-                     ::kaikosdk::StreamCantonOracleServiceRequestV1, ::kaikosdk::StreamCantonOracleServiceResponseV1>* streamer) {
-                       return this->StreamedSubscribe(context,
-                         streamer);
-                  }));
-    }
-    ~WithSplitStreamingMethod_Subscribe() override {
-      BaseClassMustBeDerivedFromService(this);
-    }
-    // disable regular version of this method
-    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamCantonOracleServiceRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamCantonOracleServiceResponseV1>* /*writer*/) override {
-      abort();
-      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
-    }
-    // replace default version of method with split streamed
-    virtual ::grpc::Status StreamedSubscribe(::grpc::ServerContext* context, ::grpc::ServerSplitStreamer< ::kaikosdk::StreamCantonOracleServiceRequestV1,::kaikosdk::StreamCantonOracleServiceResponseV1>* server_split_streamer) = 0;
-  };
-  typedef WithSplitStreamingMethod_Subscribe<Service > SplitStreamedService;
-  typedef WithSplitStreamingMethod_Subscribe<Service > StreamedService;
-};
-
-// Service for streaming signed Pull Oracle V2 payloads (DataStandard.SignatureVerifierV1).
-class StreamCantonOracleServiceV2 final {
- public:
-  static constexpr char const* service_full_name() {
-    return "kaikosdk.StreamCantonOracleServiceV2";
-  }
-  class StubInterface {
-   public:
-    virtual ~StubInterface() {}
-    // Subscribe
-    std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamCantonOracleServiceResponseV2>> Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamCantonOracleServiceRequestV2& request) {
-      return std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamCantonOracleServiceResponseV2>>(SubscribeRaw(context, request));
-    }
-    std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamCantonOracleServiceResponseV2>> AsyncSubscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamCantonOracleServiceRequestV2& request, ::grpc::CompletionQueue* cq, void* tag) {
-      return std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamCantonOracleServiceResponseV2>>(AsyncSubscribeRaw(context, request, cq, tag));
-    }
-    std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamCantonOracleServiceResponseV2>> PrepareAsyncSubscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamCantonOracleServiceRequestV2& request, ::grpc::CompletionQueue* cq) {
-      return std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamCantonOracleServiceResponseV2>>(PrepareAsyncSubscribeRaw(context, request, cq));
-    }
-    class async_interface {
-     public:
-      virtual ~async_interface() {}
-      // Subscribe
-      virtual void Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamCantonOracleServiceRequestV2* request, ::grpc::ClientReadReactor< ::kaikosdk::StreamCantonOracleServiceResponseV2>* reactor) = 0;
-    };
-    typedef class async_interface experimental_async_interface;
-    virtual class async_interface* async() { return nullptr; }
-    class async_interface* experimental_async() { return async(); }
-   private:
-    virtual ::grpc::ClientReaderInterface< ::kaikosdk::StreamCantonOracleServiceResponseV2>* SubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamCantonOracleServiceRequestV2& request) = 0;
-    virtual ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamCantonOracleServiceResponseV2>* AsyncSubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamCantonOracleServiceRequestV2& request, ::grpc::CompletionQueue* cq, void* tag) = 0;
-    virtual ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamCantonOracleServiceResponseV2>* PrepareAsyncSubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamCantonOracleServiceRequestV2& request, ::grpc::CompletionQueue* cq) = 0;
-  };
-  class Stub final : public StubInterface {
-   public:
-    Stub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options = ::grpc::StubOptions());
-    std::unique_ptr< ::grpc::ClientReader< ::kaikosdk::StreamCantonOracleServiceResponseV2>> Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamCantonOracleServiceRequestV2& request) {
-      return std::unique_ptr< ::grpc::ClientReader< ::kaikosdk::StreamCantonOracleServiceResponseV2>>(SubscribeRaw(context, request));
-    }
-    std::unique_ptr< ::grpc::ClientAsyncReader< ::kaikosdk::StreamCantonOracleServiceResponseV2>> AsyncSubscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamCantonOracleServiceRequestV2& request, ::grpc::CompletionQueue* cq, void* tag) {
-      return std::unique_ptr< ::grpc::ClientAsyncReader< ::kaikosdk::StreamCantonOracleServiceResponseV2>>(AsyncSubscribeRaw(context, request, cq, tag));
-    }
-    std::unique_ptr< ::grpc::ClientAsyncReader< ::kaikosdk::StreamCantonOracleServiceResponseV2>> PrepareAsyncSubscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamCantonOracleServiceRequestV2& request, ::grpc::CompletionQueue* cq) {
-      return std::unique_ptr< ::grpc::ClientAsyncReader< ::kaikosdk::StreamCantonOracleServiceResponseV2>>(PrepareAsyncSubscribeRaw(context, request, cq));
-    }
-    class async final :
-      public StubInterface::async_interface {
-     public:
-      void Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamCantonOracleServiceRequestV2* request, ::grpc::ClientReadReactor< ::kaikosdk::StreamCantonOracleServiceResponseV2>* reactor) override;
-     private:
-      friend class Stub;
-      explicit async(Stub* stub): stub_(stub) { }
-      Stub* stub() { return stub_; }
-      Stub* stub_;
-    };
-    class async* async() override { return &async_stub_; }
-
-   private:
-    std::shared_ptr< ::grpc::ChannelInterface> channel_;
-    class async async_stub_{this};
-    ::grpc::ClientReader< ::kaikosdk::StreamCantonOracleServiceResponseV2>* SubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamCantonOracleServiceRequestV2& request) override;
-    ::grpc::ClientAsyncReader< ::kaikosdk::StreamCantonOracleServiceResponseV2>* AsyncSubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamCantonOracleServiceRequestV2& request, ::grpc::CompletionQueue* cq, void* tag) override;
-    ::grpc::ClientAsyncReader< ::kaikosdk::StreamCantonOracleServiceResponseV2>* PrepareAsyncSubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamCantonOracleServiceRequestV2& request, ::grpc::CompletionQueue* cq) override;
-    const ::grpc::internal::RpcMethod rpcmethod_Subscribe_;
-  };
-  static std::unique_ptr<Stub> NewStub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options = ::grpc::StubOptions());
-
-  class Service : public ::grpc::Service {
-   public:
-    Service();
-    virtual ~Service();
-    // Subscribe
-    virtual ::grpc::Status Subscribe(::grpc::ServerContext* context, const ::kaikosdk::StreamCantonOracleServiceRequestV2* request, ::grpc::ServerWriter< ::kaikosdk::StreamCantonOracleServiceResponseV2>* writer);
-  };
-  template <class BaseClass>
-  class WithAsyncMethod_Subscribe : public BaseClass {
-   private:
-    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
-   public:
-    WithAsyncMethod_Subscribe() {
-      ::grpc::Service::MarkMethodAsync(0);
-    }
-    ~WithAsyncMethod_Subscribe() override {
-      BaseClassMustBeDerivedFromService(this);
-    }
-    // disable synchronous version of this method
-    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamCantonOracleServiceRequestV2* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamCantonOracleServiceResponseV2>* /*writer*/) override {
-      abort();
-      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
-    }
-    void RequestSubscribe(::grpc::ServerContext* context, ::kaikosdk::StreamCantonOracleServiceRequestV2* request, ::grpc::ServerAsyncWriter< ::kaikosdk::StreamCantonOracleServiceResponseV2>* writer, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncServerStreaming(0, context, request, writer, new_call_cq, notification_cq, tag);
-    }
-  };
-  typedef WithAsyncMethod_Subscribe<Service > AsyncService;
-  template <class BaseClass>
-  class WithCallbackMethod_Subscribe : public BaseClass {
-   private:
-    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
-   public:
-    WithCallbackMethod_Subscribe() {
-      ::grpc::Service::MarkMethodCallback(0,
-          new ::grpc::internal::CallbackServerStreamingHandler< ::kaikosdk::StreamCantonOracleServiceRequestV2, ::kaikosdk::StreamCantonOracleServiceResponseV2>(
-            [this](
-                   ::grpc::CallbackServerContext* context, const ::kaikosdk::StreamCantonOracleServiceRequestV2* request) { return this->Subscribe(context, request); }));
-    }
-    ~WithCallbackMethod_Subscribe() override {
-      BaseClassMustBeDerivedFromService(this);
-    }
-    // disable synchronous version of this method
-    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamCantonOracleServiceRequestV2* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamCantonOracleServiceResponseV2>* /*writer*/) override {
-      abort();
-      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
-    }
-    virtual ::grpc::ServerWriteReactor< ::kaikosdk::StreamCantonOracleServiceResponseV2>* Subscribe(
-      ::grpc::CallbackServerContext* /*context*/, const ::kaikosdk::StreamCantonOracleServiceRequestV2* /*request*/)  { return nullptr; }
-  };
-  typedef WithCallbackMethod_Subscribe<Service > CallbackService;
-  typedef CallbackService ExperimentalCallbackService;
-  template <class BaseClass>
-  class WithGenericMethod_Subscribe : public BaseClass {
-   private:
-    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
-   public:
-    WithGenericMethod_Subscribe() {
-      ::grpc::Service::MarkMethodGeneric(0);
-    }
-    ~WithGenericMethod_Subscribe() override {
-      BaseClassMustBeDerivedFromService(this);
-    }
-    // disable synchronous version of this method
-    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamCantonOracleServiceRequestV2* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamCantonOracleServiceResponseV2>* /*writer*/) override {
-      abort();
-      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
-    }
-  };
-  template <class BaseClass>
-  class WithRawMethod_Subscribe : public BaseClass {
-   private:
-    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
-   public:
-    WithRawMethod_Subscribe() {
-      ::grpc::Service::MarkMethodRaw(0);
-    }
-    ~WithRawMethod_Subscribe() override {
-      BaseClassMustBeDerivedFromService(this);
-    }
-    // disable synchronous version of this method
-    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamCantonOracleServiceRequestV2* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamCantonOracleServiceResponseV2>* /*writer*/) override {
-      abort();
-      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
-    }
-    void RequestSubscribe(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncWriter< ::grpc::ByteBuffer>* writer, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncServerStreaming(0, context, request, writer, new_call_cq, notification_cq, tag);
-    }
-  };
-  template <class BaseClass>
-  class WithRawCallbackMethod_Subscribe : public BaseClass {
-   private:
-    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
-   public:
-    WithRawCallbackMethod_Subscribe() {
-      ::grpc::Service::MarkMethodRawCallback(0,
-          new ::grpc::internal::CallbackServerStreamingHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
-            [this](
-                   ::grpc::CallbackServerContext* context, const::grpc::ByteBuffer* request) { return this->Subscribe(context, request); }));
-    }
-    ~WithRawCallbackMethod_Subscribe() override {
-      BaseClassMustBeDerivedFromService(this);
-    }
-    // disable synchronous version of this method
-    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamCantonOracleServiceRequestV2* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamCantonOracleServiceResponseV2>* /*writer*/) override {
-      abort();
-      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
-    }
-    virtual ::grpc::ServerWriteReactor< ::grpc::ByteBuffer>* Subscribe(
-      ::grpc::CallbackServerContext* /*context*/, const ::grpc::ByteBuffer* /*request*/)  { return nullptr; }
-  };
-  typedef Service StreamedUnaryService;
-  template <class BaseClass>
-  class WithSplitStreamingMethod_Subscribe : public BaseClass {
-   private:
-    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
-   public:
-    WithSplitStreamingMethod_Subscribe() {
-      ::grpc::Service::MarkMethodStreamed(0,
-        new ::grpc::internal::SplitServerStreamingHandler<
-          ::kaikosdk::StreamCantonOracleServiceRequestV2, ::kaikosdk::StreamCantonOracleServiceResponseV2>(
-            [this](::grpc::ServerContext* context,
-                   ::grpc::ServerSplitStreamer<
-                     ::kaikosdk::StreamCantonOracleServiceRequestV2, ::kaikosdk::StreamCantonOracleServiceResponseV2>* streamer) {
-                       return this->StreamedSubscribe(context,
-                         streamer);
-                  }));
-    }
-    ~WithSplitStreamingMethod_Subscribe() override {
-      BaseClassMustBeDerivedFromService(this);
-    }
-    // disable regular version of this method
-    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamCantonOracleServiceRequestV2* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamCantonOracleServiceResponseV2>* /*writer*/) override {
-      abort();
-      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
-    }
-    // replace default version of method with split streamed
-    virtual ::grpc::Status StreamedSubscribe(::grpc::ServerContext* context, ::grpc::ServerSplitStreamer< ::kaikosdk::StreamCantonOracleServiceRequestV2,::kaikosdk::StreamCantonOracleServiceResponseV2>* server_split_streamer) = 0;
-  };
-  typedef WithSplitStreamingMethod_Subscribe<Service > SplitStreamedService;
-  typedef WithSplitStreamingMethod_Subscribe<Service > StreamedService;
-};
-
-// Service for streaming EVM pull-oracle EIP-712 signed prices V1
-class StreamEvmOracleServiceV1 final {
- public:
-  static constexpr char const* service_full_name() {
-    return "kaikosdk.StreamEvmOracleServiceV1";
-  }
-  class StubInterface {
-   public:
-    virtual ~StubInterface() {}
-    // Subscribe
-    std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamEvmOracleServiceResponseV1>> Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamEvmOracleServiceRequestV1& request) {
-      return std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamEvmOracleServiceResponseV1>>(SubscribeRaw(context, request));
-    }
-    std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamEvmOracleServiceResponseV1>> AsyncSubscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamEvmOracleServiceRequestV1& request, ::grpc::CompletionQueue* cq, void* tag) {
-      return std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamEvmOracleServiceResponseV1>>(AsyncSubscribeRaw(context, request, cq, tag));
-    }
-    std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamEvmOracleServiceResponseV1>> PrepareAsyncSubscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamEvmOracleServiceRequestV1& request, ::grpc::CompletionQueue* cq) {
-      return std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamEvmOracleServiceResponseV1>>(PrepareAsyncSubscribeRaw(context, request, cq));
-    }
-    class async_interface {
-     public:
-      virtual ~async_interface() {}
-      // Subscribe
-      virtual void Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamEvmOracleServiceRequestV1* request, ::grpc::ClientReadReactor< ::kaikosdk::StreamEvmOracleServiceResponseV1>* reactor) = 0;
-    };
-    typedef class async_interface experimental_async_interface;
-    virtual class async_interface* async() { return nullptr; }
-    class async_interface* experimental_async() { return async(); }
-   private:
-    virtual ::grpc::ClientReaderInterface< ::kaikosdk::StreamEvmOracleServiceResponseV1>* SubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamEvmOracleServiceRequestV1& request) = 0;
-    virtual ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamEvmOracleServiceResponseV1>* AsyncSubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamEvmOracleServiceRequestV1& request, ::grpc::CompletionQueue* cq, void* tag) = 0;
-    virtual ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamEvmOracleServiceResponseV1>* PrepareAsyncSubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamEvmOracleServiceRequestV1& request, ::grpc::CompletionQueue* cq) = 0;
-  };
-  class Stub final : public StubInterface {
-   public:
-    Stub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options = ::grpc::StubOptions());
-    std::unique_ptr< ::grpc::ClientReader< ::kaikosdk::StreamEvmOracleServiceResponseV1>> Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamEvmOracleServiceRequestV1& request) {
-      return std::unique_ptr< ::grpc::ClientReader< ::kaikosdk::StreamEvmOracleServiceResponseV1>>(SubscribeRaw(context, request));
-    }
-    std::unique_ptr< ::grpc::ClientAsyncReader< ::kaikosdk::StreamEvmOracleServiceResponseV1>> AsyncSubscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamEvmOracleServiceRequestV1& request, ::grpc::CompletionQueue* cq, void* tag) {
-      return std::unique_ptr< ::grpc::ClientAsyncReader< ::kaikosdk::StreamEvmOracleServiceResponseV1>>(AsyncSubscribeRaw(context, request, cq, tag));
-    }
-    std::unique_ptr< ::grpc::ClientAsyncReader< ::kaikosdk::StreamEvmOracleServiceResponseV1>> PrepareAsyncSubscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamEvmOracleServiceRequestV1& request, ::grpc::CompletionQueue* cq) {
-      return std::unique_ptr< ::grpc::ClientAsyncReader< ::kaikosdk::StreamEvmOracleServiceResponseV1>>(PrepareAsyncSubscribeRaw(context, request, cq));
-    }
-    class async final :
-      public StubInterface::async_interface {
-     public:
-      void Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamEvmOracleServiceRequestV1* request, ::grpc::ClientReadReactor< ::kaikosdk::StreamEvmOracleServiceResponseV1>* reactor) override;
-     private:
-      friend class Stub;
-      explicit async(Stub* stub): stub_(stub) { }
-      Stub* stub() { return stub_; }
-      Stub* stub_;
-    };
-    class async* async() override { return &async_stub_; }
-
-   private:
-    std::shared_ptr< ::grpc::ChannelInterface> channel_;
-    class async async_stub_{this};
-    ::grpc::ClientReader< ::kaikosdk::StreamEvmOracleServiceResponseV1>* SubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamEvmOracleServiceRequestV1& request) override;
-    ::grpc::ClientAsyncReader< ::kaikosdk::StreamEvmOracleServiceResponseV1>* AsyncSubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamEvmOracleServiceRequestV1& request, ::grpc::CompletionQueue* cq, void* tag) override;
-    ::grpc::ClientAsyncReader< ::kaikosdk::StreamEvmOracleServiceResponseV1>* PrepareAsyncSubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamEvmOracleServiceRequestV1& request, ::grpc::CompletionQueue* cq) override;
-    const ::grpc::internal::RpcMethod rpcmethod_Subscribe_;
-  };
-  static std::unique_ptr<Stub> NewStub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options = ::grpc::StubOptions());
-
-  class Service : public ::grpc::Service {
-   public:
-    Service();
-    virtual ~Service();
-    // Subscribe
-    virtual ::grpc::Status Subscribe(::grpc::ServerContext* context, const ::kaikosdk::StreamEvmOracleServiceRequestV1* request, ::grpc::ServerWriter< ::kaikosdk::StreamEvmOracleServiceResponseV1>* writer);
-  };
-  template <class BaseClass>
-  class WithAsyncMethod_Subscribe : public BaseClass {
-   private:
-    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
-   public:
-    WithAsyncMethod_Subscribe() {
-      ::grpc::Service::MarkMethodAsync(0);
-    }
-    ~WithAsyncMethod_Subscribe() override {
-      BaseClassMustBeDerivedFromService(this);
-    }
-    // disable synchronous version of this method
-    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamEvmOracleServiceRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamEvmOracleServiceResponseV1>* /*writer*/) override {
-      abort();
-      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
-    }
-    void RequestSubscribe(::grpc::ServerContext* context, ::kaikosdk::StreamEvmOracleServiceRequestV1* request, ::grpc::ServerAsyncWriter< ::kaikosdk::StreamEvmOracleServiceResponseV1>* writer, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncServerStreaming(0, context, request, writer, new_call_cq, notification_cq, tag);
-    }
-  };
-  typedef WithAsyncMethod_Subscribe<Service > AsyncService;
-  template <class BaseClass>
-  class WithCallbackMethod_Subscribe : public BaseClass {
-   private:
-    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
-   public:
-    WithCallbackMethod_Subscribe() {
-      ::grpc::Service::MarkMethodCallback(0,
-          new ::grpc::internal::CallbackServerStreamingHandler< ::kaikosdk::StreamEvmOracleServiceRequestV1, ::kaikosdk::StreamEvmOracleServiceResponseV1>(
-            [this](
-                   ::grpc::CallbackServerContext* context, const ::kaikosdk::StreamEvmOracleServiceRequestV1* request) { return this->Subscribe(context, request); }));
-    }
-    ~WithCallbackMethod_Subscribe() override {
-      BaseClassMustBeDerivedFromService(this);
-    }
-    // disable synchronous version of this method
-    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamEvmOracleServiceRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamEvmOracleServiceResponseV1>* /*writer*/) override {
-      abort();
-      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
-    }
-    virtual ::grpc::ServerWriteReactor< ::kaikosdk::StreamEvmOracleServiceResponseV1>* Subscribe(
-      ::grpc::CallbackServerContext* /*context*/, const ::kaikosdk::StreamEvmOracleServiceRequestV1* /*request*/)  { return nullptr; }
-  };
-  typedef WithCallbackMethod_Subscribe<Service > CallbackService;
-  typedef CallbackService ExperimentalCallbackService;
-  template <class BaseClass>
-  class WithGenericMethod_Subscribe : public BaseClass {
-   private:
-    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
-   public:
-    WithGenericMethod_Subscribe() {
-      ::grpc::Service::MarkMethodGeneric(0);
-    }
-    ~WithGenericMethod_Subscribe() override {
-      BaseClassMustBeDerivedFromService(this);
-    }
-    // disable synchronous version of this method
-    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamEvmOracleServiceRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamEvmOracleServiceResponseV1>* /*writer*/) override {
-      abort();
-      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
-    }
-  };
-  template <class BaseClass>
-  class WithRawMethod_Subscribe : public BaseClass {
-   private:
-    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
-   public:
-    WithRawMethod_Subscribe() {
-      ::grpc::Service::MarkMethodRaw(0);
-    }
-    ~WithRawMethod_Subscribe() override {
-      BaseClassMustBeDerivedFromService(this);
-    }
-    // disable synchronous version of this method
-    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamEvmOracleServiceRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamEvmOracleServiceResponseV1>* /*writer*/) override {
-      abort();
-      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
-    }
-    void RequestSubscribe(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncWriter< ::grpc::ByteBuffer>* writer, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncServerStreaming(0, context, request, writer, new_call_cq, notification_cq, tag);
-    }
-  };
-  template <class BaseClass>
-  class WithRawCallbackMethod_Subscribe : public BaseClass {
-   private:
-    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
-   public:
-    WithRawCallbackMethod_Subscribe() {
-      ::grpc::Service::MarkMethodRawCallback(0,
-          new ::grpc::internal::CallbackServerStreamingHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
-            [this](
-                   ::grpc::CallbackServerContext* context, const::grpc::ByteBuffer* request) { return this->Subscribe(context, request); }));
-    }
-    ~WithRawCallbackMethod_Subscribe() override {
-      BaseClassMustBeDerivedFromService(this);
-    }
-    // disable synchronous version of this method
-    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamEvmOracleServiceRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamEvmOracleServiceResponseV1>* /*writer*/) override {
-      abort();
-      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
-    }
-    virtual ::grpc::ServerWriteReactor< ::grpc::ByteBuffer>* Subscribe(
-      ::grpc::CallbackServerContext* /*context*/, const ::grpc::ByteBuffer* /*request*/)  { return nullptr; }
-  };
-  typedef Service StreamedUnaryService;
-  template <class BaseClass>
-  class WithSplitStreamingMethod_Subscribe : public BaseClass {
-   private:
-    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
-   public:
-    WithSplitStreamingMethod_Subscribe() {
-      ::grpc::Service::MarkMethodStreamed(0,
-        new ::grpc::internal::SplitServerStreamingHandler<
-          ::kaikosdk::StreamEvmOracleServiceRequestV1, ::kaikosdk::StreamEvmOracleServiceResponseV1>(
-            [this](::grpc::ServerContext* context,
-                   ::grpc::ServerSplitStreamer<
-                     ::kaikosdk::StreamEvmOracleServiceRequestV1, ::kaikosdk::StreamEvmOracleServiceResponseV1>* streamer) {
-                       return this->StreamedSubscribe(context,
-                         streamer);
-                  }));
-    }
-    ~WithSplitStreamingMethod_Subscribe() override {
-      BaseClassMustBeDerivedFromService(this);
-    }
-    // disable regular version of this method
-    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamEvmOracleServiceRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamEvmOracleServiceResponseV1>* /*writer*/) override {
-      abort();
-      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
-    }
-    // replace default version of method with split streamed
-    virtual ::grpc::Status StreamedSubscribe(::grpc::ServerContext* context, ::grpc::ServerSplitStreamer< ::kaikosdk::StreamEvmOracleServiceRequestV1,::kaikosdk::StreamEvmOracleServiceResponseV1>* server_split_streamer) = 0;
-  };
-  typedef WithSplitStreamingMethod_Subscribe<Service > SplitStreamedService;
-  typedef WithSplitStreamingMethod_Subscribe<Service > StreamedService;
-};
-
 // Service for the consolidated (index aggregated) order book V1.
 class StreamIndexAggregatedOBServiceV1 final {
  public:
@@ -5693,6 +4433,1266 @@ class StreamIndexOBRateReplayServiceV1 final {
     }
     // replace default version of method with split streamed
     virtual ::grpc::Status StreamedSubscribe(::grpc::ServerContext* context, ::grpc::ServerSplitStreamer< ::kaikosdk::StreamIndexOBRateReplayRequestV1,::kaikosdk::StreamIndexOBRateResponseV1>* server_split_streamer) = 0;
+  };
+  typedef WithSplitStreamingMethod_Subscribe<Service > SplitStreamedService;
+  typedef WithSplitStreamingMethod_Subscribe<Service > StreamedService;
+};
+
+// Service for streaming Constant Duration Indices V1
+class StreamConstantDurationIndicesServiceV1 final {
+ public:
+  static constexpr char const* service_full_name() {
+    return "kaikosdk.StreamConstantDurationIndicesServiceV1";
+  }
+  class StubInterface {
+   public:
+    virtual ~StubInterface() {}
+    // Subscribe
+    std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>> Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1& request) {
+      return std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>>(SubscribeRaw(context, request));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>> AsyncSubscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1& request, ::grpc::CompletionQueue* cq, void* tag) {
+      return std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>>(AsyncSubscribeRaw(context, request, cq, tag));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>> PrepareAsyncSubscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>>(PrepareAsyncSubscribeRaw(context, request, cq));
+    }
+    class async_interface {
+     public:
+      virtual ~async_interface() {}
+      // Subscribe
+      virtual void Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1* request, ::grpc::ClientReadReactor< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>* reactor) = 0;
+    };
+    typedef class async_interface experimental_async_interface;
+    virtual class async_interface* async() { return nullptr; }
+    class async_interface* experimental_async() { return async(); }
+   private:
+    virtual ::grpc::ClientReaderInterface< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>* SubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1& request) = 0;
+    virtual ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>* AsyncSubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1& request, ::grpc::CompletionQueue* cq, void* tag) = 0;
+    virtual ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>* PrepareAsyncSubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1& request, ::grpc::CompletionQueue* cq) = 0;
+  };
+  class Stub final : public StubInterface {
+   public:
+    Stub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options = ::grpc::StubOptions());
+    std::unique_ptr< ::grpc::ClientReader< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>> Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1& request) {
+      return std::unique_ptr< ::grpc::ClientReader< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>>(SubscribeRaw(context, request));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncReader< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>> AsyncSubscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1& request, ::grpc::CompletionQueue* cq, void* tag) {
+      return std::unique_ptr< ::grpc::ClientAsyncReader< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>>(AsyncSubscribeRaw(context, request, cq, tag));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncReader< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>> PrepareAsyncSubscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncReader< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>>(PrepareAsyncSubscribeRaw(context, request, cq));
+    }
+    class async final :
+      public StubInterface::async_interface {
+     public:
+      void Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1* request, ::grpc::ClientReadReactor< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>* reactor) override;
+     private:
+      friend class Stub;
+      explicit async(Stub* stub): stub_(stub) { }
+      Stub* stub() { return stub_; }
+      Stub* stub_;
+    };
+    class async* async() override { return &async_stub_; }
+
+   private:
+    std::shared_ptr< ::grpc::ChannelInterface> channel_;
+    class async async_stub_{this};
+    ::grpc::ClientReader< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>* SubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1& request) override;
+    ::grpc::ClientAsyncReader< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>* AsyncSubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1& request, ::grpc::CompletionQueue* cq, void* tag) override;
+    ::grpc::ClientAsyncReader< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>* PrepareAsyncSubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1& request, ::grpc::CompletionQueue* cq) override;
+    const ::grpc::internal::RpcMethod rpcmethod_Subscribe_;
+  };
+  static std::unique_ptr<Stub> NewStub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options = ::grpc::StubOptions());
+
+  class Service : public ::grpc::Service {
+   public:
+    Service();
+    virtual ~Service();
+    // Subscribe
+    virtual ::grpc::Status Subscribe(::grpc::ServerContext* context, const ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1* request, ::grpc::ServerWriter< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>* writer);
+  };
+  template <class BaseClass>
+  class WithAsyncMethod_Subscribe : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithAsyncMethod_Subscribe() {
+      ::grpc::Service::MarkMethodAsync(0);
+    }
+    ~WithAsyncMethod_Subscribe() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>* /*writer*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    void RequestSubscribe(::grpc::ServerContext* context, ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1* request, ::grpc::ServerAsyncWriter< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>* writer, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
+      ::grpc::Service::RequestAsyncServerStreaming(0, context, request, writer, new_call_cq, notification_cq, tag);
+    }
+  };
+  typedef WithAsyncMethod_Subscribe<Service > AsyncService;
+  template <class BaseClass>
+  class WithCallbackMethod_Subscribe : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithCallbackMethod_Subscribe() {
+      ::grpc::Service::MarkMethodCallback(0,
+          new ::grpc::internal::CallbackServerStreamingHandler< ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1, ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>(
+            [this](
+                   ::grpc::CallbackServerContext* context, const ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1* request) { return this->Subscribe(context, request); }));
+    }
+    ~WithCallbackMethod_Subscribe() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>* /*writer*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    virtual ::grpc::ServerWriteReactor< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>* Subscribe(
+      ::grpc::CallbackServerContext* /*context*/, const ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1* /*request*/)  { return nullptr; }
+  };
+  typedef WithCallbackMethod_Subscribe<Service > CallbackService;
+  typedef CallbackService ExperimentalCallbackService;
+  template <class BaseClass>
+  class WithGenericMethod_Subscribe : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithGenericMethod_Subscribe() {
+      ::grpc::Service::MarkMethodGeneric(0);
+    }
+    ~WithGenericMethod_Subscribe() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>* /*writer*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+  };
+  template <class BaseClass>
+  class WithRawMethod_Subscribe : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithRawMethod_Subscribe() {
+      ::grpc::Service::MarkMethodRaw(0);
+    }
+    ~WithRawMethod_Subscribe() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>* /*writer*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    void RequestSubscribe(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncWriter< ::grpc::ByteBuffer>* writer, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
+      ::grpc::Service::RequestAsyncServerStreaming(0, context, request, writer, new_call_cq, notification_cq, tag);
+    }
+  };
+  template <class BaseClass>
+  class WithRawCallbackMethod_Subscribe : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithRawCallbackMethod_Subscribe() {
+      ::grpc::Service::MarkMethodRawCallback(0,
+          new ::grpc::internal::CallbackServerStreamingHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
+            [this](
+                   ::grpc::CallbackServerContext* context, const::grpc::ByteBuffer* request) { return this->Subscribe(context, request); }));
+    }
+    ~WithRawCallbackMethod_Subscribe() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>* /*writer*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    virtual ::grpc::ServerWriteReactor< ::grpc::ByteBuffer>* Subscribe(
+      ::grpc::CallbackServerContext* /*context*/, const ::grpc::ByteBuffer* /*request*/)  { return nullptr; }
+  };
+  typedef Service StreamedUnaryService;
+  template <class BaseClass>
+  class WithSplitStreamingMethod_Subscribe : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithSplitStreamingMethod_Subscribe() {
+      ::grpc::Service::MarkMethodStreamed(0,
+        new ::grpc::internal::SplitServerStreamingHandler<
+          ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1, ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>(
+            [this](::grpc::ServerContext* context,
+                   ::grpc::ServerSplitStreamer<
+                     ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1, ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>* streamer) {
+                       return this->StreamedSubscribe(context,
+                         streamer);
+                  }));
+    }
+    ~WithSplitStreamingMethod_Subscribe() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable regular version of this method
+    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>* /*writer*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    // replace default version of method with split streamed
+    virtual ::grpc::Status StreamedSubscribe(::grpc::ServerContext* context, ::grpc::ServerSplitStreamer< ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1,::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>* server_split_streamer) = 0;
+  };
+  typedef WithSplitStreamingMethod_Subscribe<Service > SplitStreamedService;
+  typedef WithSplitStreamingMethod_Subscribe<Service > StreamedService;
+};
+
+// Service for streaming Composite Indices V1
+class StreamCompositeIndicesServiceV1 final {
+ public:
+  static constexpr char const* service_full_name() {
+    return "kaikosdk.StreamCompositeIndicesServiceV1";
+  }
+  class StubInterface {
+   public:
+    virtual ~StubInterface() {}
+    // Subscribe
+    std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>> Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamCompositeIndicesServiceRequestV1& request) {
+      return std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>>(SubscribeRaw(context, request));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>> AsyncSubscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamCompositeIndicesServiceRequestV1& request, ::grpc::CompletionQueue* cq, void* tag) {
+      return std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>>(AsyncSubscribeRaw(context, request, cq, tag));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>> PrepareAsyncSubscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamCompositeIndicesServiceRequestV1& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>>(PrepareAsyncSubscribeRaw(context, request, cq));
+    }
+    class async_interface {
+     public:
+      virtual ~async_interface() {}
+      // Subscribe
+      virtual void Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamCompositeIndicesServiceRequestV1* request, ::grpc::ClientReadReactor< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>* reactor) = 0;
+    };
+    typedef class async_interface experimental_async_interface;
+    virtual class async_interface* async() { return nullptr; }
+    class async_interface* experimental_async() { return async(); }
+   private:
+    virtual ::grpc::ClientReaderInterface< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>* SubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamCompositeIndicesServiceRequestV1& request) = 0;
+    virtual ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>* AsyncSubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamCompositeIndicesServiceRequestV1& request, ::grpc::CompletionQueue* cq, void* tag) = 0;
+    virtual ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>* PrepareAsyncSubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamCompositeIndicesServiceRequestV1& request, ::grpc::CompletionQueue* cq) = 0;
+  };
+  class Stub final : public StubInterface {
+   public:
+    Stub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options = ::grpc::StubOptions());
+    std::unique_ptr< ::grpc::ClientReader< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>> Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamCompositeIndicesServiceRequestV1& request) {
+      return std::unique_ptr< ::grpc::ClientReader< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>>(SubscribeRaw(context, request));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncReader< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>> AsyncSubscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamCompositeIndicesServiceRequestV1& request, ::grpc::CompletionQueue* cq, void* tag) {
+      return std::unique_ptr< ::grpc::ClientAsyncReader< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>>(AsyncSubscribeRaw(context, request, cq, tag));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncReader< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>> PrepareAsyncSubscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamCompositeIndicesServiceRequestV1& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncReader< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>>(PrepareAsyncSubscribeRaw(context, request, cq));
+    }
+    class async final :
+      public StubInterface::async_interface {
+     public:
+      void Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamCompositeIndicesServiceRequestV1* request, ::grpc::ClientReadReactor< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>* reactor) override;
+     private:
+      friend class Stub;
+      explicit async(Stub* stub): stub_(stub) { }
+      Stub* stub() { return stub_; }
+      Stub* stub_;
+    };
+    class async* async() override { return &async_stub_; }
+
+   private:
+    std::shared_ptr< ::grpc::ChannelInterface> channel_;
+    class async async_stub_{this};
+    ::grpc::ClientReader< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>* SubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamCompositeIndicesServiceRequestV1& request) override;
+    ::grpc::ClientAsyncReader< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>* AsyncSubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamCompositeIndicesServiceRequestV1& request, ::grpc::CompletionQueue* cq, void* tag) override;
+    ::grpc::ClientAsyncReader< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>* PrepareAsyncSubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamCompositeIndicesServiceRequestV1& request, ::grpc::CompletionQueue* cq) override;
+    const ::grpc::internal::RpcMethod rpcmethod_Subscribe_;
+  };
+  static std::unique_ptr<Stub> NewStub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options = ::grpc::StubOptions());
+
+  class Service : public ::grpc::Service {
+   public:
+    Service();
+    virtual ~Service();
+    // Subscribe
+    virtual ::grpc::Status Subscribe(::grpc::ServerContext* context, const ::kaikosdk::StreamCompositeIndicesServiceRequestV1* request, ::grpc::ServerWriter< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>* writer);
+  };
+  template <class BaseClass>
+  class WithAsyncMethod_Subscribe : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithAsyncMethod_Subscribe() {
+      ::grpc::Service::MarkMethodAsync(0);
+    }
+    ~WithAsyncMethod_Subscribe() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamCompositeIndicesServiceRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>* /*writer*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    void RequestSubscribe(::grpc::ServerContext* context, ::kaikosdk::StreamCompositeIndicesServiceRequestV1* request, ::grpc::ServerAsyncWriter< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>* writer, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
+      ::grpc::Service::RequestAsyncServerStreaming(0, context, request, writer, new_call_cq, notification_cq, tag);
+    }
+  };
+  typedef WithAsyncMethod_Subscribe<Service > AsyncService;
+  template <class BaseClass>
+  class WithCallbackMethod_Subscribe : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithCallbackMethod_Subscribe() {
+      ::grpc::Service::MarkMethodCallback(0,
+          new ::grpc::internal::CallbackServerStreamingHandler< ::kaikosdk::StreamCompositeIndicesServiceRequestV1, ::kaikosdk::StreamCompositeIndicesServiceResponseV1>(
+            [this](
+                   ::grpc::CallbackServerContext* context, const ::kaikosdk::StreamCompositeIndicesServiceRequestV1* request) { return this->Subscribe(context, request); }));
+    }
+    ~WithCallbackMethod_Subscribe() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamCompositeIndicesServiceRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>* /*writer*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    virtual ::grpc::ServerWriteReactor< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>* Subscribe(
+      ::grpc::CallbackServerContext* /*context*/, const ::kaikosdk::StreamCompositeIndicesServiceRequestV1* /*request*/)  { return nullptr; }
+  };
+  typedef WithCallbackMethod_Subscribe<Service > CallbackService;
+  typedef CallbackService ExperimentalCallbackService;
+  template <class BaseClass>
+  class WithGenericMethod_Subscribe : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithGenericMethod_Subscribe() {
+      ::grpc::Service::MarkMethodGeneric(0);
+    }
+    ~WithGenericMethod_Subscribe() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamCompositeIndicesServiceRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>* /*writer*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+  };
+  template <class BaseClass>
+  class WithRawMethod_Subscribe : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithRawMethod_Subscribe() {
+      ::grpc::Service::MarkMethodRaw(0);
+    }
+    ~WithRawMethod_Subscribe() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamCompositeIndicesServiceRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>* /*writer*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    void RequestSubscribe(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncWriter< ::grpc::ByteBuffer>* writer, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
+      ::grpc::Service::RequestAsyncServerStreaming(0, context, request, writer, new_call_cq, notification_cq, tag);
+    }
+  };
+  template <class BaseClass>
+  class WithRawCallbackMethod_Subscribe : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithRawCallbackMethod_Subscribe() {
+      ::grpc::Service::MarkMethodRawCallback(0,
+          new ::grpc::internal::CallbackServerStreamingHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
+            [this](
+                   ::grpc::CallbackServerContext* context, const::grpc::ByteBuffer* request) { return this->Subscribe(context, request); }));
+    }
+    ~WithRawCallbackMethod_Subscribe() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamCompositeIndicesServiceRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>* /*writer*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    virtual ::grpc::ServerWriteReactor< ::grpc::ByteBuffer>* Subscribe(
+      ::grpc::CallbackServerContext* /*context*/, const ::grpc::ByteBuffer* /*request*/)  { return nullptr; }
+  };
+  typedef Service StreamedUnaryService;
+  template <class BaseClass>
+  class WithSplitStreamingMethod_Subscribe : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithSplitStreamingMethod_Subscribe() {
+      ::grpc::Service::MarkMethodStreamed(0,
+        new ::grpc::internal::SplitServerStreamingHandler<
+          ::kaikosdk::StreamCompositeIndicesServiceRequestV1, ::kaikosdk::StreamCompositeIndicesServiceResponseV1>(
+            [this](::grpc::ServerContext* context,
+                   ::grpc::ServerSplitStreamer<
+                     ::kaikosdk::StreamCompositeIndicesServiceRequestV1, ::kaikosdk::StreamCompositeIndicesServiceResponseV1>* streamer) {
+                       return this->StreamedSubscribe(context,
+                         streamer);
+                  }));
+    }
+    ~WithSplitStreamingMethod_Subscribe() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable regular version of this method
+    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamCompositeIndicesServiceRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>* /*writer*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    // replace default version of method with split streamed
+    virtual ::grpc::Status StreamedSubscribe(::grpc::ServerContext* context, ::grpc::ServerSplitStreamer< ::kaikosdk::StreamCompositeIndicesServiceRequestV1,::kaikosdk::StreamCompositeIndicesServiceResponseV1>* server_split_streamer) = 0;
+  };
+  typedef WithSplitStreamingMethod_Subscribe<Service > SplitStreamedService;
+  typedef WithSplitStreamingMethod_Subscribe<Service > StreamedService;
+};
+
+// Service for streaming Staking Rates V1
+class StreamStakingRatesServiceV1 final {
+ public:
+  static constexpr char const* service_full_name() {
+    return "kaikosdk.StreamStakingRatesServiceV1";
+  }
+  class StubInterface {
+   public:
+    virtual ~StubInterface() {}
+    // Subscribe
+    std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamStakingRatesServiceResponseV1>> Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamStakingRatesServiceRequestV1& request) {
+      return std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamStakingRatesServiceResponseV1>>(SubscribeRaw(context, request));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamStakingRatesServiceResponseV1>> AsyncSubscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamStakingRatesServiceRequestV1& request, ::grpc::CompletionQueue* cq, void* tag) {
+      return std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamStakingRatesServiceResponseV1>>(AsyncSubscribeRaw(context, request, cq, tag));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamStakingRatesServiceResponseV1>> PrepareAsyncSubscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamStakingRatesServiceRequestV1& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamStakingRatesServiceResponseV1>>(PrepareAsyncSubscribeRaw(context, request, cq));
+    }
+    class async_interface {
+     public:
+      virtual ~async_interface() {}
+      // Subscribe
+      virtual void Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamStakingRatesServiceRequestV1* request, ::grpc::ClientReadReactor< ::kaikosdk::StreamStakingRatesServiceResponseV1>* reactor) = 0;
+    };
+    typedef class async_interface experimental_async_interface;
+    virtual class async_interface* async() { return nullptr; }
+    class async_interface* experimental_async() { return async(); }
+   private:
+    virtual ::grpc::ClientReaderInterface< ::kaikosdk::StreamStakingRatesServiceResponseV1>* SubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamStakingRatesServiceRequestV1& request) = 0;
+    virtual ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamStakingRatesServiceResponseV1>* AsyncSubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamStakingRatesServiceRequestV1& request, ::grpc::CompletionQueue* cq, void* tag) = 0;
+    virtual ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamStakingRatesServiceResponseV1>* PrepareAsyncSubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamStakingRatesServiceRequestV1& request, ::grpc::CompletionQueue* cq) = 0;
+  };
+  class Stub final : public StubInterface {
+   public:
+    Stub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options = ::grpc::StubOptions());
+    std::unique_ptr< ::grpc::ClientReader< ::kaikosdk::StreamStakingRatesServiceResponseV1>> Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamStakingRatesServiceRequestV1& request) {
+      return std::unique_ptr< ::grpc::ClientReader< ::kaikosdk::StreamStakingRatesServiceResponseV1>>(SubscribeRaw(context, request));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncReader< ::kaikosdk::StreamStakingRatesServiceResponseV1>> AsyncSubscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamStakingRatesServiceRequestV1& request, ::grpc::CompletionQueue* cq, void* tag) {
+      return std::unique_ptr< ::grpc::ClientAsyncReader< ::kaikosdk::StreamStakingRatesServiceResponseV1>>(AsyncSubscribeRaw(context, request, cq, tag));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncReader< ::kaikosdk::StreamStakingRatesServiceResponseV1>> PrepareAsyncSubscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamStakingRatesServiceRequestV1& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncReader< ::kaikosdk::StreamStakingRatesServiceResponseV1>>(PrepareAsyncSubscribeRaw(context, request, cq));
+    }
+    class async final :
+      public StubInterface::async_interface {
+     public:
+      void Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamStakingRatesServiceRequestV1* request, ::grpc::ClientReadReactor< ::kaikosdk::StreamStakingRatesServiceResponseV1>* reactor) override;
+     private:
+      friend class Stub;
+      explicit async(Stub* stub): stub_(stub) { }
+      Stub* stub() { return stub_; }
+      Stub* stub_;
+    };
+    class async* async() override { return &async_stub_; }
+
+   private:
+    std::shared_ptr< ::grpc::ChannelInterface> channel_;
+    class async async_stub_{this};
+    ::grpc::ClientReader< ::kaikosdk::StreamStakingRatesServiceResponseV1>* SubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamStakingRatesServiceRequestV1& request) override;
+    ::grpc::ClientAsyncReader< ::kaikosdk::StreamStakingRatesServiceResponseV1>* AsyncSubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamStakingRatesServiceRequestV1& request, ::grpc::CompletionQueue* cq, void* tag) override;
+    ::grpc::ClientAsyncReader< ::kaikosdk::StreamStakingRatesServiceResponseV1>* PrepareAsyncSubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamStakingRatesServiceRequestV1& request, ::grpc::CompletionQueue* cq) override;
+    const ::grpc::internal::RpcMethod rpcmethod_Subscribe_;
+  };
+  static std::unique_ptr<Stub> NewStub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options = ::grpc::StubOptions());
+
+  class Service : public ::grpc::Service {
+   public:
+    Service();
+    virtual ~Service();
+    // Subscribe
+    virtual ::grpc::Status Subscribe(::grpc::ServerContext* context, const ::kaikosdk::StreamStakingRatesServiceRequestV1* request, ::grpc::ServerWriter< ::kaikosdk::StreamStakingRatesServiceResponseV1>* writer);
+  };
+  template <class BaseClass>
+  class WithAsyncMethod_Subscribe : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithAsyncMethod_Subscribe() {
+      ::grpc::Service::MarkMethodAsync(0);
+    }
+    ~WithAsyncMethod_Subscribe() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamStakingRatesServiceRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamStakingRatesServiceResponseV1>* /*writer*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    void RequestSubscribe(::grpc::ServerContext* context, ::kaikosdk::StreamStakingRatesServiceRequestV1* request, ::grpc::ServerAsyncWriter< ::kaikosdk::StreamStakingRatesServiceResponseV1>* writer, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
+      ::grpc::Service::RequestAsyncServerStreaming(0, context, request, writer, new_call_cq, notification_cq, tag);
+    }
+  };
+  typedef WithAsyncMethod_Subscribe<Service > AsyncService;
+  template <class BaseClass>
+  class WithCallbackMethod_Subscribe : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithCallbackMethod_Subscribe() {
+      ::grpc::Service::MarkMethodCallback(0,
+          new ::grpc::internal::CallbackServerStreamingHandler< ::kaikosdk::StreamStakingRatesServiceRequestV1, ::kaikosdk::StreamStakingRatesServiceResponseV1>(
+            [this](
+                   ::grpc::CallbackServerContext* context, const ::kaikosdk::StreamStakingRatesServiceRequestV1* request) { return this->Subscribe(context, request); }));
+    }
+    ~WithCallbackMethod_Subscribe() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamStakingRatesServiceRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamStakingRatesServiceResponseV1>* /*writer*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    virtual ::grpc::ServerWriteReactor< ::kaikosdk::StreamStakingRatesServiceResponseV1>* Subscribe(
+      ::grpc::CallbackServerContext* /*context*/, const ::kaikosdk::StreamStakingRatesServiceRequestV1* /*request*/)  { return nullptr; }
+  };
+  typedef WithCallbackMethod_Subscribe<Service > CallbackService;
+  typedef CallbackService ExperimentalCallbackService;
+  template <class BaseClass>
+  class WithGenericMethod_Subscribe : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithGenericMethod_Subscribe() {
+      ::grpc::Service::MarkMethodGeneric(0);
+    }
+    ~WithGenericMethod_Subscribe() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamStakingRatesServiceRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamStakingRatesServiceResponseV1>* /*writer*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+  };
+  template <class BaseClass>
+  class WithRawMethod_Subscribe : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithRawMethod_Subscribe() {
+      ::grpc::Service::MarkMethodRaw(0);
+    }
+    ~WithRawMethod_Subscribe() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamStakingRatesServiceRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamStakingRatesServiceResponseV1>* /*writer*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    void RequestSubscribe(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncWriter< ::grpc::ByteBuffer>* writer, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
+      ::grpc::Service::RequestAsyncServerStreaming(0, context, request, writer, new_call_cq, notification_cq, tag);
+    }
+  };
+  template <class BaseClass>
+  class WithRawCallbackMethod_Subscribe : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithRawCallbackMethod_Subscribe() {
+      ::grpc::Service::MarkMethodRawCallback(0,
+          new ::grpc::internal::CallbackServerStreamingHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
+            [this](
+                   ::grpc::CallbackServerContext* context, const::grpc::ByteBuffer* request) { return this->Subscribe(context, request); }));
+    }
+    ~WithRawCallbackMethod_Subscribe() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamStakingRatesServiceRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamStakingRatesServiceResponseV1>* /*writer*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    virtual ::grpc::ServerWriteReactor< ::grpc::ByteBuffer>* Subscribe(
+      ::grpc::CallbackServerContext* /*context*/, const ::grpc::ByteBuffer* /*request*/)  { return nullptr; }
+  };
+  typedef Service StreamedUnaryService;
+  template <class BaseClass>
+  class WithSplitStreamingMethod_Subscribe : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithSplitStreamingMethod_Subscribe() {
+      ::grpc::Service::MarkMethodStreamed(0,
+        new ::grpc::internal::SplitServerStreamingHandler<
+          ::kaikosdk::StreamStakingRatesServiceRequestV1, ::kaikosdk::StreamStakingRatesServiceResponseV1>(
+            [this](::grpc::ServerContext* context,
+                   ::grpc::ServerSplitStreamer<
+                     ::kaikosdk::StreamStakingRatesServiceRequestV1, ::kaikosdk::StreamStakingRatesServiceResponseV1>* streamer) {
+                       return this->StreamedSubscribe(context,
+                         streamer);
+                  }));
+    }
+    ~WithSplitStreamingMethod_Subscribe() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable regular version of this method
+    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamStakingRatesServiceRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamStakingRatesServiceResponseV1>* /*writer*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    // replace default version of method with split streamed
+    virtual ::grpc::Status StreamedSubscribe(::grpc::ServerContext* context, ::grpc::ServerSplitStreamer< ::kaikosdk::StreamStakingRatesServiceRequestV1,::kaikosdk::StreamStakingRatesServiceResponseV1>* server_split_streamer) = 0;
+  };
+  typedef WithSplitStreamingMethod_Subscribe<Service > SplitStreamedService;
+  typedef WithSplitStreamingMethod_Subscribe<Service > StreamedService;
+};
+
+// Service for streaming signed Pull Oracle V2 payloads (DataStandard.SignatureVerifierV1).
+class StreamCantonOracleServiceV2 final {
+ public:
+  static constexpr char const* service_full_name() {
+    return "kaikosdk.StreamCantonOracleServiceV2";
+  }
+  class StubInterface {
+   public:
+    virtual ~StubInterface() {}
+    // Subscribe
+    std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamCantonOracleServiceResponseV2>> Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamCantonOracleServiceRequestV2& request) {
+      return std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamCantonOracleServiceResponseV2>>(SubscribeRaw(context, request));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamCantonOracleServiceResponseV2>> AsyncSubscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamCantonOracleServiceRequestV2& request, ::grpc::CompletionQueue* cq, void* tag) {
+      return std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamCantonOracleServiceResponseV2>>(AsyncSubscribeRaw(context, request, cq, tag));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamCantonOracleServiceResponseV2>> PrepareAsyncSubscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamCantonOracleServiceRequestV2& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamCantonOracleServiceResponseV2>>(PrepareAsyncSubscribeRaw(context, request, cq));
+    }
+    class async_interface {
+     public:
+      virtual ~async_interface() {}
+      // Subscribe
+      virtual void Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamCantonOracleServiceRequestV2* request, ::grpc::ClientReadReactor< ::kaikosdk::StreamCantonOracleServiceResponseV2>* reactor) = 0;
+    };
+    typedef class async_interface experimental_async_interface;
+    virtual class async_interface* async() { return nullptr; }
+    class async_interface* experimental_async() { return async(); }
+   private:
+    virtual ::grpc::ClientReaderInterface< ::kaikosdk::StreamCantonOracleServiceResponseV2>* SubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamCantonOracleServiceRequestV2& request) = 0;
+    virtual ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamCantonOracleServiceResponseV2>* AsyncSubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamCantonOracleServiceRequestV2& request, ::grpc::CompletionQueue* cq, void* tag) = 0;
+    virtual ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamCantonOracleServiceResponseV2>* PrepareAsyncSubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamCantonOracleServiceRequestV2& request, ::grpc::CompletionQueue* cq) = 0;
+  };
+  class Stub final : public StubInterface {
+   public:
+    Stub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options = ::grpc::StubOptions());
+    std::unique_ptr< ::grpc::ClientReader< ::kaikosdk::StreamCantonOracleServiceResponseV2>> Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamCantonOracleServiceRequestV2& request) {
+      return std::unique_ptr< ::grpc::ClientReader< ::kaikosdk::StreamCantonOracleServiceResponseV2>>(SubscribeRaw(context, request));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncReader< ::kaikosdk::StreamCantonOracleServiceResponseV2>> AsyncSubscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamCantonOracleServiceRequestV2& request, ::grpc::CompletionQueue* cq, void* tag) {
+      return std::unique_ptr< ::grpc::ClientAsyncReader< ::kaikosdk::StreamCantonOracleServiceResponseV2>>(AsyncSubscribeRaw(context, request, cq, tag));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncReader< ::kaikosdk::StreamCantonOracleServiceResponseV2>> PrepareAsyncSubscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamCantonOracleServiceRequestV2& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncReader< ::kaikosdk::StreamCantonOracleServiceResponseV2>>(PrepareAsyncSubscribeRaw(context, request, cq));
+    }
+    class async final :
+      public StubInterface::async_interface {
+     public:
+      void Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamCantonOracleServiceRequestV2* request, ::grpc::ClientReadReactor< ::kaikosdk::StreamCantonOracleServiceResponseV2>* reactor) override;
+     private:
+      friend class Stub;
+      explicit async(Stub* stub): stub_(stub) { }
+      Stub* stub() { return stub_; }
+      Stub* stub_;
+    };
+    class async* async() override { return &async_stub_; }
+
+   private:
+    std::shared_ptr< ::grpc::ChannelInterface> channel_;
+    class async async_stub_{this};
+    ::grpc::ClientReader< ::kaikosdk::StreamCantonOracleServiceResponseV2>* SubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamCantonOracleServiceRequestV2& request) override;
+    ::grpc::ClientAsyncReader< ::kaikosdk::StreamCantonOracleServiceResponseV2>* AsyncSubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamCantonOracleServiceRequestV2& request, ::grpc::CompletionQueue* cq, void* tag) override;
+    ::grpc::ClientAsyncReader< ::kaikosdk::StreamCantonOracleServiceResponseV2>* PrepareAsyncSubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamCantonOracleServiceRequestV2& request, ::grpc::CompletionQueue* cq) override;
+    const ::grpc::internal::RpcMethod rpcmethod_Subscribe_;
+  };
+  static std::unique_ptr<Stub> NewStub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options = ::grpc::StubOptions());
+
+  class Service : public ::grpc::Service {
+   public:
+    Service();
+    virtual ~Service();
+    // Subscribe
+    virtual ::grpc::Status Subscribe(::grpc::ServerContext* context, const ::kaikosdk::StreamCantonOracleServiceRequestV2* request, ::grpc::ServerWriter< ::kaikosdk::StreamCantonOracleServiceResponseV2>* writer);
+  };
+  template <class BaseClass>
+  class WithAsyncMethod_Subscribe : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithAsyncMethod_Subscribe() {
+      ::grpc::Service::MarkMethodAsync(0);
+    }
+    ~WithAsyncMethod_Subscribe() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamCantonOracleServiceRequestV2* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamCantonOracleServiceResponseV2>* /*writer*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    void RequestSubscribe(::grpc::ServerContext* context, ::kaikosdk::StreamCantonOracleServiceRequestV2* request, ::grpc::ServerAsyncWriter< ::kaikosdk::StreamCantonOracleServiceResponseV2>* writer, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
+      ::grpc::Service::RequestAsyncServerStreaming(0, context, request, writer, new_call_cq, notification_cq, tag);
+    }
+  };
+  typedef WithAsyncMethod_Subscribe<Service > AsyncService;
+  template <class BaseClass>
+  class WithCallbackMethod_Subscribe : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithCallbackMethod_Subscribe() {
+      ::grpc::Service::MarkMethodCallback(0,
+          new ::grpc::internal::CallbackServerStreamingHandler< ::kaikosdk::StreamCantonOracleServiceRequestV2, ::kaikosdk::StreamCantonOracleServiceResponseV2>(
+            [this](
+                   ::grpc::CallbackServerContext* context, const ::kaikosdk::StreamCantonOracleServiceRequestV2* request) { return this->Subscribe(context, request); }));
+    }
+    ~WithCallbackMethod_Subscribe() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamCantonOracleServiceRequestV2* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamCantonOracleServiceResponseV2>* /*writer*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    virtual ::grpc::ServerWriteReactor< ::kaikosdk::StreamCantonOracleServiceResponseV2>* Subscribe(
+      ::grpc::CallbackServerContext* /*context*/, const ::kaikosdk::StreamCantonOracleServiceRequestV2* /*request*/)  { return nullptr; }
+  };
+  typedef WithCallbackMethod_Subscribe<Service > CallbackService;
+  typedef CallbackService ExperimentalCallbackService;
+  template <class BaseClass>
+  class WithGenericMethod_Subscribe : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithGenericMethod_Subscribe() {
+      ::grpc::Service::MarkMethodGeneric(0);
+    }
+    ~WithGenericMethod_Subscribe() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamCantonOracleServiceRequestV2* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamCantonOracleServiceResponseV2>* /*writer*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+  };
+  template <class BaseClass>
+  class WithRawMethod_Subscribe : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithRawMethod_Subscribe() {
+      ::grpc::Service::MarkMethodRaw(0);
+    }
+    ~WithRawMethod_Subscribe() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamCantonOracleServiceRequestV2* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamCantonOracleServiceResponseV2>* /*writer*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    void RequestSubscribe(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncWriter< ::grpc::ByteBuffer>* writer, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
+      ::grpc::Service::RequestAsyncServerStreaming(0, context, request, writer, new_call_cq, notification_cq, tag);
+    }
+  };
+  template <class BaseClass>
+  class WithRawCallbackMethod_Subscribe : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithRawCallbackMethod_Subscribe() {
+      ::grpc::Service::MarkMethodRawCallback(0,
+          new ::grpc::internal::CallbackServerStreamingHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
+            [this](
+                   ::grpc::CallbackServerContext* context, const::grpc::ByteBuffer* request) { return this->Subscribe(context, request); }));
+    }
+    ~WithRawCallbackMethod_Subscribe() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamCantonOracleServiceRequestV2* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamCantonOracleServiceResponseV2>* /*writer*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    virtual ::grpc::ServerWriteReactor< ::grpc::ByteBuffer>* Subscribe(
+      ::grpc::CallbackServerContext* /*context*/, const ::grpc::ByteBuffer* /*request*/)  { return nullptr; }
+  };
+  typedef Service StreamedUnaryService;
+  template <class BaseClass>
+  class WithSplitStreamingMethod_Subscribe : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithSplitStreamingMethod_Subscribe() {
+      ::grpc::Service::MarkMethodStreamed(0,
+        new ::grpc::internal::SplitServerStreamingHandler<
+          ::kaikosdk::StreamCantonOracleServiceRequestV2, ::kaikosdk::StreamCantonOracleServiceResponseV2>(
+            [this](::grpc::ServerContext* context,
+                   ::grpc::ServerSplitStreamer<
+                     ::kaikosdk::StreamCantonOracleServiceRequestV2, ::kaikosdk::StreamCantonOracleServiceResponseV2>* streamer) {
+                       return this->StreamedSubscribe(context,
+                         streamer);
+                  }));
+    }
+    ~WithSplitStreamingMethod_Subscribe() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable regular version of this method
+    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamCantonOracleServiceRequestV2* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamCantonOracleServiceResponseV2>* /*writer*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    // replace default version of method with split streamed
+    virtual ::grpc::Status StreamedSubscribe(::grpc::ServerContext* context, ::grpc::ServerSplitStreamer< ::kaikosdk::StreamCantonOracleServiceRequestV2,::kaikosdk::StreamCantonOracleServiceResponseV2>* server_split_streamer) = 0;
+  };
+  typedef WithSplitStreamingMethod_Subscribe<Service > SplitStreamedService;
+  typedef WithSplitStreamingMethod_Subscribe<Service > StreamedService;
+};
+
+// Service for streaming EVM pull-oracle EIP-712 signed prices V1
+class StreamEvmOracleServiceV1 final {
+ public:
+  static constexpr char const* service_full_name() {
+    return "kaikosdk.StreamEvmOracleServiceV1";
+  }
+  class StubInterface {
+   public:
+    virtual ~StubInterface() {}
+    // Subscribe
+    std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamEvmOracleServiceResponseV1>> Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamEvmOracleServiceRequestV1& request) {
+      return std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamEvmOracleServiceResponseV1>>(SubscribeRaw(context, request));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamEvmOracleServiceResponseV1>> AsyncSubscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamEvmOracleServiceRequestV1& request, ::grpc::CompletionQueue* cq, void* tag) {
+      return std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamEvmOracleServiceResponseV1>>(AsyncSubscribeRaw(context, request, cq, tag));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamEvmOracleServiceResponseV1>> PrepareAsyncSubscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamEvmOracleServiceRequestV1& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamEvmOracleServiceResponseV1>>(PrepareAsyncSubscribeRaw(context, request, cq));
+    }
+    class async_interface {
+     public:
+      virtual ~async_interface() {}
+      // Subscribe
+      virtual void Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamEvmOracleServiceRequestV1* request, ::grpc::ClientReadReactor< ::kaikosdk::StreamEvmOracleServiceResponseV1>* reactor) = 0;
+    };
+    typedef class async_interface experimental_async_interface;
+    virtual class async_interface* async() { return nullptr; }
+    class async_interface* experimental_async() { return async(); }
+   private:
+    virtual ::grpc::ClientReaderInterface< ::kaikosdk::StreamEvmOracleServiceResponseV1>* SubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamEvmOracleServiceRequestV1& request) = 0;
+    virtual ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamEvmOracleServiceResponseV1>* AsyncSubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamEvmOracleServiceRequestV1& request, ::grpc::CompletionQueue* cq, void* tag) = 0;
+    virtual ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamEvmOracleServiceResponseV1>* PrepareAsyncSubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamEvmOracleServiceRequestV1& request, ::grpc::CompletionQueue* cq) = 0;
+  };
+  class Stub final : public StubInterface {
+   public:
+    Stub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options = ::grpc::StubOptions());
+    std::unique_ptr< ::grpc::ClientReader< ::kaikosdk::StreamEvmOracleServiceResponseV1>> Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamEvmOracleServiceRequestV1& request) {
+      return std::unique_ptr< ::grpc::ClientReader< ::kaikosdk::StreamEvmOracleServiceResponseV1>>(SubscribeRaw(context, request));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncReader< ::kaikosdk::StreamEvmOracleServiceResponseV1>> AsyncSubscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamEvmOracleServiceRequestV1& request, ::grpc::CompletionQueue* cq, void* tag) {
+      return std::unique_ptr< ::grpc::ClientAsyncReader< ::kaikosdk::StreamEvmOracleServiceResponseV1>>(AsyncSubscribeRaw(context, request, cq, tag));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncReader< ::kaikosdk::StreamEvmOracleServiceResponseV1>> PrepareAsyncSubscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamEvmOracleServiceRequestV1& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncReader< ::kaikosdk::StreamEvmOracleServiceResponseV1>>(PrepareAsyncSubscribeRaw(context, request, cq));
+    }
+    class async final :
+      public StubInterface::async_interface {
+     public:
+      void Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamEvmOracleServiceRequestV1* request, ::grpc::ClientReadReactor< ::kaikosdk::StreamEvmOracleServiceResponseV1>* reactor) override;
+     private:
+      friend class Stub;
+      explicit async(Stub* stub): stub_(stub) { }
+      Stub* stub() { return stub_; }
+      Stub* stub_;
+    };
+    class async* async() override { return &async_stub_; }
+
+   private:
+    std::shared_ptr< ::grpc::ChannelInterface> channel_;
+    class async async_stub_{this};
+    ::grpc::ClientReader< ::kaikosdk::StreamEvmOracleServiceResponseV1>* SubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamEvmOracleServiceRequestV1& request) override;
+    ::grpc::ClientAsyncReader< ::kaikosdk::StreamEvmOracleServiceResponseV1>* AsyncSubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamEvmOracleServiceRequestV1& request, ::grpc::CompletionQueue* cq, void* tag) override;
+    ::grpc::ClientAsyncReader< ::kaikosdk::StreamEvmOracleServiceResponseV1>* PrepareAsyncSubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamEvmOracleServiceRequestV1& request, ::grpc::CompletionQueue* cq) override;
+    const ::grpc::internal::RpcMethod rpcmethod_Subscribe_;
+  };
+  static std::unique_ptr<Stub> NewStub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options = ::grpc::StubOptions());
+
+  class Service : public ::grpc::Service {
+   public:
+    Service();
+    virtual ~Service();
+    // Subscribe
+    virtual ::grpc::Status Subscribe(::grpc::ServerContext* context, const ::kaikosdk::StreamEvmOracleServiceRequestV1* request, ::grpc::ServerWriter< ::kaikosdk::StreamEvmOracleServiceResponseV1>* writer);
+  };
+  template <class BaseClass>
+  class WithAsyncMethod_Subscribe : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithAsyncMethod_Subscribe() {
+      ::grpc::Service::MarkMethodAsync(0);
+    }
+    ~WithAsyncMethod_Subscribe() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamEvmOracleServiceRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamEvmOracleServiceResponseV1>* /*writer*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    void RequestSubscribe(::grpc::ServerContext* context, ::kaikosdk::StreamEvmOracleServiceRequestV1* request, ::grpc::ServerAsyncWriter< ::kaikosdk::StreamEvmOracleServiceResponseV1>* writer, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
+      ::grpc::Service::RequestAsyncServerStreaming(0, context, request, writer, new_call_cq, notification_cq, tag);
+    }
+  };
+  typedef WithAsyncMethod_Subscribe<Service > AsyncService;
+  template <class BaseClass>
+  class WithCallbackMethod_Subscribe : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithCallbackMethod_Subscribe() {
+      ::grpc::Service::MarkMethodCallback(0,
+          new ::grpc::internal::CallbackServerStreamingHandler< ::kaikosdk::StreamEvmOracleServiceRequestV1, ::kaikosdk::StreamEvmOracleServiceResponseV1>(
+            [this](
+                   ::grpc::CallbackServerContext* context, const ::kaikosdk::StreamEvmOracleServiceRequestV1* request) { return this->Subscribe(context, request); }));
+    }
+    ~WithCallbackMethod_Subscribe() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamEvmOracleServiceRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamEvmOracleServiceResponseV1>* /*writer*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    virtual ::grpc::ServerWriteReactor< ::kaikosdk::StreamEvmOracleServiceResponseV1>* Subscribe(
+      ::grpc::CallbackServerContext* /*context*/, const ::kaikosdk::StreamEvmOracleServiceRequestV1* /*request*/)  { return nullptr; }
+  };
+  typedef WithCallbackMethod_Subscribe<Service > CallbackService;
+  typedef CallbackService ExperimentalCallbackService;
+  template <class BaseClass>
+  class WithGenericMethod_Subscribe : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithGenericMethod_Subscribe() {
+      ::grpc::Service::MarkMethodGeneric(0);
+    }
+    ~WithGenericMethod_Subscribe() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamEvmOracleServiceRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamEvmOracleServiceResponseV1>* /*writer*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+  };
+  template <class BaseClass>
+  class WithRawMethod_Subscribe : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithRawMethod_Subscribe() {
+      ::grpc::Service::MarkMethodRaw(0);
+    }
+    ~WithRawMethod_Subscribe() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamEvmOracleServiceRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamEvmOracleServiceResponseV1>* /*writer*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    void RequestSubscribe(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncWriter< ::grpc::ByteBuffer>* writer, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
+      ::grpc::Service::RequestAsyncServerStreaming(0, context, request, writer, new_call_cq, notification_cq, tag);
+    }
+  };
+  template <class BaseClass>
+  class WithRawCallbackMethod_Subscribe : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithRawCallbackMethod_Subscribe() {
+      ::grpc::Service::MarkMethodRawCallback(0,
+          new ::grpc::internal::CallbackServerStreamingHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
+            [this](
+                   ::grpc::CallbackServerContext* context, const::grpc::ByteBuffer* request) { return this->Subscribe(context, request); }));
+    }
+    ~WithRawCallbackMethod_Subscribe() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamEvmOracleServiceRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamEvmOracleServiceResponseV1>* /*writer*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    virtual ::grpc::ServerWriteReactor< ::grpc::ByteBuffer>* Subscribe(
+      ::grpc::CallbackServerContext* /*context*/, const ::grpc::ByteBuffer* /*request*/)  { return nullptr; }
+  };
+  typedef Service StreamedUnaryService;
+  template <class BaseClass>
+  class WithSplitStreamingMethod_Subscribe : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithSplitStreamingMethod_Subscribe() {
+      ::grpc::Service::MarkMethodStreamed(0,
+        new ::grpc::internal::SplitServerStreamingHandler<
+          ::kaikosdk::StreamEvmOracleServiceRequestV1, ::kaikosdk::StreamEvmOracleServiceResponseV1>(
+            [this](::grpc::ServerContext* context,
+                   ::grpc::ServerSplitStreamer<
+                     ::kaikosdk::StreamEvmOracleServiceRequestV1, ::kaikosdk::StreamEvmOracleServiceResponseV1>* streamer) {
+                       return this->StreamedSubscribe(context,
+                         streamer);
+                  }));
+    }
+    ~WithSplitStreamingMethod_Subscribe() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable regular version of this method
+    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamEvmOracleServiceRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamEvmOracleServiceResponseV1>* /*writer*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    // replace default version of method with split streamed
+    virtual ::grpc::Status StreamedSubscribe(::grpc::ServerContext* context, ::grpc::ServerSplitStreamer< ::kaikosdk::StreamEvmOracleServiceRequestV1,::kaikosdk::StreamEvmOracleServiceResponseV1>* server_split_streamer) = 0;
+  };
+  typedef WithSplitStreamingMethod_Subscribe<Service > SplitStreamedService;
+  typedef WithSplitStreamingMethod_Subscribe<Service > StreamedService;
+};
+
+// Service for streaming liquidation events V1
+class StreamLiquidationEventsServiceV1 final {
+ public:
+  static constexpr char const* service_full_name() {
+    return "kaikosdk.StreamLiquidationEventsServiceV1";
+  }
+  class StubInterface {
+   public:
+    virtual ~StubInterface() {}
+    // Subscribe
+    std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamLiquidationEventsResponseV1>> Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamLiquidationEventsRequestV1& request) {
+      return std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamLiquidationEventsResponseV1>>(SubscribeRaw(context, request));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamLiquidationEventsResponseV1>> AsyncSubscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamLiquidationEventsRequestV1& request, ::grpc::CompletionQueue* cq, void* tag) {
+      return std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamLiquidationEventsResponseV1>>(AsyncSubscribeRaw(context, request, cq, tag));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamLiquidationEventsResponseV1>> PrepareAsyncSubscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamLiquidationEventsRequestV1& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamLiquidationEventsResponseV1>>(PrepareAsyncSubscribeRaw(context, request, cq));
+    }
+    class async_interface {
+     public:
+      virtual ~async_interface() {}
+      // Subscribe
+      virtual void Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamLiquidationEventsRequestV1* request, ::grpc::ClientReadReactor< ::kaikosdk::StreamLiquidationEventsResponseV1>* reactor) = 0;
+    };
+    typedef class async_interface experimental_async_interface;
+    virtual class async_interface* async() { return nullptr; }
+    class async_interface* experimental_async() { return async(); }
+   private:
+    virtual ::grpc::ClientReaderInterface< ::kaikosdk::StreamLiquidationEventsResponseV1>* SubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamLiquidationEventsRequestV1& request) = 0;
+    virtual ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamLiquidationEventsResponseV1>* AsyncSubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamLiquidationEventsRequestV1& request, ::grpc::CompletionQueue* cq, void* tag) = 0;
+    virtual ::grpc::ClientAsyncReaderInterface< ::kaikosdk::StreamLiquidationEventsResponseV1>* PrepareAsyncSubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamLiquidationEventsRequestV1& request, ::grpc::CompletionQueue* cq) = 0;
+  };
+  class Stub final : public StubInterface {
+   public:
+    Stub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options = ::grpc::StubOptions());
+    std::unique_ptr< ::grpc::ClientReader< ::kaikosdk::StreamLiquidationEventsResponseV1>> Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamLiquidationEventsRequestV1& request) {
+      return std::unique_ptr< ::grpc::ClientReader< ::kaikosdk::StreamLiquidationEventsResponseV1>>(SubscribeRaw(context, request));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncReader< ::kaikosdk::StreamLiquidationEventsResponseV1>> AsyncSubscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamLiquidationEventsRequestV1& request, ::grpc::CompletionQueue* cq, void* tag) {
+      return std::unique_ptr< ::grpc::ClientAsyncReader< ::kaikosdk::StreamLiquidationEventsResponseV1>>(AsyncSubscribeRaw(context, request, cq, tag));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncReader< ::kaikosdk::StreamLiquidationEventsResponseV1>> PrepareAsyncSubscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamLiquidationEventsRequestV1& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncReader< ::kaikosdk::StreamLiquidationEventsResponseV1>>(PrepareAsyncSubscribeRaw(context, request, cq));
+    }
+    class async final :
+      public StubInterface::async_interface {
+     public:
+      void Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamLiquidationEventsRequestV1* request, ::grpc::ClientReadReactor< ::kaikosdk::StreamLiquidationEventsResponseV1>* reactor) override;
+     private:
+      friend class Stub;
+      explicit async(Stub* stub): stub_(stub) { }
+      Stub* stub() { return stub_; }
+      Stub* stub_;
+    };
+    class async* async() override { return &async_stub_; }
+
+   private:
+    std::shared_ptr< ::grpc::ChannelInterface> channel_;
+    class async async_stub_{this};
+    ::grpc::ClientReader< ::kaikosdk::StreamLiquidationEventsResponseV1>* SubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamLiquidationEventsRequestV1& request) override;
+    ::grpc::ClientAsyncReader< ::kaikosdk::StreamLiquidationEventsResponseV1>* AsyncSubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamLiquidationEventsRequestV1& request, ::grpc::CompletionQueue* cq, void* tag) override;
+    ::grpc::ClientAsyncReader< ::kaikosdk::StreamLiquidationEventsResponseV1>* PrepareAsyncSubscribeRaw(::grpc::ClientContext* context, const ::kaikosdk::StreamLiquidationEventsRequestV1& request, ::grpc::CompletionQueue* cq) override;
+    const ::grpc::internal::RpcMethod rpcmethod_Subscribe_;
+  };
+  static std::unique_ptr<Stub> NewStub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options = ::grpc::StubOptions());
+
+  class Service : public ::grpc::Service {
+   public:
+    Service();
+    virtual ~Service();
+    // Subscribe
+    virtual ::grpc::Status Subscribe(::grpc::ServerContext* context, const ::kaikosdk::StreamLiquidationEventsRequestV1* request, ::grpc::ServerWriter< ::kaikosdk::StreamLiquidationEventsResponseV1>* writer);
+  };
+  template <class BaseClass>
+  class WithAsyncMethod_Subscribe : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithAsyncMethod_Subscribe() {
+      ::grpc::Service::MarkMethodAsync(0);
+    }
+    ~WithAsyncMethod_Subscribe() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamLiquidationEventsRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamLiquidationEventsResponseV1>* /*writer*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    void RequestSubscribe(::grpc::ServerContext* context, ::kaikosdk::StreamLiquidationEventsRequestV1* request, ::grpc::ServerAsyncWriter< ::kaikosdk::StreamLiquidationEventsResponseV1>* writer, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
+      ::grpc::Service::RequestAsyncServerStreaming(0, context, request, writer, new_call_cq, notification_cq, tag);
+    }
+  };
+  typedef WithAsyncMethod_Subscribe<Service > AsyncService;
+  template <class BaseClass>
+  class WithCallbackMethod_Subscribe : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithCallbackMethod_Subscribe() {
+      ::grpc::Service::MarkMethodCallback(0,
+          new ::grpc::internal::CallbackServerStreamingHandler< ::kaikosdk::StreamLiquidationEventsRequestV1, ::kaikosdk::StreamLiquidationEventsResponseV1>(
+            [this](
+                   ::grpc::CallbackServerContext* context, const ::kaikosdk::StreamLiquidationEventsRequestV1* request) { return this->Subscribe(context, request); }));
+    }
+    ~WithCallbackMethod_Subscribe() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamLiquidationEventsRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamLiquidationEventsResponseV1>* /*writer*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    virtual ::grpc::ServerWriteReactor< ::kaikosdk::StreamLiquidationEventsResponseV1>* Subscribe(
+      ::grpc::CallbackServerContext* /*context*/, const ::kaikosdk::StreamLiquidationEventsRequestV1* /*request*/)  { return nullptr; }
+  };
+  typedef WithCallbackMethod_Subscribe<Service > CallbackService;
+  typedef CallbackService ExperimentalCallbackService;
+  template <class BaseClass>
+  class WithGenericMethod_Subscribe : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithGenericMethod_Subscribe() {
+      ::grpc::Service::MarkMethodGeneric(0);
+    }
+    ~WithGenericMethod_Subscribe() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamLiquidationEventsRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamLiquidationEventsResponseV1>* /*writer*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+  };
+  template <class BaseClass>
+  class WithRawMethod_Subscribe : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithRawMethod_Subscribe() {
+      ::grpc::Service::MarkMethodRaw(0);
+    }
+    ~WithRawMethod_Subscribe() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamLiquidationEventsRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamLiquidationEventsResponseV1>* /*writer*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    void RequestSubscribe(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncWriter< ::grpc::ByteBuffer>* writer, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
+      ::grpc::Service::RequestAsyncServerStreaming(0, context, request, writer, new_call_cq, notification_cq, tag);
+    }
+  };
+  template <class BaseClass>
+  class WithRawCallbackMethod_Subscribe : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithRawCallbackMethod_Subscribe() {
+      ::grpc::Service::MarkMethodRawCallback(0,
+          new ::grpc::internal::CallbackServerStreamingHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
+            [this](
+                   ::grpc::CallbackServerContext* context, const::grpc::ByteBuffer* request) { return this->Subscribe(context, request); }));
+    }
+    ~WithRawCallbackMethod_Subscribe() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamLiquidationEventsRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamLiquidationEventsResponseV1>* /*writer*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    virtual ::grpc::ServerWriteReactor< ::grpc::ByteBuffer>* Subscribe(
+      ::grpc::CallbackServerContext* /*context*/, const ::grpc::ByteBuffer* /*request*/)  { return nullptr; }
+  };
+  typedef Service StreamedUnaryService;
+  template <class BaseClass>
+  class WithSplitStreamingMethod_Subscribe : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithSplitStreamingMethod_Subscribe() {
+      ::grpc::Service::MarkMethodStreamed(0,
+        new ::grpc::internal::SplitServerStreamingHandler<
+          ::kaikosdk::StreamLiquidationEventsRequestV1, ::kaikosdk::StreamLiquidationEventsResponseV1>(
+            [this](::grpc::ServerContext* context,
+                   ::grpc::ServerSplitStreamer<
+                     ::kaikosdk::StreamLiquidationEventsRequestV1, ::kaikosdk::StreamLiquidationEventsResponseV1>* streamer) {
+                       return this->StreamedSubscribe(context,
+                         streamer);
+                  }));
+    }
+    ~WithSplitStreamingMethod_Subscribe() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable regular version of this method
+    ::grpc::Status Subscribe(::grpc::ServerContext* /*context*/, const ::kaikosdk::StreamLiquidationEventsRequestV1* /*request*/, ::grpc::ServerWriter< ::kaikosdk::StreamLiquidationEventsResponseV1>* /*writer*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    // replace default version of method with split streamed
+    virtual ::grpc::Status StreamedSubscribe(::grpc::ServerContext* context, ::grpc::ServerSplitStreamer< ::kaikosdk::StreamLiquidationEventsRequestV1,::kaikosdk::StreamLiquidationEventsResponseV1>* server_split_streamer) = 0;
   };
   typedef WithSplitStreamingMethod_Subscribe<Service > SplitStreamedService;
   typedef WithSplitStreamingMethod_Subscribe<Service > StreamedService;
