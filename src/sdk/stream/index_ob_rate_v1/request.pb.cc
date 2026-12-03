@@ -24,6 +24,7 @@ namespace kaikosdk {
 PROTOBUF_CONSTEXPR StreamIndexOBRateRequestV1::StreamIndexOBRateRequestV1(
     ::_pbi::ConstantInitialized): _impl_{
     /*decltype(_impl_.index_codes_)*/{}
+  , /*decltype(_impl_.detail_)*/false
   , /*decltype(_impl_._cached_size_)*/{}} {}
 struct StreamIndexOBRateRequestV1DefaultTypeInternal {
   PROTOBUF_CONSTEXPR StreamIndexOBRateRequestV1DefaultTypeInternal()
@@ -38,6 +39,7 @@ PROTOBUF_CONSTEXPR StreamIndexOBRateReplayRequestV1::StreamIndexOBRateReplayRequ
     ::_pbi::ConstantInitialized): _impl_{
     /*decltype(_impl_.index_codes_)*/{}
   , /*decltype(_impl_.interval_)*/nullptr
+  , /*decltype(_impl_.detail_)*/false
   , /*decltype(_impl_._cached_size_)*/{}} {}
 struct StreamIndexOBRateReplayRequestV1DefaultTypeInternal {
   PROTOBUF_CONSTEXPR StreamIndexOBRateReplayRequestV1DefaultTypeInternal()
@@ -61,6 +63,7 @@ const uint32_t TableStruct_sdk_2fstream_2findex_5fob_5frate_5fv1_2frequest_2epro
   ~0u,  // no _weak_field_map_
   ~0u,  // no _inlined_string_donated_
   PROTOBUF_FIELD_OFFSET(::kaikosdk::StreamIndexOBRateRequestV1, _impl_.index_codes_),
+  PROTOBUF_FIELD_OFFSET(::kaikosdk::StreamIndexOBRateRequestV1, _impl_.detail_),
   ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::kaikosdk::StreamIndexOBRateReplayRequestV1, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -69,10 +72,11 @@ const uint32_t TableStruct_sdk_2fstream_2findex_5fob_5frate_5fv1_2frequest_2epro
   ~0u,  // no _inlined_string_donated_
   PROTOBUF_FIELD_OFFSET(::kaikosdk::StreamIndexOBRateReplayRequestV1, _impl_.index_codes_),
   PROTOBUF_FIELD_OFFSET(::kaikosdk::StreamIndexOBRateReplayRequestV1, _impl_.interval_),
+  PROTOBUF_FIELD_OFFSET(::kaikosdk::StreamIndexOBRateReplayRequestV1, _impl_.detail_),
 };
 static const ::_pbi::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) = {
   { 0, -1, -1, sizeof(::kaikosdk::StreamIndexOBRateRequestV1)},
-  { 7, -1, -1, sizeof(::kaikosdk::StreamIndexOBRateReplayRequestV1)},
+  { 8, -1, -1, sizeof(::kaikosdk::StreamIndexOBRateReplayRequestV1)},
 };
 
 static const ::_pb::Message* const file_default_instances[] = {
@@ -83,21 +87,22 @@ static const ::_pb::Message* const file_default_instances[] = {
 const char descriptor_table_protodef_sdk_2fstream_2findex_5fob_5frate_5fv1_2frequest_2eproto[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) =
   "\n)sdk/stream/index_ob_rate_v1/request.pr"
   "oto\022\010kaikosdk\032\034sdk/core/data_interval.pr"
-  "oto\"1\n\032StreamIndexOBRateRequestV1\022\023\n\013ind"
-  "ex_codes\030\001 \003(\t\"a\n StreamIndexOBRateRepla"
-  "yRequestV1\022\023\n\013index_codes\030\001 \003(\t\022(\n\010inter"
-  "val\030\002 \001(\0132\026.kaikosdk.DataIntervalB\225\001\n%co"
-  "m.kaiko.sdk.stream.index_ob_rate_v1P\001ZJg"
-  "ithub.com/kaikodata/kaiko-go-sdk/stream/"
-  "index_ob_rate_v1;index_ob_rate_v1\252\002\035Kaik"
-  "oSdk.Stream.IndexOBRateV1b\006proto3"
+  "oto\"A\n\032StreamIndexOBRateRequestV1\022\023\n\013ind"
+  "ex_codes\030\001 \003(\t\022\016\n\006detail\030\002 \001(\010\"q\n Stream"
+  "IndexOBRateReplayRequestV1\022\023\n\013index_code"
+  "s\030\001 \003(\t\022(\n\010interval\030\002 \001(\0132\026.kaikosdk.Dat"
+  "aInterval\022\016\n\006detail\030\003 \001(\010B\225\001\n%com.kaiko."
+  "sdk.stream.index_ob_rate_v1P\001ZJgithub.co"
+  "m/kaikodata/kaiko-go-sdk/stream/index_ob"
+  "_rate_v1;index_ob_rate_v1\252\002\035KaikoSdk.Str"
+  "eam.IndexOBRateV1b\006proto3"
   ;
 static const ::_pbi::DescriptorTable* const descriptor_table_sdk_2fstream_2findex_5fob_5frate_5fv1_2frequest_2eproto_deps[1] = {
   &::descriptor_table_sdk_2fcore_2fdata_5finterval_2eproto,
 };
 static ::_pbi::once_flag descriptor_table_sdk_2fstream_2findex_5fob_5frate_5fv1_2frequest_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_sdk_2fstream_2findex_5fob_5frate_5fv1_2frequest_2eproto = {
-    false, false, 393, descriptor_table_protodef_sdk_2fstream_2findex_5fob_5frate_5fv1_2frequest_2eproto,
+    false, false, 425, descriptor_table_protodef_sdk_2fstream_2findex_5fob_5frate_5fv1_2frequest_2eproto,
     "sdk/stream/index_ob_rate_v1/request.proto",
     &descriptor_table_sdk_2fstream_2findex_5fob_5frate_5fv1_2frequest_2eproto_once, descriptor_table_sdk_2fstream_2findex_5fob_5frate_5fv1_2frequest_2eproto_deps, 1, 2,
     schemas, file_default_instances, TableStruct_sdk_2fstream_2findex_5fob_5frate_5fv1_2frequest_2eproto::offsets,
@@ -129,9 +134,11 @@ StreamIndexOBRateRequestV1::StreamIndexOBRateRequestV1(const StreamIndexOBRateRe
   StreamIndexOBRateRequestV1* const _this = this; (void)_this;
   new (&_impl_) Impl_{
       decltype(_impl_.index_codes_){from._impl_.index_codes_}
+    , decltype(_impl_.detail_){}
     , /*decltype(_impl_._cached_size_)*/{}};
 
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  _this->_impl_.detail_ = from._impl_.detail_;
   // @@protoc_insertion_point(copy_constructor:kaikosdk.StreamIndexOBRateRequestV1)
 }
 
@@ -141,6 +148,7 @@ inline void StreamIndexOBRateRequestV1::SharedCtor(
   (void)is_message_owned;
   new (&_impl_) Impl_{
       decltype(_impl_.index_codes_){arena}
+    , decltype(_impl_.detail_){false}
     , /*decltype(_impl_._cached_size_)*/{}
   };
 }
@@ -170,6 +178,7 @@ void StreamIndexOBRateRequestV1::Clear() {
   (void) cached_has_bits;
 
   _impl_.index_codes_.Clear();
+  _impl_.detail_ = false;
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
 }
 
@@ -191,6 +200,14 @@ const char* StreamIndexOBRateRequestV1::_InternalParse(const char* ptr, ::_pbi::
             CHK_(::_pbi::VerifyUTF8(str, "kaikosdk.StreamIndexOBRateRequestV1.index_codes"));
             if (!ctx->DataAvailable(ptr)) break;
           } while (::PROTOBUF_NAMESPACE_ID::internal::ExpectTag<10>(ptr));
+        } else
+          goto handle_unusual;
+        continue;
+      // bool detail = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 16)) {
+          _impl_.detail_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
         } else
           goto handle_unusual;
         continue;
@@ -233,6 +250,12 @@ uint8_t* StreamIndexOBRateRequestV1::_InternalSerialize(
     target = stream->WriteString(1, s, target);
   }
 
+  // bool detail = 2;
+  if (this->_internal_detail() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteBoolToArray(2, this->_internal_detail(), target);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
@@ -257,6 +280,11 @@ size_t StreamIndexOBRateRequestV1::ByteSizeLong() const {
       _impl_.index_codes_.Get(i));
   }
 
+  // bool detail = 2;
+  if (this->_internal_detail() != 0) {
+    total_size += 1 + 1;
+  }
+
   return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
 }
 
@@ -276,6 +304,9 @@ void StreamIndexOBRateRequestV1::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_
   (void) cached_has_bits;
 
   _this->_impl_.index_codes_.MergeFrom(from._impl_.index_codes_);
+  if (from._internal_detail() != 0) {
+    _this->_internal_set_detail(from._internal_detail());
+  }
   _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
 }
 
@@ -294,6 +325,7 @@ void StreamIndexOBRateRequestV1::InternalSwap(StreamIndexOBRateRequestV1* other)
   using std::swap;
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   _impl_.index_codes_.InternalSwap(&other->_impl_.index_codes_);
+  swap(_impl_.detail_, other->_impl_.detail_);
 }
 
 ::PROTOBUF_NAMESPACE_ID::Metadata StreamIndexOBRateRequestV1::GetMetadata() const {
@@ -331,12 +363,14 @@ StreamIndexOBRateReplayRequestV1::StreamIndexOBRateReplayRequestV1(const StreamI
   new (&_impl_) Impl_{
       decltype(_impl_.index_codes_){from._impl_.index_codes_}
     , decltype(_impl_.interval_){nullptr}
+    , decltype(_impl_.detail_){}
     , /*decltype(_impl_._cached_size_)*/{}};
 
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
   if (from._internal_has_interval()) {
     _this->_impl_.interval_ = new ::kaikosdk::DataInterval(*from._impl_.interval_);
   }
+  _this->_impl_.detail_ = from._impl_.detail_;
   // @@protoc_insertion_point(copy_constructor:kaikosdk.StreamIndexOBRateReplayRequestV1)
 }
 
@@ -347,6 +381,7 @@ inline void StreamIndexOBRateReplayRequestV1::SharedCtor(
   new (&_impl_) Impl_{
       decltype(_impl_.index_codes_){arena}
     , decltype(_impl_.interval_){nullptr}
+    , decltype(_impl_.detail_){false}
     , /*decltype(_impl_._cached_size_)*/{}
   };
 }
@@ -381,6 +416,7 @@ void StreamIndexOBRateReplayRequestV1::Clear() {
     delete _impl_.interval_;
   }
   _impl_.interval_ = nullptr;
+  _impl_.detail_ = false;
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
 }
 
@@ -409,6 +445,14 @@ const char* StreamIndexOBRateReplayRequestV1::_InternalParse(const char* ptr, ::
       case 2:
         if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 18)) {
           ptr = ctx->ParseMessage(_internal_mutable_interval(), ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // bool detail = 3;
+      case 3:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 24)) {
+          _impl_.detail_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
           CHK_(ptr);
         } else
           goto handle_unusual;
@@ -459,6 +503,12 @@ uint8_t* StreamIndexOBRateReplayRequestV1::_InternalSerialize(
         _Internal::interval(this).GetCachedSize(), target, stream);
   }
 
+  // bool detail = 3;
+  if (this->_internal_detail() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteBoolToArray(3, this->_internal_detail(), target);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
@@ -490,6 +540,11 @@ size_t StreamIndexOBRateReplayRequestV1::ByteSizeLong() const {
         *_impl_.interval_);
   }
 
+  // bool detail = 3;
+  if (this->_internal_detail() != 0) {
+    total_size += 1 + 1;
+  }
+
   return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
 }
 
@@ -513,6 +568,9 @@ void StreamIndexOBRateReplayRequestV1::MergeImpl(::PROTOBUF_NAMESPACE_ID::Messag
     _this->_internal_mutable_interval()->::kaikosdk::DataInterval::MergeFrom(
         from._internal_interval());
   }
+  if (from._internal_detail() != 0) {
+    _this->_internal_set_detail(from._internal_detail());
+  }
   _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
 }
 
@@ -531,7 +589,12 @@ void StreamIndexOBRateReplayRequestV1::InternalSwap(StreamIndexOBRateReplayReque
   using std::swap;
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   _impl_.index_codes_.InternalSwap(&other->_impl_.index_codes_);
-  swap(_impl_.interval_, other->_impl_.interval_);
+  ::PROTOBUF_NAMESPACE_ID::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(StreamIndexOBRateReplayRequestV1, _impl_.detail_)
+      + sizeof(StreamIndexOBRateReplayRequestV1::_impl_.detail_)
+      - PROTOBUF_FIELD_OFFSET(StreamIndexOBRateReplayRequestV1, _impl_.interval_)>(
+          reinterpret_cast<char*>(&_impl_.interval_),
+          reinterpret_cast<char*>(&other->_impl_.interval_));
 }
 
 ::PROTOBUF_NAMESPACE_ID::Metadata StreamIndexOBRateReplayRequestV1::GetMetadata() const {

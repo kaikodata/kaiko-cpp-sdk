@@ -37,26 +37,53 @@ struct IndexOBRateGridPointDefaultTypeInternal {
   };
 };
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 IndexOBRateGridPointDefaultTypeInternal _IndexOBRateGridPoint_default_instance_;
+PROTOBUF_CONSTEXPR IndexOBRateParameters::IndexOBRateParameters(
+    ::_pbi::ConstantInitialized): _impl_{
+    /*decltype(_impl_.utilized_depth_)*/0
+  , /*decltype(_impl_.lambda_)*/0
+  , /*decltype(_impl_.nf_)*/0
+  , /*decltype(_impl_.spacing_)*/0
+  , /*decltype(_impl_.deviation_from_mid_)*/0
+  , /*decltype(_impl_._cached_size_)*/{}} {}
+struct IndexOBRateParametersDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR IndexOBRateParametersDefaultTypeInternal()
+      : _instance(::_pbi::ConstantInitialized{}) {}
+  ~IndexOBRateParametersDefaultTypeInternal() {}
+  union {
+    IndexOBRateParameters _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 IndexOBRateParametersDefaultTypeInternal _IndexOBRateParameters_default_instance_;
+PROTOBUF_CONSTEXPR IndexOBRateDetail::IndexOBRateDetail(
+    ::_pbi::ConstantInitialized): _impl_{
+    /*decltype(_impl_.data_)*/{}
+  , /*decltype(_impl_.parameters_)*/nullptr
+  , /*decltype(_impl_._cached_size_)*/{}} {}
+struct IndexOBRateDetailDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR IndexOBRateDetailDefaultTypeInternal()
+      : _instance(::_pbi::ConstantInitialized{}) {}
+  ~IndexOBRateDetailDefaultTypeInternal() {}
+  union {
+    IndexOBRateDetail _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 IndexOBRateDetailDefaultTypeInternal _IndexOBRateDetail_default_instance_;
 PROTOBUF_CONSTEXPR StreamIndexOBRateResponseV1::StreamIndexOBRateResponseV1(
     ::_pbi::ConstantInitialized): _impl_{
-    /*decltype(_impl_.contributing_exchanges_)*/{}
-  , /*decltype(_impl_.data_)*/{}
+    /*decltype(_impl_._has_bits_)*/{}
+  , /*decltype(_impl_._cached_size_)*/{}
+  , /*decltype(_impl_.contributing_exchanges_)*/{}
   , /*decltype(_impl_.exchange_list_)*/{}
   , /*decltype(_impl_.index_name_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
-  , /*decltype(_impl_.code_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
+  , /*decltype(_impl_.pair_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
   , /*decltype(_impl_.instrument_class_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
   , /*decltype(_impl_.source_feed_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
   , /*decltype(_impl_.sequence_id_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
   , /*decltype(_impl_.ts_event_)*/nullptr
   , /*decltype(_impl_.ob_timestamp_)*/nullptr
   , /*decltype(_impl_.timestamp_)*/nullptr
-  , /*decltype(_impl_.price_)*/0
-  , /*decltype(_impl_.utilized_depth_)*/0
-  , /*decltype(_impl_.lambda_)*/0
-  , /*decltype(_impl_.nf_)*/0
-  , /*decltype(_impl_.spacing_)*/0
-  , /*decltype(_impl_.deviation_from_mid_)*/0
-  , /*decltype(_impl_._cached_size_)*/{}} {}
+  , /*decltype(_impl_.detail_)*/nullptr
+  , /*decltype(_impl_.price_)*/0} {}
 struct StreamIndexOBRateResponseV1DefaultTypeInternal {
   PROTOBUF_CONSTEXPR StreamIndexOBRateResponseV1DefaultTypeInternal()
       : _instance(::_pbi::ConstantInitialized{}) {}
@@ -67,7 +94,7 @@ struct StreamIndexOBRateResponseV1DefaultTypeInternal {
 };
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 StreamIndexOBRateResponseV1DefaultTypeInternal _StreamIndexOBRateResponseV1_default_instance_;
 }  // namespace kaikosdk
-static ::_pb::Metadata file_level_metadata_sdk_2fstream_2findex_5fob_5frate_5fv1_2fresponse_2eproto[2];
+static ::_pb::Metadata file_level_metadata_sdk_2fstream_2findex_5fob_5frate_5fv1_2fresponse_2eproto[4];
 static constexpr ::_pb::EnumDescriptor const** file_level_enum_descriptors_sdk_2fstream_2findex_5fob_5frate_5fv1_2fresponse_2eproto = nullptr;
 static constexpr ::_pb::ServiceDescriptor const** file_level_service_descriptors_sdk_2fstream_2findex_5fob_5frate_5fv1_2fresponse_2eproto = nullptr;
 
@@ -83,36 +110,66 @@ const uint32_t TableStruct_sdk_2fstream_2findex_5fob_5frate_5fv1_2fresponse_2epr
   PROTOBUF_FIELD_OFFSET(::kaikosdk::IndexOBRateGridPoint, _impl_.weight_),
   PROTOBUF_FIELD_OFFSET(::kaikosdk::IndexOBRateGridPoint, _impl_.weighted_price_),
   ~0u,  // no _has_bits_
+  PROTOBUF_FIELD_OFFSET(::kaikosdk::IndexOBRateParameters, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  ~0u,  // no _inlined_string_donated_
+  PROTOBUF_FIELD_OFFSET(::kaikosdk::IndexOBRateParameters, _impl_.utilized_depth_),
+  PROTOBUF_FIELD_OFFSET(::kaikosdk::IndexOBRateParameters, _impl_.lambda_),
+  PROTOBUF_FIELD_OFFSET(::kaikosdk::IndexOBRateParameters, _impl_.nf_),
+  PROTOBUF_FIELD_OFFSET(::kaikosdk::IndexOBRateParameters, _impl_.spacing_),
+  PROTOBUF_FIELD_OFFSET(::kaikosdk::IndexOBRateParameters, _impl_.deviation_from_mid_),
+  ~0u,  // no _has_bits_
+  PROTOBUF_FIELD_OFFSET(::kaikosdk::IndexOBRateDetail, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  ~0u,  // no _inlined_string_donated_
+  PROTOBUF_FIELD_OFFSET(::kaikosdk::IndexOBRateDetail, _impl_.parameters_),
+  PROTOBUF_FIELD_OFFSET(::kaikosdk::IndexOBRateDetail, _impl_.data_),
+  PROTOBUF_FIELD_OFFSET(::kaikosdk::StreamIndexOBRateResponseV1, _impl_._has_bits_),
   PROTOBUF_FIELD_OFFSET(::kaikosdk::StreamIndexOBRateResponseV1, _internal_metadata_),
   ~0u,  // no _extensions_
   ~0u,  // no _oneof_case_
   ~0u,  // no _weak_field_map_
   ~0u,  // no _inlined_string_donated_
   PROTOBUF_FIELD_OFFSET(::kaikosdk::StreamIndexOBRateResponseV1, _impl_.index_name_),
-  PROTOBUF_FIELD_OFFSET(::kaikosdk::StreamIndexOBRateResponseV1, _impl_.code_),
+  PROTOBUF_FIELD_OFFSET(::kaikosdk::StreamIndexOBRateResponseV1, _impl_.pair_),
   PROTOBUF_FIELD_OFFSET(::kaikosdk::StreamIndexOBRateResponseV1, _impl_.instrument_class_),
   PROTOBUF_FIELD_OFFSET(::kaikosdk::StreamIndexOBRateResponseV1, _impl_.source_feed_),
+  PROTOBUF_FIELD_OFFSET(::kaikosdk::StreamIndexOBRateResponseV1, _impl_.exchange_list_),
   PROTOBUF_FIELD_OFFSET(::kaikosdk::StreamIndexOBRateResponseV1, _impl_.contributing_exchanges_),
-  PROTOBUF_FIELD_OFFSET(::kaikosdk::StreamIndexOBRateResponseV1, _impl_.price_),
-  PROTOBUF_FIELD_OFFSET(::kaikosdk::StreamIndexOBRateResponseV1, _impl_.utilized_depth_),
-  PROTOBUF_FIELD_OFFSET(::kaikosdk::StreamIndexOBRateResponseV1, _impl_.lambda_),
-  PROTOBUF_FIELD_OFFSET(::kaikosdk::StreamIndexOBRateResponseV1, _impl_.nf_),
-  PROTOBUF_FIELD_OFFSET(::kaikosdk::StreamIndexOBRateResponseV1, _impl_.data_),
-  PROTOBUF_FIELD_OFFSET(::kaikosdk::StreamIndexOBRateResponseV1, _impl_.ts_event_),
-  PROTOBUF_FIELD_OFFSET(::kaikosdk::StreamIndexOBRateResponseV1, _impl_.sequence_id_),
-  PROTOBUF_FIELD_OFFSET(::kaikosdk::StreamIndexOBRateResponseV1, _impl_.spacing_),
-  PROTOBUF_FIELD_OFFSET(::kaikosdk::StreamIndexOBRateResponseV1, _impl_.deviation_from_mid_),
   PROTOBUF_FIELD_OFFSET(::kaikosdk::StreamIndexOBRateResponseV1, _impl_.ob_timestamp_),
   PROTOBUF_FIELD_OFFSET(::kaikosdk::StreamIndexOBRateResponseV1, _impl_.timestamp_),
-  PROTOBUF_FIELD_OFFSET(::kaikosdk::StreamIndexOBRateResponseV1, _impl_.exchange_list_),
+  PROTOBUF_FIELD_OFFSET(::kaikosdk::StreamIndexOBRateResponseV1, _impl_.price_),
+  PROTOBUF_FIELD_OFFSET(::kaikosdk::StreamIndexOBRateResponseV1, _impl_.detail_),
+  PROTOBUF_FIELD_OFFSET(::kaikosdk::StreamIndexOBRateResponseV1, _impl_.ts_event_),
+  PROTOBUF_FIELD_OFFSET(::kaikosdk::StreamIndexOBRateResponseV1, _impl_.sequence_id_),
+  ~0u,
+  ~0u,
+  ~0u,
+  ~0u,
+  ~0u,
+  ~0u,
+  ~0u,
+  ~0u,
+  0,
+  ~0u,
+  ~0u,
+  ~0u,
 };
 static const ::_pbi::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) = {
   { 0, -1, -1, sizeof(::kaikosdk::IndexOBRateGridPoint)},
-  { 10, -1, -1, sizeof(::kaikosdk::StreamIndexOBRateResponseV1)},
+  { 10, -1, -1, sizeof(::kaikosdk::IndexOBRateParameters)},
+  { 21, -1, -1, sizeof(::kaikosdk::IndexOBRateDetail)},
+  { 29, 47, -1, sizeof(::kaikosdk::StreamIndexOBRateResponseV1)},
 };
 
 static const ::_pb::Message* const file_default_instances[] = {
   &::kaikosdk::_IndexOBRateGridPoint_default_instance_._instance,
+  &::kaikosdk::_IndexOBRateParameters_default_instance_._instance,
+  &::kaikosdk::_IndexOBRateDetail_default_instance_._instance,
   &::kaikosdk::_StreamIndexOBRateResponseV1_default_instance_._instance,
 };
 
@@ -121,32 +178,39 @@ const char descriptor_table_protodef_sdk_2fstream_2findex_5fob_5frate_5fv1_2fres
   "roto\022\010kaikosdk\032\037google/protobuf/timestam"
   "p.proto\"Y\n\024IndexOBRateGridPoint\022\t\n\001v\030\001 \001"
   "(\001\022\016\n\006mid_pv\030\002 \001(\001\022\016\n\006weight\030\003 \001(\001\022\026\n\016we"
-  "ighted_price\030\004 \001(\001\"\347\003\n\033StreamIndexOBRate"
-  "ResponseV1\022\022\n\nindex_name\030\001 \001(\t\022\014\n\004code\030\002"
-  " \001(\t\022\030\n\020instrument_class\030\003 \001(\t\022\023\n\013source"
-  "_feed\030\004 \001(\t\022\036\n\026contributing_exchanges\030\005 "
-  "\003(\t\022\r\n\005price\030\006 \001(\001\022\026\n\016utilized_depth\030\007 \001"
-  "(\001\022\016\n\006lambda\030\010 \001(\001\022\n\n\002nf\030\t \001(\001\022,\n\004data\030\n"
-  " \003(\0132\036.kaikosdk.IndexOBRateGridPoint\022,\n\010"
-  "ts_event\030\013 \001(\0132\032.google.protobuf.Timesta"
-  "mp\022\023\n\013sequence_id\030\014 \001(\t\022\017\n\007spacing\030\r \001(\001"
-  "\022\032\n\022deviation_from_mid\030\016 \001(\001\0220\n\014ob_times"
+  "ighted_price\030\004 \001(\001\"x\n\025IndexOBRateParamet"
+  "ers\022\026\n\016utilized_depth\030\001 \001(\001\022\016\n\006lambda\030\002 "
+  "\001(\001\022\n\n\002nf\030\003 \001(\001\022\017\n\007spacing\030\004 \001(\001\022\032\n\022devi"
+  "ation_from_mid\030\005 \001(\001\"v\n\021IndexOBRateDetai"
+  "l\0223\n\nparameters\030\001 \001(\0132\037.kaikosdk.IndexOB"
+  "RateParameters\022,\n\004data\030\002 \003(\0132\036.kaikosdk."
+  "IndexOBRateGridPoint\"\375\003\n\033StreamIndexOBRa"
+  "teResponseV1\022\022\n\nindex_name\030\001 \001(\t\022\014\n\004pair"
+  "\030\002 \001(\t\022\030\n\020instrument_class\030\003 \001(\t\022\023\n\013sour"
+  "ce_feed\030\004 \001(\t\022\025\n\rexchange_list\030\021 \003(\t\022\036\n\026"
+  "contributing_exchanges\030\005 \003(\t\0220\n\014ob_times"
   "tamp\030\017 \001(\0132\032.google.protobuf.Timestamp\022-"
   "\n\ttimestamp\030\020 \001(\0132\032.google.protobuf.Time"
-  "stamp\022\025\n\rexchange_list\030\021 \003(\tB\225\001\n%com.kai"
-  "ko.sdk.stream.index_ob_rate_v1P\001ZJgithub"
-  ".com/kaikodata/kaiko-go-sdk/stream/index"
-  "_ob_rate_v1;index_ob_rate_v1\252\002\035KaikoSdk."
-  "Stream.IndexOBRateV1b\006proto3"
+  "stamp\022\022\n\005price\030\006 \001(\001H\000\210\001\001\022+\n\006detail\030\022 \001("
+  "\0132\033.kaikosdk.IndexOBRateDetail\022,\n\010ts_eve"
+  "nt\030\013 \001(\0132\032.google.protobuf.Timestamp\022\023\n\013"
+  "sequence_id\030\014 \001(\tB\010\n\006_priceJ\004\010\007\020\010J\004\010\010\020\tJ"
+  "\004\010\t\020\nJ\004\010\n\020\013J\004\010\r\020\016J\004\010\016\020\017R\016utilized_depthR"
+  "\006lambdaR\002nfR\004dataR\007spacingR\022deviation_fr"
+  "om_midR\004codeB\225\001\n%com.kaiko.sdk.stream.in"
+  "dex_ob_rate_v1P\001ZJgithub.com/kaikodata/k"
+  "aiko-go-sdk/stream/index_ob_rate_v1;inde"
+  "x_ob_rate_v1\252\002\035KaikoSdk.Stream.IndexOBRa"
+  "teV1b\006proto3"
   ;
 static const ::_pbi::DescriptorTable* const descriptor_table_sdk_2fstream_2findex_5fob_5frate_5fv1_2fresponse_2eproto_deps[1] = {
   &::descriptor_table_google_2fprotobuf_2ftimestamp_2eproto,
 };
 static ::_pbi::once_flag descriptor_table_sdk_2fstream_2findex_5fob_5frate_5fv1_2fresponse_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_sdk_2fstream_2findex_5fob_5frate_5fv1_2fresponse_2eproto = {
-    false, false, 828, descriptor_table_protodef_sdk_2fstream_2findex_5fob_5frate_5fv1_2fresponse_2eproto,
+    false, false, 1092, descriptor_table_protodef_sdk_2fstream_2findex_5fob_5frate_5fv1_2fresponse_2eproto,
     "sdk/stream/index_ob_rate_v1/response.proto",
-    &descriptor_table_sdk_2fstream_2findex_5fob_5frate_5fv1_2fresponse_2eproto_once, descriptor_table_sdk_2fstream_2findex_5fob_5frate_5fv1_2fresponse_2eproto_deps, 1, 2,
+    &descriptor_table_sdk_2fstream_2findex_5fob_5frate_5fv1_2fresponse_2eproto_once, descriptor_table_sdk_2fstream_2findex_5fob_5frate_5fv1_2fresponse_2eproto_deps, 1, 4,
     schemas, file_default_instances, TableStruct_sdk_2fstream_2findex_5fob_5frate_5fv1_2fresponse_2eproto::offsets,
     file_level_metadata_sdk_2fstream_2findex_5fob_5frate_5fv1_2fresponse_2eproto, file_level_enum_descriptors_sdk_2fstream_2findex_5fob_5frate_5fv1_2fresponse_2eproto,
     file_level_service_descriptors_sdk_2fstream_2findex_5fob_5frate_5fv1_2fresponse_2eproto,
@@ -468,17 +532,588 @@ void IndexOBRateGridPoint::InternalSwap(IndexOBRateGridPoint* other) {
 
 // ===================================================================
 
-class StreamIndexOBRateResponseV1::_Internal {
+class IndexOBRateParameters::_Internal {
  public:
-  static const ::PROTOBUF_NAMESPACE_ID::Timestamp& ts_event(const StreamIndexOBRateResponseV1* msg);
-  static const ::PROTOBUF_NAMESPACE_ID::Timestamp& ob_timestamp(const StreamIndexOBRateResponseV1* msg);
-  static const ::PROTOBUF_NAMESPACE_ID::Timestamp& timestamp(const StreamIndexOBRateResponseV1* msg);
 };
 
-const ::PROTOBUF_NAMESPACE_ID::Timestamp&
-StreamIndexOBRateResponseV1::_Internal::ts_event(const StreamIndexOBRateResponseV1* msg) {
-  return *msg->_impl_.ts_event_;
+IndexOBRateParameters::IndexOBRateParameters(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                         bool is_message_owned)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
+  SharedCtor(arena, is_message_owned);
+  // @@protoc_insertion_point(arena_constructor:kaikosdk.IndexOBRateParameters)
 }
+IndexOBRateParameters::IndexOBRateParameters(const IndexOBRateParameters& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  IndexOBRateParameters* const _this = this; (void)_this;
+  new (&_impl_) Impl_{
+      decltype(_impl_.utilized_depth_){}
+    , decltype(_impl_.lambda_){}
+    , decltype(_impl_.nf_){}
+    , decltype(_impl_.spacing_){}
+    , decltype(_impl_.deviation_from_mid_){}
+    , /*decltype(_impl_._cached_size_)*/{}};
+
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  ::memcpy(&_impl_.utilized_depth_, &from._impl_.utilized_depth_,
+    static_cast<size_t>(reinterpret_cast<char*>(&_impl_.deviation_from_mid_) -
+    reinterpret_cast<char*>(&_impl_.utilized_depth_)) + sizeof(_impl_.deviation_from_mid_));
+  // @@protoc_insertion_point(copy_constructor:kaikosdk.IndexOBRateParameters)
+}
+
+inline void IndexOBRateParameters::SharedCtor(
+    ::_pb::Arena* arena, bool is_message_owned) {
+  (void)arena;
+  (void)is_message_owned;
+  new (&_impl_) Impl_{
+      decltype(_impl_.utilized_depth_){0}
+    , decltype(_impl_.lambda_){0}
+    , decltype(_impl_.nf_){0}
+    , decltype(_impl_.spacing_){0}
+    , decltype(_impl_.deviation_from_mid_){0}
+    , /*decltype(_impl_._cached_size_)*/{}
+  };
+}
+
+IndexOBRateParameters::~IndexOBRateParameters() {
+  // @@protoc_insertion_point(destructor:kaikosdk.IndexOBRateParameters)
+  if (auto *arena = _internal_metadata_.DeleteReturnArena<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>()) {
+  (void)arena;
+    return;
+  }
+  SharedDtor();
+}
+
+inline void IndexOBRateParameters::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+}
+
+void IndexOBRateParameters::SetCachedSize(int size) const {
+  _impl_._cached_size_.Set(size);
+}
+
+void IndexOBRateParameters::Clear() {
+// @@protoc_insertion_point(message_clear_start:kaikosdk.IndexOBRateParameters)
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  ::memset(&_impl_.utilized_depth_, 0, static_cast<size_t>(
+      reinterpret_cast<char*>(&_impl_.deviation_from_mid_) -
+      reinterpret_cast<char*>(&_impl_.utilized_depth_)) + sizeof(_impl_.deviation_from_mid_));
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* IndexOBRateParameters::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  while (!ctx->Done(&ptr)) {
+    uint32_t tag;
+    ptr = ::_pbi::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // double utilized_depth = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 9)) {
+          _impl_.utilized_depth_ = ::PROTOBUF_NAMESPACE_ID::internal::UnalignedLoad<double>(ptr);
+          ptr += sizeof(double);
+        } else
+          goto handle_unusual;
+        continue;
+      // double lambda = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 17)) {
+          _impl_.lambda_ = ::PROTOBUF_NAMESPACE_ID::internal::UnalignedLoad<double>(ptr);
+          ptr += sizeof(double);
+        } else
+          goto handle_unusual;
+        continue;
+      // double nf = 3;
+      case 3:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 25)) {
+          _impl_.nf_ = ::PROTOBUF_NAMESPACE_ID::internal::UnalignedLoad<double>(ptr);
+          ptr += sizeof(double);
+        } else
+          goto handle_unusual;
+        continue;
+      // double spacing = 4;
+      case 4:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 33)) {
+          _impl_.spacing_ = ::PROTOBUF_NAMESPACE_ID::internal::UnalignedLoad<double>(ptr);
+          ptr += sizeof(double);
+        } else
+          goto handle_unusual;
+        continue;
+      // double deviation_from_mid = 5;
+      case 5:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 41)) {
+          _impl_.deviation_from_mid_ = ::PROTOBUF_NAMESPACE_ID::internal::UnalignedLoad<double>(ptr);
+          ptr += sizeof(double);
+        } else
+          goto handle_unusual;
+        continue;
+      default:
+        goto handle_unusual;
+    }  // switch
+  handle_unusual:
+    if ((tag == 0) || ((tag & 7) == 4)) {
+      CHK_(ptr);
+      ctx->SetLastTag(tag);
+      goto message_done;
+    }
+    ptr = UnknownFieldParse(
+        tag,
+        _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+        ptr, ctx);
+    CHK_(ptr != nullptr);
+  }  // while
+message_done:
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto message_done;
+#undef CHK_
+}
+
+uint8_t* IndexOBRateParameters::_InternalSerialize(
+    uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:kaikosdk.IndexOBRateParameters)
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  // double utilized_depth = 1;
+  static_assert(sizeof(uint64_t) == sizeof(double), "Code assumes uint64_t and double are the same size.");
+  double tmp_utilized_depth = this->_internal_utilized_depth();
+  uint64_t raw_utilized_depth;
+  memcpy(&raw_utilized_depth, &tmp_utilized_depth, sizeof(tmp_utilized_depth));
+  if (raw_utilized_depth != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteDoubleToArray(1, this->_internal_utilized_depth(), target);
+  }
+
+  // double lambda = 2;
+  static_assert(sizeof(uint64_t) == sizeof(double), "Code assumes uint64_t and double are the same size.");
+  double tmp_lambda = this->_internal_lambda();
+  uint64_t raw_lambda;
+  memcpy(&raw_lambda, &tmp_lambda, sizeof(tmp_lambda));
+  if (raw_lambda != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteDoubleToArray(2, this->_internal_lambda(), target);
+  }
+
+  // double nf = 3;
+  static_assert(sizeof(uint64_t) == sizeof(double), "Code assumes uint64_t and double are the same size.");
+  double tmp_nf = this->_internal_nf();
+  uint64_t raw_nf;
+  memcpy(&raw_nf, &tmp_nf, sizeof(tmp_nf));
+  if (raw_nf != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteDoubleToArray(3, this->_internal_nf(), target);
+  }
+
+  // double spacing = 4;
+  static_assert(sizeof(uint64_t) == sizeof(double), "Code assumes uint64_t and double are the same size.");
+  double tmp_spacing = this->_internal_spacing();
+  uint64_t raw_spacing;
+  memcpy(&raw_spacing, &tmp_spacing, sizeof(tmp_spacing));
+  if (raw_spacing != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteDoubleToArray(4, this->_internal_spacing(), target);
+  }
+
+  // double deviation_from_mid = 5;
+  static_assert(sizeof(uint64_t) == sizeof(double), "Code assumes uint64_t and double are the same size.");
+  double tmp_deviation_from_mid = this->_internal_deviation_from_mid();
+  uint64_t raw_deviation_from_mid;
+  memcpy(&raw_deviation_from_mid, &tmp_deviation_from_mid, sizeof(tmp_deviation_from_mid));
+  if (raw_deviation_from_mid != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteDoubleToArray(5, this->_internal_deviation_from_mid(), target);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:kaikosdk.IndexOBRateParameters)
+  return target;
+}
+
+size_t IndexOBRateParameters::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:kaikosdk.IndexOBRateParameters)
+  size_t total_size = 0;
+
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // double utilized_depth = 1;
+  static_assert(sizeof(uint64_t) == sizeof(double), "Code assumes uint64_t and double are the same size.");
+  double tmp_utilized_depth = this->_internal_utilized_depth();
+  uint64_t raw_utilized_depth;
+  memcpy(&raw_utilized_depth, &tmp_utilized_depth, sizeof(tmp_utilized_depth));
+  if (raw_utilized_depth != 0) {
+    total_size += 1 + 8;
+  }
+
+  // double lambda = 2;
+  static_assert(sizeof(uint64_t) == sizeof(double), "Code assumes uint64_t and double are the same size.");
+  double tmp_lambda = this->_internal_lambda();
+  uint64_t raw_lambda;
+  memcpy(&raw_lambda, &tmp_lambda, sizeof(tmp_lambda));
+  if (raw_lambda != 0) {
+    total_size += 1 + 8;
+  }
+
+  // double nf = 3;
+  static_assert(sizeof(uint64_t) == sizeof(double), "Code assumes uint64_t and double are the same size.");
+  double tmp_nf = this->_internal_nf();
+  uint64_t raw_nf;
+  memcpy(&raw_nf, &tmp_nf, sizeof(tmp_nf));
+  if (raw_nf != 0) {
+    total_size += 1 + 8;
+  }
+
+  // double spacing = 4;
+  static_assert(sizeof(uint64_t) == sizeof(double), "Code assumes uint64_t and double are the same size.");
+  double tmp_spacing = this->_internal_spacing();
+  uint64_t raw_spacing;
+  memcpy(&raw_spacing, &tmp_spacing, sizeof(tmp_spacing));
+  if (raw_spacing != 0) {
+    total_size += 1 + 8;
+  }
+
+  // double deviation_from_mid = 5;
+  static_assert(sizeof(uint64_t) == sizeof(double), "Code assumes uint64_t and double are the same size.");
+  double tmp_deviation_from_mid = this->_internal_deviation_from_mid();
+  uint64_t raw_deviation_from_mid;
+  memcpy(&raw_deviation_from_mid, &tmp_deviation_from_mid, sizeof(tmp_deviation_from_mid));
+  if (raw_deviation_from_mid != 0) {
+    total_size += 1 + 8;
+  }
+
+  return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
+}
+
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData IndexOBRateParameters::_class_data_ = {
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSourceCheck,
+    IndexOBRateParameters::MergeImpl
+};
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*IndexOBRateParameters::GetClassData() const { return &_class_data_; }
+
+
+void IndexOBRateParameters::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg) {
+  auto* const _this = static_cast<IndexOBRateParameters*>(&to_msg);
+  auto& from = static_cast<const IndexOBRateParameters&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:kaikosdk.IndexOBRateParameters)
+  GOOGLE_DCHECK_NE(&from, _this);
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  static_assert(sizeof(uint64_t) == sizeof(double), "Code assumes uint64_t and double are the same size.");
+  double tmp_utilized_depth = from._internal_utilized_depth();
+  uint64_t raw_utilized_depth;
+  memcpy(&raw_utilized_depth, &tmp_utilized_depth, sizeof(tmp_utilized_depth));
+  if (raw_utilized_depth != 0) {
+    _this->_internal_set_utilized_depth(from._internal_utilized_depth());
+  }
+  static_assert(sizeof(uint64_t) == sizeof(double), "Code assumes uint64_t and double are the same size.");
+  double tmp_lambda = from._internal_lambda();
+  uint64_t raw_lambda;
+  memcpy(&raw_lambda, &tmp_lambda, sizeof(tmp_lambda));
+  if (raw_lambda != 0) {
+    _this->_internal_set_lambda(from._internal_lambda());
+  }
+  static_assert(sizeof(uint64_t) == sizeof(double), "Code assumes uint64_t and double are the same size.");
+  double tmp_nf = from._internal_nf();
+  uint64_t raw_nf;
+  memcpy(&raw_nf, &tmp_nf, sizeof(tmp_nf));
+  if (raw_nf != 0) {
+    _this->_internal_set_nf(from._internal_nf());
+  }
+  static_assert(sizeof(uint64_t) == sizeof(double), "Code assumes uint64_t and double are the same size.");
+  double tmp_spacing = from._internal_spacing();
+  uint64_t raw_spacing;
+  memcpy(&raw_spacing, &tmp_spacing, sizeof(tmp_spacing));
+  if (raw_spacing != 0) {
+    _this->_internal_set_spacing(from._internal_spacing());
+  }
+  static_assert(sizeof(uint64_t) == sizeof(double), "Code assumes uint64_t and double are the same size.");
+  double tmp_deviation_from_mid = from._internal_deviation_from_mid();
+  uint64_t raw_deviation_from_mid;
+  memcpy(&raw_deviation_from_mid, &tmp_deviation_from_mid, sizeof(tmp_deviation_from_mid));
+  if (raw_deviation_from_mid != 0) {
+    _this->_internal_set_deviation_from_mid(from._internal_deviation_from_mid());
+  }
+  _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void IndexOBRateParameters::CopyFrom(const IndexOBRateParameters& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:kaikosdk.IndexOBRateParameters)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool IndexOBRateParameters::IsInitialized() const {
+  return true;
+}
+
+void IndexOBRateParameters::InternalSwap(IndexOBRateParameters* other) {
+  using std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  ::PROTOBUF_NAMESPACE_ID::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(IndexOBRateParameters, _impl_.deviation_from_mid_)
+      + sizeof(IndexOBRateParameters::_impl_.deviation_from_mid_)
+      - PROTOBUF_FIELD_OFFSET(IndexOBRateParameters, _impl_.utilized_depth_)>(
+          reinterpret_cast<char*>(&_impl_.utilized_depth_),
+          reinterpret_cast<char*>(&other->_impl_.utilized_depth_));
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata IndexOBRateParameters::GetMetadata() const {
+  return ::_pbi::AssignDescriptors(
+      &descriptor_table_sdk_2fstream_2findex_5fob_5frate_5fv1_2fresponse_2eproto_getter, &descriptor_table_sdk_2fstream_2findex_5fob_5frate_5fv1_2fresponse_2eproto_once,
+      file_level_metadata_sdk_2fstream_2findex_5fob_5frate_5fv1_2fresponse_2eproto[1]);
+}
+
+// ===================================================================
+
+class IndexOBRateDetail::_Internal {
+ public:
+  static const ::kaikosdk::IndexOBRateParameters& parameters(const IndexOBRateDetail* msg);
+};
+
+const ::kaikosdk::IndexOBRateParameters&
+IndexOBRateDetail::_Internal::parameters(const IndexOBRateDetail* msg) {
+  return *msg->_impl_.parameters_;
+}
+IndexOBRateDetail::IndexOBRateDetail(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                         bool is_message_owned)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
+  SharedCtor(arena, is_message_owned);
+  // @@protoc_insertion_point(arena_constructor:kaikosdk.IndexOBRateDetail)
+}
+IndexOBRateDetail::IndexOBRateDetail(const IndexOBRateDetail& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  IndexOBRateDetail* const _this = this; (void)_this;
+  new (&_impl_) Impl_{
+      decltype(_impl_.data_){from._impl_.data_}
+    , decltype(_impl_.parameters_){nullptr}
+    , /*decltype(_impl_._cached_size_)*/{}};
+
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  if (from._internal_has_parameters()) {
+    _this->_impl_.parameters_ = new ::kaikosdk::IndexOBRateParameters(*from._impl_.parameters_);
+  }
+  // @@protoc_insertion_point(copy_constructor:kaikosdk.IndexOBRateDetail)
+}
+
+inline void IndexOBRateDetail::SharedCtor(
+    ::_pb::Arena* arena, bool is_message_owned) {
+  (void)arena;
+  (void)is_message_owned;
+  new (&_impl_) Impl_{
+      decltype(_impl_.data_){arena}
+    , decltype(_impl_.parameters_){nullptr}
+    , /*decltype(_impl_._cached_size_)*/{}
+  };
+}
+
+IndexOBRateDetail::~IndexOBRateDetail() {
+  // @@protoc_insertion_point(destructor:kaikosdk.IndexOBRateDetail)
+  if (auto *arena = _internal_metadata_.DeleteReturnArena<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>()) {
+  (void)arena;
+    return;
+  }
+  SharedDtor();
+}
+
+inline void IndexOBRateDetail::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+  _impl_.data_.~RepeatedPtrField();
+  if (this != internal_default_instance()) delete _impl_.parameters_;
+}
+
+void IndexOBRateDetail::SetCachedSize(int size) const {
+  _impl_._cached_size_.Set(size);
+}
+
+void IndexOBRateDetail::Clear() {
+// @@protoc_insertion_point(message_clear_start:kaikosdk.IndexOBRateDetail)
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  _impl_.data_.Clear();
+  if (GetArenaForAllocation() == nullptr && _impl_.parameters_ != nullptr) {
+    delete _impl_.parameters_;
+  }
+  _impl_.parameters_ = nullptr;
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* IndexOBRateDetail::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  while (!ctx->Done(&ptr)) {
+    uint32_t tag;
+    ptr = ::_pbi::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // .kaikosdk.IndexOBRateParameters parameters = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 10)) {
+          ptr = ctx->ParseMessage(_internal_mutable_parameters(), ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // repeated .kaikosdk.IndexOBRateGridPoint data = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 18)) {
+          ptr -= 1;
+          do {
+            ptr += 1;
+            ptr = ctx->ParseMessage(_internal_add_data(), ptr);
+            CHK_(ptr);
+            if (!ctx->DataAvailable(ptr)) break;
+          } while (::PROTOBUF_NAMESPACE_ID::internal::ExpectTag<18>(ptr));
+        } else
+          goto handle_unusual;
+        continue;
+      default:
+        goto handle_unusual;
+    }  // switch
+  handle_unusual:
+    if ((tag == 0) || ((tag & 7) == 4)) {
+      CHK_(ptr);
+      ctx->SetLastTag(tag);
+      goto message_done;
+    }
+    ptr = UnknownFieldParse(
+        tag,
+        _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+        ptr, ctx);
+    CHK_(ptr != nullptr);
+  }  // while
+message_done:
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto message_done;
+#undef CHK_
+}
+
+uint8_t* IndexOBRateDetail::_InternalSerialize(
+    uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:kaikosdk.IndexOBRateDetail)
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  // .kaikosdk.IndexOBRateParameters parameters = 1;
+  if (this->_internal_has_parameters()) {
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+      InternalWriteMessage(1, _Internal::parameters(this),
+        _Internal::parameters(this).GetCachedSize(), target, stream);
+  }
+
+  // repeated .kaikosdk.IndexOBRateGridPoint data = 2;
+  for (unsigned i = 0,
+      n = static_cast<unsigned>(this->_internal_data_size()); i < n; i++) {
+    const auto& repfield = this->_internal_data(i);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+        InternalWriteMessage(2, repfield, repfield.GetCachedSize(), target, stream);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:kaikosdk.IndexOBRateDetail)
+  return target;
+}
+
+size_t IndexOBRateDetail::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:kaikosdk.IndexOBRateDetail)
+  size_t total_size = 0;
+
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // repeated .kaikosdk.IndexOBRateGridPoint data = 2;
+  total_size += 1UL * this->_internal_data_size();
+  for (const auto& msg : this->_impl_.data_) {
+    total_size +=
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(msg);
+  }
+
+  // .kaikosdk.IndexOBRateParameters parameters = 1;
+  if (this->_internal_has_parameters()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
+        *_impl_.parameters_);
+  }
+
+  return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
+}
+
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData IndexOBRateDetail::_class_data_ = {
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSourceCheck,
+    IndexOBRateDetail::MergeImpl
+};
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*IndexOBRateDetail::GetClassData() const { return &_class_data_; }
+
+
+void IndexOBRateDetail::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg) {
+  auto* const _this = static_cast<IndexOBRateDetail*>(&to_msg);
+  auto& from = static_cast<const IndexOBRateDetail&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:kaikosdk.IndexOBRateDetail)
+  GOOGLE_DCHECK_NE(&from, _this);
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  _this->_impl_.data_.MergeFrom(from._impl_.data_);
+  if (from._internal_has_parameters()) {
+    _this->_internal_mutable_parameters()->::kaikosdk::IndexOBRateParameters::MergeFrom(
+        from._internal_parameters());
+  }
+  _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void IndexOBRateDetail::CopyFrom(const IndexOBRateDetail& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:kaikosdk.IndexOBRateDetail)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool IndexOBRateDetail::IsInitialized() const {
+  return true;
+}
+
+void IndexOBRateDetail::InternalSwap(IndexOBRateDetail* other) {
+  using std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  _impl_.data_.InternalSwap(&other->_impl_.data_);
+  swap(_impl_.parameters_, other->_impl_.parameters_);
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata IndexOBRateDetail::GetMetadata() const {
+  return ::_pbi::AssignDescriptors(
+      &descriptor_table_sdk_2fstream_2findex_5fob_5frate_5fv1_2fresponse_2eproto_getter, &descriptor_table_sdk_2fstream_2findex_5fob_5frate_5fv1_2fresponse_2eproto_once,
+      file_level_metadata_sdk_2fstream_2findex_5fob_5frate_5fv1_2fresponse_2eproto[2]);
+}
+
+// ===================================================================
+
+class StreamIndexOBRateResponseV1::_Internal {
+ public:
+  using HasBits = decltype(std::declval<StreamIndexOBRateResponseV1>()._impl_._has_bits_);
+  static const ::PROTOBUF_NAMESPACE_ID::Timestamp& ob_timestamp(const StreamIndexOBRateResponseV1* msg);
+  static const ::PROTOBUF_NAMESPACE_ID::Timestamp& timestamp(const StreamIndexOBRateResponseV1* msg);
+  static void set_has_price(HasBits* has_bits) {
+    (*has_bits)[0] |= 1u;
+  }
+  static const ::kaikosdk::IndexOBRateDetail& detail(const StreamIndexOBRateResponseV1* msg);
+  static const ::PROTOBUF_NAMESPACE_ID::Timestamp& ts_event(const StreamIndexOBRateResponseV1* msg);
+};
+
 const ::PROTOBUF_NAMESPACE_ID::Timestamp&
 StreamIndexOBRateResponseV1::_Internal::ob_timestamp(const StreamIndexOBRateResponseV1* msg) {
   return *msg->_impl_.ob_timestamp_;
@@ -487,11 +1122,13 @@ const ::PROTOBUF_NAMESPACE_ID::Timestamp&
 StreamIndexOBRateResponseV1::_Internal::timestamp(const StreamIndexOBRateResponseV1* msg) {
   return *msg->_impl_.timestamp_;
 }
-void StreamIndexOBRateResponseV1::clear_ts_event() {
-  if (GetArenaForAllocation() == nullptr && _impl_.ts_event_ != nullptr) {
-    delete _impl_.ts_event_;
-  }
-  _impl_.ts_event_ = nullptr;
+const ::kaikosdk::IndexOBRateDetail&
+StreamIndexOBRateResponseV1::_Internal::detail(const StreamIndexOBRateResponseV1* msg) {
+  return *msg->_impl_.detail_;
+}
+const ::PROTOBUF_NAMESPACE_ID::Timestamp&
+StreamIndexOBRateResponseV1::_Internal::ts_event(const StreamIndexOBRateResponseV1* msg) {
+  return *msg->_impl_.ts_event_;
 }
 void StreamIndexOBRateResponseV1::clear_ob_timestamp() {
   if (GetArenaForAllocation() == nullptr && _impl_.ob_timestamp_ != nullptr) {
@@ -505,6 +1142,12 @@ void StreamIndexOBRateResponseV1::clear_timestamp() {
   }
   _impl_.timestamp_ = nullptr;
 }
+void StreamIndexOBRateResponseV1::clear_ts_event() {
+  if (GetArenaForAllocation() == nullptr && _impl_.ts_event_ != nullptr) {
+    delete _impl_.ts_event_;
+  }
+  _impl_.ts_event_ = nullptr;
+}
 StreamIndexOBRateResponseV1::StreamIndexOBRateResponseV1(::PROTOBUF_NAMESPACE_ID::Arena* arena,
                          bool is_message_owned)
   : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
@@ -515,24 +1158,20 @@ StreamIndexOBRateResponseV1::StreamIndexOBRateResponseV1(const StreamIndexOBRate
   : ::PROTOBUF_NAMESPACE_ID::Message() {
   StreamIndexOBRateResponseV1* const _this = this; (void)_this;
   new (&_impl_) Impl_{
-      decltype(_impl_.contributing_exchanges_){from._impl_.contributing_exchanges_}
-    , decltype(_impl_.data_){from._impl_.data_}
+      decltype(_impl_._has_bits_){from._impl_._has_bits_}
+    , /*decltype(_impl_._cached_size_)*/{}
+    , decltype(_impl_.contributing_exchanges_){from._impl_.contributing_exchanges_}
     , decltype(_impl_.exchange_list_){from._impl_.exchange_list_}
     , decltype(_impl_.index_name_){}
-    , decltype(_impl_.code_){}
+    , decltype(_impl_.pair_){}
     , decltype(_impl_.instrument_class_){}
     , decltype(_impl_.source_feed_){}
     , decltype(_impl_.sequence_id_){}
     , decltype(_impl_.ts_event_){nullptr}
     , decltype(_impl_.ob_timestamp_){nullptr}
     , decltype(_impl_.timestamp_){nullptr}
-    , decltype(_impl_.price_){}
-    , decltype(_impl_.utilized_depth_){}
-    , decltype(_impl_.lambda_){}
-    , decltype(_impl_.nf_){}
-    , decltype(_impl_.spacing_){}
-    , decltype(_impl_.deviation_from_mid_){}
-    , /*decltype(_impl_._cached_size_)*/{}};
+    , decltype(_impl_.detail_){nullptr}
+    , decltype(_impl_.price_){}};
 
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
   _impl_.index_name_.InitDefault();
@@ -543,12 +1182,12 @@ StreamIndexOBRateResponseV1::StreamIndexOBRateResponseV1(const StreamIndexOBRate
     _this->_impl_.index_name_.Set(from._internal_index_name(), 
       _this->GetArenaForAllocation());
   }
-  _impl_.code_.InitDefault();
+  _impl_.pair_.InitDefault();
   #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
-    _impl_.code_.Set("", GetArenaForAllocation());
+    _impl_.pair_.Set("", GetArenaForAllocation());
   #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
-  if (!from._internal_code().empty()) {
-    _this->_impl_.code_.Set(from._internal_code(), 
+  if (!from._internal_pair().empty()) {
+    _this->_impl_.pair_.Set(from._internal_pair(), 
       _this->GetArenaForAllocation());
   }
   _impl_.instrument_class_.InitDefault();
@@ -584,9 +1223,10 @@ StreamIndexOBRateResponseV1::StreamIndexOBRateResponseV1(const StreamIndexOBRate
   if (from._internal_has_timestamp()) {
     _this->_impl_.timestamp_ = new ::PROTOBUF_NAMESPACE_ID::Timestamp(*from._impl_.timestamp_);
   }
-  ::memcpy(&_impl_.price_, &from._impl_.price_,
-    static_cast<size_t>(reinterpret_cast<char*>(&_impl_.deviation_from_mid_) -
-    reinterpret_cast<char*>(&_impl_.price_)) + sizeof(_impl_.deviation_from_mid_));
+  if (from._internal_has_detail()) {
+    _this->_impl_.detail_ = new ::kaikosdk::IndexOBRateDetail(*from._impl_.detail_);
+  }
+  _this->_impl_.price_ = from._impl_.price_;
   // @@protoc_insertion_point(copy_constructor:kaikosdk.StreamIndexOBRateResponseV1)
 }
 
@@ -595,32 +1235,28 @@ inline void StreamIndexOBRateResponseV1::SharedCtor(
   (void)arena;
   (void)is_message_owned;
   new (&_impl_) Impl_{
-      decltype(_impl_.contributing_exchanges_){arena}
-    , decltype(_impl_.data_){arena}
+      decltype(_impl_._has_bits_){}
+    , /*decltype(_impl_._cached_size_)*/{}
+    , decltype(_impl_.contributing_exchanges_){arena}
     , decltype(_impl_.exchange_list_){arena}
     , decltype(_impl_.index_name_){}
-    , decltype(_impl_.code_){}
+    , decltype(_impl_.pair_){}
     , decltype(_impl_.instrument_class_){}
     , decltype(_impl_.source_feed_){}
     , decltype(_impl_.sequence_id_){}
     , decltype(_impl_.ts_event_){nullptr}
     , decltype(_impl_.ob_timestamp_){nullptr}
     , decltype(_impl_.timestamp_){nullptr}
+    , decltype(_impl_.detail_){nullptr}
     , decltype(_impl_.price_){0}
-    , decltype(_impl_.utilized_depth_){0}
-    , decltype(_impl_.lambda_){0}
-    , decltype(_impl_.nf_){0}
-    , decltype(_impl_.spacing_){0}
-    , decltype(_impl_.deviation_from_mid_){0}
-    , /*decltype(_impl_._cached_size_)*/{}
   };
   _impl_.index_name_.InitDefault();
   #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
     _impl_.index_name_.Set("", GetArenaForAllocation());
   #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
-  _impl_.code_.InitDefault();
+  _impl_.pair_.InitDefault();
   #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
-    _impl_.code_.Set("", GetArenaForAllocation());
+    _impl_.pair_.Set("", GetArenaForAllocation());
   #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
   _impl_.instrument_class_.InitDefault();
   #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
@@ -648,16 +1284,16 @@ StreamIndexOBRateResponseV1::~StreamIndexOBRateResponseV1() {
 inline void StreamIndexOBRateResponseV1::SharedDtor() {
   GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
   _impl_.contributing_exchanges_.~RepeatedPtrField();
-  _impl_.data_.~RepeatedPtrField();
   _impl_.exchange_list_.~RepeatedPtrField();
   _impl_.index_name_.Destroy();
-  _impl_.code_.Destroy();
+  _impl_.pair_.Destroy();
   _impl_.instrument_class_.Destroy();
   _impl_.source_feed_.Destroy();
   _impl_.sequence_id_.Destroy();
   if (this != internal_default_instance()) delete _impl_.ts_event_;
   if (this != internal_default_instance()) delete _impl_.ob_timestamp_;
   if (this != internal_default_instance()) delete _impl_.timestamp_;
+  if (this != internal_default_instance()) delete _impl_.detail_;
 }
 
 void StreamIndexOBRateResponseV1::SetCachedSize(int size) const {
@@ -671,10 +1307,9 @@ void StreamIndexOBRateResponseV1::Clear() {
   (void) cached_has_bits;
 
   _impl_.contributing_exchanges_.Clear();
-  _impl_.data_.Clear();
   _impl_.exchange_list_.Clear();
   _impl_.index_name_.ClearToEmpty();
-  _impl_.code_.ClearToEmpty();
+  _impl_.pair_.ClearToEmpty();
   _impl_.instrument_class_.ClearToEmpty();
   _impl_.source_feed_.ClearToEmpty();
   _impl_.sequence_id_.ClearToEmpty();
@@ -690,14 +1325,18 @@ void StreamIndexOBRateResponseV1::Clear() {
     delete _impl_.timestamp_;
   }
   _impl_.timestamp_ = nullptr;
-  ::memset(&_impl_.price_, 0, static_cast<size_t>(
-      reinterpret_cast<char*>(&_impl_.deviation_from_mid_) -
-      reinterpret_cast<char*>(&_impl_.price_)) + sizeof(_impl_.deviation_from_mid_));
+  if (GetArenaForAllocation() == nullptr && _impl_.detail_ != nullptr) {
+    delete _impl_.detail_;
+  }
+  _impl_.detail_ = nullptr;
+  _impl_.price_ = 0;
+  _impl_._has_bits_.Clear();
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
 }
 
 const char* StreamIndexOBRateResponseV1::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
 #define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  _Internal::HasBits has_bits{};
   while (!ctx->Done(&ptr)) {
     uint32_t tag;
     ptr = ::_pbi::ReadTag(ptr, &tag);
@@ -712,13 +1351,13 @@ const char* StreamIndexOBRateResponseV1::_InternalParse(const char* ptr, ::_pbi:
         } else
           goto handle_unusual;
         continue;
-      // string code = 2;
+      // string pair = 2;
       case 2:
         if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 18)) {
-          auto str = _internal_mutable_code();
+          auto str = _internal_mutable_pair();
           ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
           CHK_(ptr);
-          CHK_(::_pbi::VerifyUTF8(str, "kaikosdk.StreamIndexOBRateResponseV1.code"));
+          CHK_(::_pbi::VerifyUTF8(str, "kaikosdk.StreamIndexOBRateResponseV1.pair"));
         } else
           goto handle_unusual;
         continue;
@@ -757,48 +1396,12 @@ const char* StreamIndexOBRateResponseV1::_InternalParse(const char* ptr, ::_pbi:
         } else
           goto handle_unusual;
         continue;
-      // double price = 6;
+      // optional double price = 6;
       case 6:
         if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 49)) {
+          _Internal::set_has_price(&has_bits);
           _impl_.price_ = ::PROTOBUF_NAMESPACE_ID::internal::UnalignedLoad<double>(ptr);
           ptr += sizeof(double);
-        } else
-          goto handle_unusual;
-        continue;
-      // double utilized_depth = 7;
-      case 7:
-        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 57)) {
-          _impl_.utilized_depth_ = ::PROTOBUF_NAMESPACE_ID::internal::UnalignedLoad<double>(ptr);
-          ptr += sizeof(double);
-        } else
-          goto handle_unusual;
-        continue;
-      // double lambda = 8;
-      case 8:
-        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 65)) {
-          _impl_.lambda_ = ::PROTOBUF_NAMESPACE_ID::internal::UnalignedLoad<double>(ptr);
-          ptr += sizeof(double);
-        } else
-          goto handle_unusual;
-        continue;
-      // double nf = 9;
-      case 9:
-        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 73)) {
-          _impl_.nf_ = ::PROTOBUF_NAMESPACE_ID::internal::UnalignedLoad<double>(ptr);
-          ptr += sizeof(double);
-        } else
-          goto handle_unusual;
-        continue;
-      // repeated .kaikosdk.IndexOBRateGridPoint data = 10;
-      case 10:
-        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 82)) {
-          ptr -= 1;
-          do {
-            ptr += 1;
-            ptr = ctx->ParseMessage(_internal_add_data(), ptr);
-            CHK_(ptr);
-            if (!ctx->DataAvailable(ptr)) break;
-          } while (::PROTOBUF_NAMESPACE_ID::internal::ExpectTag<82>(ptr));
         } else
           goto handle_unusual;
         continue;
@@ -817,22 +1420,6 @@ const char* StreamIndexOBRateResponseV1::_InternalParse(const char* ptr, ::_pbi:
           ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
           CHK_(ptr);
           CHK_(::_pbi::VerifyUTF8(str, "kaikosdk.StreamIndexOBRateResponseV1.sequence_id"));
-        } else
-          goto handle_unusual;
-        continue;
-      // double spacing = 13;
-      case 13:
-        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 105)) {
-          _impl_.spacing_ = ::PROTOBUF_NAMESPACE_ID::internal::UnalignedLoad<double>(ptr);
-          ptr += sizeof(double);
-        } else
-          goto handle_unusual;
-        continue;
-      // double deviation_from_mid = 14;
-      case 14:
-        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 113)) {
-          _impl_.deviation_from_mid_ = ::PROTOBUF_NAMESPACE_ID::internal::UnalignedLoad<double>(ptr);
-          ptr += sizeof(double);
         } else
           goto handle_unusual;
         continue;
@@ -867,6 +1454,14 @@ const char* StreamIndexOBRateResponseV1::_InternalParse(const char* ptr, ::_pbi:
         } else
           goto handle_unusual;
         continue;
+      // .kaikosdk.IndexOBRateDetail detail = 18;
+      case 18:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 146)) {
+          ptr = ctx->ParseMessage(_internal_mutable_detail(), ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
       default:
         goto handle_unusual;
     }  // switch
@@ -883,6 +1478,7 @@ const char* StreamIndexOBRateResponseV1::_InternalParse(const char* ptr, ::_pbi:
     CHK_(ptr != nullptr);
   }  // while
 message_done:
+  _impl_._has_bits_.Or(has_bits);
   return ptr;
 failure:
   ptr = nullptr;
@@ -906,14 +1502,14 @@ uint8_t* StreamIndexOBRateResponseV1::_InternalSerialize(
         1, this->_internal_index_name(), target);
   }
 
-  // string code = 2;
-  if (!this->_internal_code().empty()) {
+  // string pair = 2;
+  if (!this->_internal_pair().empty()) {
     ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
-      this->_internal_code().data(), static_cast<int>(this->_internal_code().length()),
+      this->_internal_pair().data(), static_cast<int>(this->_internal_pair().length()),
       ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
-      "kaikosdk.StreamIndexOBRateResponseV1.code");
+      "kaikosdk.StreamIndexOBRateResponseV1.pair");
     target = stream->WriteStringMaybeAliased(
-        2, this->_internal_code(), target);
+        2, this->_internal_pair(), target);
   }
 
   // string instrument_class = 3;
@@ -946,52 +1542,10 @@ uint8_t* StreamIndexOBRateResponseV1::_InternalSerialize(
     target = stream->WriteString(5, s, target);
   }
 
-  // double price = 6;
-  static_assert(sizeof(uint64_t) == sizeof(double), "Code assumes uint64_t and double are the same size.");
-  double tmp_price = this->_internal_price();
-  uint64_t raw_price;
-  memcpy(&raw_price, &tmp_price, sizeof(tmp_price));
-  if (raw_price != 0) {
+  // optional double price = 6;
+  if (_internal_has_price()) {
     target = stream->EnsureSpace(target);
     target = ::_pbi::WireFormatLite::WriteDoubleToArray(6, this->_internal_price(), target);
-  }
-
-  // double utilized_depth = 7;
-  static_assert(sizeof(uint64_t) == sizeof(double), "Code assumes uint64_t and double are the same size.");
-  double tmp_utilized_depth = this->_internal_utilized_depth();
-  uint64_t raw_utilized_depth;
-  memcpy(&raw_utilized_depth, &tmp_utilized_depth, sizeof(tmp_utilized_depth));
-  if (raw_utilized_depth != 0) {
-    target = stream->EnsureSpace(target);
-    target = ::_pbi::WireFormatLite::WriteDoubleToArray(7, this->_internal_utilized_depth(), target);
-  }
-
-  // double lambda = 8;
-  static_assert(sizeof(uint64_t) == sizeof(double), "Code assumes uint64_t and double are the same size.");
-  double tmp_lambda = this->_internal_lambda();
-  uint64_t raw_lambda;
-  memcpy(&raw_lambda, &tmp_lambda, sizeof(tmp_lambda));
-  if (raw_lambda != 0) {
-    target = stream->EnsureSpace(target);
-    target = ::_pbi::WireFormatLite::WriteDoubleToArray(8, this->_internal_lambda(), target);
-  }
-
-  // double nf = 9;
-  static_assert(sizeof(uint64_t) == sizeof(double), "Code assumes uint64_t and double are the same size.");
-  double tmp_nf = this->_internal_nf();
-  uint64_t raw_nf;
-  memcpy(&raw_nf, &tmp_nf, sizeof(tmp_nf));
-  if (raw_nf != 0) {
-    target = stream->EnsureSpace(target);
-    target = ::_pbi::WireFormatLite::WriteDoubleToArray(9, this->_internal_nf(), target);
-  }
-
-  // repeated .kaikosdk.IndexOBRateGridPoint data = 10;
-  for (unsigned i = 0,
-      n = static_cast<unsigned>(this->_internal_data_size()); i < n; i++) {
-    const auto& repfield = this->_internal_data(i);
-    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
-        InternalWriteMessage(10, repfield, repfield.GetCachedSize(), target, stream);
   }
 
   // .google.protobuf.Timestamp ts_event = 11;
@@ -1009,26 +1563,6 @@ uint8_t* StreamIndexOBRateResponseV1::_InternalSerialize(
       "kaikosdk.StreamIndexOBRateResponseV1.sequence_id");
     target = stream->WriteStringMaybeAliased(
         12, this->_internal_sequence_id(), target);
-  }
-
-  // double spacing = 13;
-  static_assert(sizeof(uint64_t) == sizeof(double), "Code assumes uint64_t and double are the same size.");
-  double tmp_spacing = this->_internal_spacing();
-  uint64_t raw_spacing;
-  memcpy(&raw_spacing, &tmp_spacing, sizeof(tmp_spacing));
-  if (raw_spacing != 0) {
-    target = stream->EnsureSpace(target);
-    target = ::_pbi::WireFormatLite::WriteDoubleToArray(13, this->_internal_spacing(), target);
-  }
-
-  // double deviation_from_mid = 14;
-  static_assert(sizeof(uint64_t) == sizeof(double), "Code assumes uint64_t and double are the same size.");
-  double tmp_deviation_from_mid = this->_internal_deviation_from_mid();
-  uint64_t raw_deviation_from_mid;
-  memcpy(&raw_deviation_from_mid, &tmp_deviation_from_mid, sizeof(tmp_deviation_from_mid));
-  if (raw_deviation_from_mid != 0) {
-    target = stream->EnsureSpace(target);
-    target = ::_pbi::WireFormatLite::WriteDoubleToArray(14, this->_internal_deviation_from_mid(), target);
   }
 
   // .google.protobuf.Timestamp ob_timestamp = 15;
@@ -1055,6 +1589,13 @@ uint8_t* StreamIndexOBRateResponseV1::_InternalSerialize(
     target = stream->WriteString(17, s, target);
   }
 
+  // .kaikosdk.IndexOBRateDetail detail = 18;
+  if (this->_internal_has_detail()) {
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+      InternalWriteMessage(18, _Internal::detail(this),
+        _Internal::detail(this).GetCachedSize(), target, stream);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
@@ -1079,13 +1620,6 @@ size_t StreamIndexOBRateResponseV1::ByteSizeLong() const {
       _impl_.contributing_exchanges_.Get(i));
   }
 
-  // repeated .kaikosdk.IndexOBRateGridPoint data = 10;
-  total_size += 1UL * this->_internal_data_size();
-  for (const auto& msg : this->_impl_.data_) {
-    total_size +=
-      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(msg);
-  }
-
   // repeated string exchange_list = 17;
   total_size += 2 *
       ::PROTOBUF_NAMESPACE_ID::internal::FromIntSize(_impl_.exchange_list_.size());
@@ -1101,11 +1635,11 @@ size_t StreamIndexOBRateResponseV1::ByteSizeLong() const {
         this->_internal_index_name());
   }
 
-  // string code = 2;
-  if (!this->_internal_code().empty()) {
+  // string pair = 2;
+  if (!this->_internal_pair().empty()) {
     total_size += 1 +
       ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
-        this->_internal_code());
+        this->_internal_pair());
   }
 
   // string instrument_class = 3;
@@ -1150,57 +1684,16 @@ size_t StreamIndexOBRateResponseV1::ByteSizeLong() const {
         *_impl_.timestamp_);
   }
 
-  // double price = 6;
-  static_assert(sizeof(uint64_t) == sizeof(double), "Code assumes uint64_t and double are the same size.");
-  double tmp_price = this->_internal_price();
-  uint64_t raw_price;
-  memcpy(&raw_price, &tmp_price, sizeof(tmp_price));
-  if (raw_price != 0) {
-    total_size += 1 + 8;
+  // .kaikosdk.IndexOBRateDetail detail = 18;
+  if (this->_internal_has_detail()) {
+    total_size += 2 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
+        *_impl_.detail_);
   }
 
-  // double utilized_depth = 7;
-  static_assert(sizeof(uint64_t) == sizeof(double), "Code assumes uint64_t and double are the same size.");
-  double tmp_utilized_depth = this->_internal_utilized_depth();
-  uint64_t raw_utilized_depth;
-  memcpy(&raw_utilized_depth, &tmp_utilized_depth, sizeof(tmp_utilized_depth));
-  if (raw_utilized_depth != 0) {
-    total_size += 1 + 8;
-  }
-
-  // double lambda = 8;
-  static_assert(sizeof(uint64_t) == sizeof(double), "Code assumes uint64_t and double are the same size.");
-  double tmp_lambda = this->_internal_lambda();
-  uint64_t raw_lambda;
-  memcpy(&raw_lambda, &tmp_lambda, sizeof(tmp_lambda));
-  if (raw_lambda != 0) {
-    total_size += 1 + 8;
-  }
-
-  // double nf = 9;
-  static_assert(sizeof(uint64_t) == sizeof(double), "Code assumes uint64_t and double are the same size.");
-  double tmp_nf = this->_internal_nf();
-  uint64_t raw_nf;
-  memcpy(&raw_nf, &tmp_nf, sizeof(tmp_nf));
-  if (raw_nf != 0) {
-    total_size += 1 + 8;
-  }
-
-  // double spacing = 13;
-  static_assert(sizeof(uint64_t) == sizeof(double), "Code assumes uint64_t and double are the same size.");
-  double tmp_spacing = this->_internal_spacing();
-  uint64_t raw_spacing;
-  memcpy(&raw_spacing, &tmp_spacing, sizeof(tmp_spacing));
-  if (raw_spacing != 0) {
-    total_size += 1 + 8;
-  }
-
-  // double deviation_from_mid = 14;
-  static_assert(sizeof(uint64_t) == sizeof(double), "Code assumes uint64_t and double are the same size.");
-  double tmp_deviation_from_mid = this->_internal_deviation_from_mid();
-  uint64_t raw_deviation_from_mid;
-  memcpy(&raw_deviation_from_mid, &tmp_deviation_from_mid, sizeof(tmp_deviation_from_mid));
-  if (raw_deviation_from_mid != 0) {
+  // optional double price = 6;
+  cached_has_bits = _impl_._has_bits_[0];
+  if (cached_has_bits & 0x00000001u) {
     total_size += 1 + 8;
   }
 
@@ -1223,13 +1716,12 @@ void StreamIndexOBRateResponseV1::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to
   (void) cached_has_bits;
 
   _this->_impl_.contributing_exchanges_.MergeFrom(from._impl_.contributing_exchanges_);
-  _this->_impl_.data_.MergeFrom(from._impl_.data_);
   _this->_impl_.exchange_list_.MergeFrom(from._impl_.exchange_list_);
   if (!from._internal_index_name().empty()) {
     _this->_internal_set_index_name(from._internal_index_name());
   }
-  if (!from._internal_code().empty()) {
-    _this->_internal_set_code(from._internal_code());
+  if (!from._internal_pair().empty()) {
+    _this->_internal_set_pair(from._internal_pair());
   }
   if (!from._internal_instrument_class().empty()) {
     _this->_internal_set_instrument_class(from._internal_instrument_class());
@@ -1252,47 +1744,12 @@ void StreamIndexOBRateResponseV1::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to
     _this->_internal_mutable_timestamp()->::PROTOBUF_NAMESPACE_ID::Timestamp::MergeFrom(
         from._internal_timestamp());
   }
-  static_assert(sizeof(uint64_t) == sizeof(double), "Code assumes uint64_t and double are the same size.");
-  double tmp_price = from._internal_price();
-  uint64_t raw_price;
-  memcpy(&raw_price, &tmp_price, sizeof(tmp_price));
-  if (raw_price != 0) {
+  if (from._internal_has_detail()) {
+    _this->_internal_mutable_detail()->::kaikosdk::IndexOBRateDetail::MergeFrom(
+        from._internal_detail());
+  }
+  if (from._internal_has_price()) {
     _this->_internal_set_price(from._internal_price());
-  }
-  static_assert(sizeof(uint64_t) == sizeof(double), "Code assumes uint64_t and double are the same size.");
-  double tmp_utilized_depth = from._internal_utilized_depth();
-  uint64_t raw_utilized_depth;
-  memcpy(&raw_utilized_depth, &tmp_utilized_depth, sizeof(tmp_utilized_depth));
-  if (raw_utilized_depth != 0) {
-    _this->_internal_set_utilized_depth(from._internal_utilized_depth());
-  }
-  static_assert(sizeof(uint64_t) == sizeof(double), "Code assumes uint64_t and double are the same size.");
-  double tmp_lambda = from._internal_lambda();
-  uint64_t raw_lambda;
-  memcpy(&raw_lambda, &tmp_lambda, sizeof(tmp_lambda));
-  if (raw_lambda != 0) {
-    _this->_internal_set_lambda(from._internal_lambda());
-  }
-  static_assert(sizeof(uint64_t) == sizeof(double), "Code assumes uint64_t and double are the same size.");
-  double tmp_nf = from._internal_nf();
-  uint64_t raw_nf;
-  memcpy(&raw_nf, &tmp_nf, sizeof(tmp_nf));
-  if (raw_nf != 0) {
-    _this->_internal_set_nf(from._internal_nf());
-  }
-  static_assert(sizeof(uint64_t) == sizeof(double), "Code assumes uint64_t and double are the same size.");
-  double tmp_spacing = from._internal_spacing();
-  uint64_t raw_spacing;
-  memcpy(&raw_spacing, &tmp_spacing, sizeof(tmp_spacing));
-  if (raw_spacing != 0) {
-    _this->_internal_set_spacing(from._internal_spacing());
-  }
-  static_assert(sizeof(uint64_t) == sizeof(double), "Code assumes uint64_t and double are the same size.");
-  double tmp_deviation_from_mid = from._internal_deviation_from_mid();
-  uint64_t raw_deviation_from_mid;
-  memcpy(&raw_deviation_from_mid, &tmp_deviation_from_mid, sizeof(tmp_deviation_from_mid));
-  if (raw_deviation_from_mid != 0) {
-    _this->_internal_set_deviation_from_mid(from._internal_deviation_from_mid());
   }
   _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
 }
@@ -1313,16 +1770,16 @@ void StreamIndexOBRateResponseV1::InternalSwap(StreamIndexOBRateResponseV1* othe
   auto* lhs_arena = GetArenaForAllocation();
   auto* rhs_arena = other->GetArenaForAllocation();
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
   _impl_.contributing_exchanges_.InternalSwap(&other->_impl_.contributing_exchanges_);
-  _impl_.data_.InternalSwap(&other->_impl_.data_);
   _impl_.exchange_list_.InternalSwap(&other->_impl_.exchange_list_);
   ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
       &_impl_.index_name_, lhs_arena,
       &other->_impl_.index_name_, rhs_arena
   );
   ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
-      &_impl_.code_, lhs_arena,
-      &other->_impl_.code_, rhs_arena
+      &_impl_.pair_, lhs_arena,
+      &other->_impl_.pair_, rhs_arena
   );
   ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
       &_impl_.instrument_class_, lhs_arena,
@@ -1337,8 +1794,8 @@ void StreamIndexOBRateResponseV1::InternalSwap(StreamIndexOBRateResponseV1* othe
       &other->_impl_.sequence_id_, rhs_arena
   );
   ::PROTOBUF_NAMESPACE_ID::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(StreamIndexOBRateResponseV1, _impl_.deviation_from_mid_)
-      + sizeof(StreamIndexOBRateResponseV1::_impl_.deviation_from_mid_)
+      PROTOBUF_FIELD_OFFSET(StreamIndexOBRateResponseV1, _impl_.price_)
+      + sizeof(StreamIndexOBRateResponseV1::_impl_.price_)
       - PROTOBUF_FIELD_OFFSET(StreamIndexOBRateResponseV1, _impl_.ts_event_)>(
           reinterpret_cast<char*>(&_impl_.ts_event_),
           reinterpret_cast<char*>(&other->_impl_.ts_event_));
@@ -1347,7 +1804,7 @@ void StreamIndexOBRateResponseV1::InternalSwap(StreamIndexOBRateResponseV1* othe
 ::PROTOBUF_NAMESPACE_ID::Metadata StreamIndexOBRateResponseV1::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_sdk_2fstream_2findex_5fob_5frate_5fv1_2fresponse_2eproto_getter, &descriptor_table_sdk_2fstream_2findex_5fob_5frate_5fv1_2fresponse_2eproto_once,
-      file_level_metadata_sdk_2fstream_2findex_5fob_5frate_5fv1_2fresponse_2eproto[1]);
+      file_level_metadata_sdk_2fstream_2findex_5fob_5frate_5fv1_2fresponse_2eproto[3]);
 }
 
 // @@protoc_insertion_point(namespace_scope)
@@ -1356,6 +1813,14 @@ PROTOBUF_NAMESPACE_OPEN
 template<> PROTOBUF_NOINLINE ::kaikosdk::IndexOBRateGridPoint*
 Arena::CreateMaybeMessage< ::kaikosdk::IndexOBRateGridPoint >(Arena* arena) {
   return Arena::CreateMessageInternal< ::kaikosdk::IndexOBRateGridPoint >(arena);
+}
+template<> PROTOBUF_NOINLINE ::kaikosdk::IndexOBRateParameters*
+Arena::CreateMaybeMessage< ::kaikosdk::IndexOBRateParameters >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::kaikosdk::IndexOBRateParameters >(arena);
+}
+template<> PROTOBUF_NOINLINE ::kaikosdk::IndexOBRateDetail*
+Arena::CreateMaybeMessage< ::kaikosdk::IndexOBRateDetail >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::kaikosdk::IndexOBRateDetail >(arena);
 }
 template<> PROTOBUF_NOINLINE ::kaikosdk::StreamIndexOBRateResponseV1*
 Arena::CreateMaybeMessage< ::kaikosdk::StreamIndexOBRateResponseV1 >(Arena* arena) {

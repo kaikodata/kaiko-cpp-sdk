@@ -46,15 +46,23 @@ struct TableStruct_sdk_2fstream_2findex_5fob_5frate_5fv1_2fresponse_2eproto {
 };
 extern const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable descriptor_table_sdk_2fstream_2findex_5fob_5frate_5fv1_2fresponse_2eproto;
 namespace kaikosdk {
+class IndexOBRateDetail;
+struct IndexOBRateDetailDefaultTypeInternal;
+extern IndexOBRateDetailDefaultTypeInternal _IndexOBRateDetail_default_instance_;
 class IndexOBRateGridPoint;
 struct IndexOBRateGridPointDefaultTypeInternal;
 extern IndexOBRateGridPointDefaultTypeInternal _IndexOBRateGridPoint_default_instance_;
+class IndexOBRateParameters;
+struct IndexOBRateParametersDefaultTypeInternal;
+extern IndexOBRateParametersDefaultTypeInternal _IndexOBRateParameters_default_instance_;
 class StreamIndexOBRateResponseV1;
 struct StreamIndexOBRateResponseV1DefaultTypeInternal;
 extern StreamIndexOBRateResponseV1DefaultTypeInternal _StreamIndexOBRateResponseV1_default_instance_;
 }  // namespace kaikosdk
 PROTOBUF_NAMESPACE_OPEN
+template<> ::kaikosdk::IndexOBRateDetail* Arena::CreateMaybeMessage<::kaikosdk::IndexOBRateDetail>(Arena*);
 template<> ::kaikosdk::IndexOBRateGridPoint* Arena::CreateMaybeMessage<::kaikosdk::IndexOBRateGridPoint>(Arena*);
+template<> ::kaikosdk::IndexOBRateParameters* Arena::CreateMaybeMessage<::kaikosdk::IndexOBRateParameters>(Arena*);
 template<> ::kaikosdk::StreamIndexOBRateResponseV1* Arena::CreateMaybeMessage<::kaikosdk::StreamIndexOBRateResponseV1>(Arena*);
 PROTOBUF_NAMESPACE_CLOSE
 namespace kaikosdk {
@@ -242,6 +250,375 @@ class IndexOBRateGridPoint final :
 };
 // -------------------------------------------------------------------
 
+class IndexOBRateParameters final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:kaikosdk.IndexOBRateParameters) */ {
+ public:
+  inline IndexOBRateParameters() : IndexOBRateParameters(nullptr) {}
+  ~IndexOBRateParameters() override;
+  explicit PROTOBUF_CONSTEXPR IndexOBRateParameters(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  IndexOBRateParameters(const IndexOBRateParameters& from);
+  IndexOBRateParameters(IndexOBRateParameters&& from) noexcept
+    : IndexOBRateParameters() {
+    *this = ::std::move(from);
+  }
+
+  inline IndexOBRateParameters& operator=(const IndexOBRateParameters& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline IndexOBRateParameters& operator=(IndexOBRateParameters&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const IndexOBRateParameters& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const IndexOBRateParameters* internal_default_instance() {
+    return reinterpret_cast<const IndexOBRateParameters*>(
+               &_IndexOBRateParameters_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    1;
+
+  friend void swap(IndexOBRateParameters& a, IndexOBRateParameters& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(IndexOBRateParameters* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(IndexOBRateParameters* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  IndexOBRateParameters* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<IndexOBRateParameters>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const IndexOBRateParameters& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const IndexOBRateParameters& from) {
+    IndexOBRateParameters::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(IndexOBRateParameters* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "kaikosdk.IndexOBRateParameters";
+  }
+  protected:
+  explicit IndexOBRateParameters(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kUtilizedDepthFieldNumber = 1,
+    kLambdaFieldNumber = 2,
+    kNfFieldNumber = 3,
+    kSpacingFieldNumber = 4,
+    kDeviationFromMidFieldNumber = 5,
+  };
+  // double utilized_depth = 1;
+  void clear_utilized_depth();
+  double utilized_depth() const;
+  void set_utilized_depth(double value);
+  private:
+  double _internal_utilized_depth() const;
+  void _internal_set_utilized_depth(double value);
+  public:
+
+  // double lambda = 2;
+  void clear_lambda();
+  double lambda() const;
+  void set_lambda(double value);
+  private:
+  double _internal_lambda() const;
+  void _internal_set_lambda(double value);
+  public:
+
+  // double nf = 3;
+  void clear_nf();
+  double nf() const;
+  void set_nf(double value);
+  private:
+  double _internal_nf() const;
+  void _internal_set_nf(double value);
+  public:
+
+  // double spacing = 4;
+  void clear_spacing();
+  double spacing() const;
+  void set_spacing(double value);
+  private:
+  double _internal_spacing() const;
+  void _internal_set_spacing(double value);
+  public:
+
+  // double deviation_from_mid = 5;
+  void clear_deviation_from_mid();
+  double deviation_from_mid() const;
+  void set_deviation_from_mid(double value);
+  private:
+  double _internal_deviation_from_mid() const;
+  void _internal_set_deviation_from_mid(double value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:kaikosdk.IndexOBRateParameters)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    double utilized_depth_;
+    double lambda_;
+    double nf_;
+    double spacing_;
+    double deviation_from_mid_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_sdk_2fstream_2findex_5fob_5frate_5fv1_2fresponse_2eproto;
+};
+// -------------------------------------------------------------------
+
+class IndexOBRateDetail final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:kaikosdk.IndexOBRateDetail) */ {
+ public:
+  inline IndexOBRateDetail() : IndexOBRateDetail(nullptr) {}
+  ~IndexOBRateDetail() override;
+  explicit PROTOBUF_CONSTEXPR IndexOBRateDetail(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  IndexOBRateDetail(const IndexOBRateDetail& from);
+  IndexOBRateDetail(IndexOBRateDetail&& from) noexcept
+    : IndexOBRateDetail() {
+    *this = ::std::move(from);
+  }
+
+  inline IndexOBRateDetail& operator=(const IndexOBRateDetail& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline IndexOBRateDetail& operator=(IndexOBRateDetail&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const IndexOBRateDetail& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const IndexOBRateDetail* internal_default_instance() {
+    return reinterpret_cast<const IndexOBRateDetail*>(
+               &_IndexOBRateDetail_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    2;
+
+  friend void swap(IndexOBRateDetail& a, IndexOBRateDetail& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(IndexOBRateDetail* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(IndexOBRateDetail* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  IndexOBRateDetail* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<IndexOBRateDetail>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const IndexOBRateDetail& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const IndexOBRateDetail& from) {
+    IndexOBRateDetail::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(IndexOBRateDetail* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "kaikosdk.IndexOBRateDetail";
+  }
+  protected:
+  explicit IndexOBRateDetail(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kDataFieldNumber = 2,
+    kParametersFieldNumber = 1,
+  };
+  // repeated .kaikosdk.IndexOBRateGridPoint data = 2;
+  int data_size() const;
+  private:
+  int _internal_data_size() const;
+  public:
+  void clear_data();
+  ::kaikosdk::IndexOBRateGridPoint* mutable_data(int index);
+  ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::kaikosdk::IndexOBRateGridPoint >*
+      mutable_data();
+  private:
+  const ::kaikosdk::IndexOBRateGridPoint& _internal_data(int index) const;
+  ::kaikosdk::IndexOBRateGridPoint* _internal_add_data();
+  public:
+  const ::kaikosdk::IndexOBRateGridPoint& data(int index) const;
+  ::kaikosdk::IndexOBRateGridPoint* add_data();
+  const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::kaikosdk::IndexOBRateGridPoint >&
+      data() const;
+
+  // .kaikosdk.IndexOBRateParameters parameters = 1;
+  bool has_parameters() const;
+  private:
+  bool _internal_has_parameters() const;
+  public:
+  void clear_parameters();
+  const ::kaikosdk::IndexOBRateParameters& parameters() const;
+  PROTOBUF_NODISCARD ::kaikosdk::IndexOBRateParameters* release_parameters();
+  ::kaikosdk::IndexOBRateParameters* mutable_parameters();
+  void set_allocated_parameters(::kaikosdk::IndexOBRateParameters* parameters);
+  private:
+  const ::kaikosdk::IndexOBRateParameters& _internal_parameters() const;
+  ::kaikosdk::IndexOBRateParameters* _internal_mutable_parameters();
+  public:
+  void unsafe_arena_set_allocated_parameters(
+      ::kaikosdk::IndexOBRateParameters* parameters);
+  ::kaikosdk::IndexOBRateParameters* unsafe_arena_release_parameters();
+
+  // @@protoc_insertion_point(class_scope:kaikosdk.IndexOBRateDetail)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::kaikosdk::IndexOBRateGridPoint > data_;
+    ::kaikosdk::IndexOBRateParameters* parameters_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_sdk_2fstream_2findex_5fob_5frate_5fv1_2fresponse_2eproto;
+};
+// -------------------------------------------------------------------
+
 class StreamIndexOBRateResponseV1 final :
     public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:kaikosdk.StreamIndexOBRateResponseV1) */ {
  public:
@@ -290,7 +667,7 @@ class StreamIndexOBRateResponseV1 final :
                &_StreamIndexOBRateResponseV1_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    1;
+    3;
 
   friend void swap(StreamIndexOBRateResponseV1& a, StreamIndexOBRateResponseV1& b) {
     a.Swap(&b);
@@ -364,22 +741,17 @@ class StreamIndexOBRateResponseV1 final :
 
   enum : int {
     kContributingExchangesFieldNumber = 5,
-    kDataFieldNumber = 10,
     kExchangeListFieldNumber = 17,
     kIndexNameFieldNumber = 1,
-    kCodeFieldNumber = 2,
+    kPairFieldNumber = 2,
     kInstrumentClassFieldNumber = 3,
     kSourceFeedFieldNumber = 4,
     kSequenceIdFieldNumber = 12,
     kTsEventFieldNumber = 11,
     kObTimestampFieldNumber = 15,
     kTimestampFieldNumber = 16,
+    kDetailFieldNumber = 18,
     kPriceFieldNumber = 6,
-    kUtilizedDepthFieldNumber = 7,
-    kLambdaFieldNumber = 8,
-    kNfFieldNumber = 9,
-    kSpacingFieldNumber = 13,
-    kDeviationFromMidFieldNumber = 14,
   };
   // repeated string contributing_exchanges = 5;
   int contributing_exchanges_size() const;
@@ -404,24 +776,6 @@ class StreamIndexOBRateResponseV1 final :
   const std::string& _internal_contributing_exchanges(int index) const;
   std::string* _internal_add_contributing_exchanges();
   public:
-
-  // repeated .kaikosdk.IndexOBRateGridPoint data = 10;
-  int data_size() const;
-  private:
-  int _internal_data_size() const;
-  public:
-  void clear_data();
-  ::kaikosdk::IndexOBRateGridPoint* mutable_data(int index);
-  ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::kaikosdk::IndexOBRateGridPoint >*
-      mutable_data();
-  private:
-  const ::kaikosdk::IndexOBRateGridPoint& _internal_data(int index) const;
-  ::kaikosdk::IndexOBRateGridPoint* _internal_add_data();
-  public:
-  const ::kaikosdk::IndexOBRateGridPoint& data(int index) const;
-  ::kaikosdk::IndexOBRateGridPoint* add_data();
-  const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::kaikosdk::IndexOBRateGridPoint >&
-      data() const;
 
   // repeated string exchange_list = 17;
   int exchange_list_size() const;
@@ -461,18 +815,18 @@ class StreamIndexOBRateResponseV1 final :
   std::string* _internal_mutable_index_name();
   public:
 
-  // string code = 2;
-  void clear_code();
-  const std::string& code() const;
+  // string pair = 2;
+  void clear_pair();
+  const std::string& pair() const;
   template <typename ArgT0 = const std::string&, typename... ArgT>
-  void set_code(ArgT0&& arg0, ArgT... args);
-  std::string* mutable_code();
-  PROTOBUF_NODISCARD std::string* release_code();
-  void set_allocated_code(std::string* code);
+  void set_pair(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_pair();
+  PROTOBUF_NODISCARD std::string* release_pair();
+  void set_allocated_pair(std::string* pair);
   private:
-  const std::string& _internal_code() const;
-  inline PROTOBUF_ALWAYS_INLINE void _internal_set_code(const std::string& value);
-  std::string* _internal_mutable_code();
+  const std::string& _internal_pair() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_pair(const std::string& value);
+  std::string* _internal_mutable_pair();
   public:
 
   // string instrument_class = 3;
@@ -571,58 +925,35 @@ class StreamIndexOBRateResponseV1 final :
       ::PROTOBUF_NAMESPACE_ID::Timestamp* timestamp);
   ::PROTOBUF_NAMESPACE_ID::Timestamp* unsafe_arena_release_timestamp();
 
-  // double price = 6;
+  // .kaikosdk.IndexOBRateDetail detail = 18;
+  bool has_detail() const;
+  private:
+  bool _internal_has_detail() const;
+  public:
+  void clear_detail();
+  const ::kaikosdk::IndexOBRateDetail& detail() const;
+  PROTOBUF_NODISCARD ::kaikosdk::IndexOBRateDetail* release_detail();
+  ::kaikosdk::IndexOBRateDetail* mutable_detail();
+  void set_allocated_detail(::kaikosdk::IndexOBRateDetail* detail);
+  private:
+  const ::kaikosdk::IndexOBRateDetail& _internal_detail() const;
+  ::kaikosdk::IndexOBRateDetail* _internal_mutable_detail();
+  public:
+  void unsafe_arena_set_allocated_detail(
+      ::kaikosdk::IndexOBRateDetail* detail);
+  ::kaikosdk::IndexOBRateDetail* unsafe_arena_release_detail();
+
+  // optional double price = 6;
+  bool has_price() const;
+  private:
+  bool _internal_has_price() const;
+  public:
   void clear_price();
   double price() const;
   void set_price(double value);
   private:
   double _internal_price() const;
   void _internal_set_price(double value);
-  public:
-
-  // double utilized_depth = 7;
-  void clear_utilized_depth();
-  double utilized_depth() const;
-  void set_utilized_depth(double value);
-  private:
-  double _internal_utilized_depth() const;
-  void _internal_set_utilized_depth(double value);
-  public:
-
-  // double lambda = 8;
-  void clear_lambda();
-  double lambda() const;
-  void set_lambda(double value);
-  private:
-  double _internal_lambda() const;
-  void _internal_set_lambda(double value);
-  public:
-
-  // double nf = 9;
-  void clear_nf();
-  double nf() const;
-  void set_nf(double value);
-  private:
-  double _internal_nf() const;
-  void _internal_set_nf(double value);
-  public:
-
-  // double spacing = 13;
-  void clear_spacing();
-  double spacing() const;
-  void set_spacing(double value);
-  private:
-  double _internal_spacing() const;
-  void _internal_set_spacing(double value);
-  public:
-
-  // double deviation_from_mid = 14;
-  void clear_deviation_from_mid();
-  double deviation_from_mid() const;
-  void set_deviation_from_mid(double value);
-  private:
-  double _internal_deviation_from_mid() const;
-  void _internal_set_deviation_from_mid(double value);
   public:
 
   // @@protoc_insertion_point(class_scope:kaikosdk.StreamIndexOBRateResponseV1)
@@ -633,24 +964,20 @@ class StreamIndexOBRateResponseV1 final :
   typedef void InternalArenaConstructable_;
   typedef void DestructorSkippable_;
   struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::internal::HasBits<1> _has_bits_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
     ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string> contributing_exchanges_;
-    ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::kaikosdk::IndexOBRateGridPoint > data_;
     ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string> exchange_list_;
     ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr index_name_;
-    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr code_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr pair_;
     ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr instrument_class_;
     ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr source_feed_;
     ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr sequence_id_;
     ::PROTOBUF_NAMESPACE_ID::Timestamp* ts_event_;
     ::PROTOBUF_NAMESPACE_ID::Timestamp* ob_timestamp_;
     ::PROTOBUF_NAMESPACE_ID::Timestamp* timestamp_;
+    ::kaikosdk::IndexOBRateDetail* detail_;
     double price_;
-    double utilized_depth_;
-    double lambda_;
-    double nf_;
-    double spacing_;
-    double deviation_from_mid_;
-    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   };
   union { Impl_ _impl_; };
   friend struct ::TableStruct_sdk_2fstream_2findex_5fob_5frate_5fv1_2fresponse_2eproto;
@@ -748,6 +1075,244 @@ inline void IndexOBRateGridPoint::set_weighted_price(double value) {
 
 // -------------------------------------------------------------------
 
+// IndexOBRateParameters
+
+// double utilized_depth = 1;
+inline void IndexOBRateParameters::clear_utilized_depth() {
+  _impl_.utilized_depth_ = 0;
+}
+inline double IndexOBRateParameters::_internal_utilized_depth() const {
+  return _impl_.utilized_depth_;
+}
+inline double IndexOBRateParameters::utilized_depth() const {
+  // @@protoc_insertion_point(field_get:kaikosdk.IndexOBRateParameters.utilized_depth)
+  return _internal_utilized_depth();
+}
+inline void IndexOBRateParameters::_internal_set_utilized_depth(double value) {
+  
+  _impl_.utilized_depth_ = value;
+}
+inline void IndexOBRateParameters::set_utilized_depth(double value) {
+  _internal_set_utilized_depth(value);
+  // @@protoc_insertion_point(field_set:kaikosdk.IndexOBRateParameters.utilized_depth)
+}
+
+// double lambda = 2;
+inline void IndexOBRateParameters::clear_lambda() {
+  _impl_.lambda_ = 0;
+}
+inline double IndexOBRateParameters::_internal_lambda() const {
+  return _impl_.lambda_;
+}
+inline double IndexOBRateParameters::lambda() const {
+  // @@protoc_insertion_point(field_get:kaikosdk.IndexOBRateParameters.lambda)
+  return _internal_lambda();
+}
+inline void IndexOBRateParameters::_internal_set_lambda(double value) {
+  
+  _impl_.lambda_ = value;
+}
+inline void IndexOBRateParameters::set_lambda(double value) {
+  _internal_set_lambda(value);
+  // @@protoc_insertion_point(field_set:kaikosdk.IndexOBRateParameters.lambda)
+}
+
+// double nf = 3;
+inline void IndexOBRateParameters::clear_nf() {
+  _impl_.nf_ = 0;
+}
+inline double IndexOBRateParameters::_internal_nf() const {
+  return _impl_.nf_;
+}
+inline double IndexOBRateParameters::nf() const {
+  // @@protoc_insertion_point(field_get:kaikosdk.IndexOBRateParameters.nf)
+  return _internal_nf();
+}
+inline void IndexOBRateParameters::_internal_set_nf(double value) {
+  
+  _impl_.nf_ = value;
+}
+inline void IndexOBRateParameters::set_nf(double value) {
+  _internal_set_nf(value);
+  // @@protoc_insertion_point(field_set:kaikosdk.IndexOBRateParameters.nf)
+}
+
+// double spacing = 4;
+inline void IndexOBRateParameters::clear_spacing() {
+  _impl_.spacing_ = 0;
+}
+inline double IndexOBRateParameters::_internal_spacing() const {
+  return _impl_.spacing_;
+}
+inline double IndexOBRateParameters::spacing() const {
+  // @@protoc_insertion_point(field_get:kaikosdk.IndexOBRateParameters.spacing)
+  return _internal_spacing();
+}
+inline void IndexOBRateParameters::_internal_set_spacing(double value) {
+  
+  _impl_.spacing_ = value;
+}
+inline void IndexOBRateParameters::set_spacing(double value) {
+  _internal_set_spacing(value);
+  // @@protoc_insertion_point(field_set:kaikosdk.IndexOBRateParameters.spacing)
+}
+
+// double deviation_from_mid = 5;
+inline void IndexOBRateParameters::clear_deviation_from_mid() {
+  _impl_.deviation_from_mid_ = 0;
+}
+inline double IndexOBRateParameters::_internal_deviation_from_mid() const {
+  return _impl_.deviation_from_mid_;
+}
+inline double IndexOBRateParameters::deviation_from_mid() const {
+  // @@protoc_insertion_point(field_get:kaikosdk.IndexOBRateParameters.deviation_from_mid)
+  return _internal_deviation_from_mid();
+}
+inline void IndexOBRateParameters::_internal_set_deviation_from_mid(double value) {
+  
+  _impl_.deviation_from_mid_ = value;
+}
+inline void IndexOBRateParameters::set_deviation_from_mid(double value) {
+  _internal_set_deviation_from_mid(value);
+  // @@protoc_insertion_point(field_set:kaikosdk.IndexOBRateParameters.deviation_from_mid)
+}
+
+// -------------------------------------------------------------------
+
+// IndexOBRateDetail
+
+// .kaikosdk.IndexOBRateParameters parameters = 1;
+inline bool IndexOBRateDetail::_internal_has_parameters() const {
+  return this != internal_default_instance() && _impl_.parameters_ != nullptr;
+}
+inline bool IndexOBRateDetail::has_parameters() const {
+  return _internal_has_parameters();
+}
+inline void IndexOBRateDetail::clear_parameters() {
+  if (GetArenaForAllocation() == nullptr && _impl_.parameters_ != nullptr) {
+    delete _impl_.parameters_;
+  }
+  _impl_.parameters_ = nullptr;
+}
+inline const ::kaikosdk::IndexOBRateParameters& IndexOBRateDetail::_internal_parameters() const {
+  const ::kaikosdk::IndexOBRateParameters* p = _impl_.parameters_;
+  return p != nullptr ? *p : reinterpret_cast<const ::kaikosdk::IndexOBRateParameters&>(
+      ::kaikosdk::_IndexOBRateParameters_default_instance_);
+}
+inline const ::kaikosdk::IndexOBRateParameters& IndexOBRateDetail::parameters() const {
+  // @@protoc_insertion_point(field_get:kaikosdk.IndexOBRateDetail.parameters)
+  return _internal_parameters();
+}
+inline void IndexOBRateDetail::unsafe_arena_set_allocated_parameters(
+    ::kaikosdk::IndexOBRateParameters* parameters) {
+  if (GetArenaForAllocation() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.parameters_);
+  }
+  _impl_.parameters_ = parameters;
+  if (parameters) {
+    
+  } else {
+    
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:kaikosdk.IndexOBRateDetail.parameters)
+}
+inline ::kaikosdk::IndexOBRateParameters* IndexOBRateDetail::release_parameters() {
+  
+  ::kaikosdk::IndexOBRateParameters* temp = _impl_.parameters_;
+  _impl_.parameters_ = nullptr;
+#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
+  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
+  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  if (GetArenaForAllocation() == nullptr) { delete old; }
+#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
+  if (GetArenaForAllocation() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
+  return temp;
+}
+inline ::kaikosdk::IndexOBRateParameters* IndexOBRateDetail::unsafe_arena_release_parameters() {
+  // @@protoc_insertion_point(field_release:kaikosdk.IndexOBRateDetail.parameters)
+  
+  ::kaikosdk::IndexOBRateParameters* temp = _impl_.parameters_;
+  _impl_.parameters_ = nullptr;
+  return temp;
+}
+inline ::kaikosdk::IndexOBRateParameters* IndexOBRateDetail::_internal_mutable_parameters() {
+  
+  if (_impl_.parameters_ == nullptr) {
+    auto* p = CreateMaybeMessage<::kaikosdk::IndexOBRateParameters>(GetArenaForAllocation());
+    _impl_.parameters_ = p;
+  }
+  return _impl_.parameters_;
+}
+inline ::kaikosdk::IndexOBRateParameters* IndexOBRateDetail::mutable_parameters() {
+  ::kaikosdk::IndexOBRateParameters* _msg = _internal_mutable_parameters();
+  // @@protoc_insertion_point(field_mutable:kaikosdk.IndexOBRateDetail.parameters)
+  return _msg;
+}
+inline void IndexOBRateDetail::set_allocated_parameters(::kaikosdk::IndexOBRateParameters* parameters) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  if (message_arena == nullptr) {
+    delete _impl_.parameters_;
+  }
+  if (parameters) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+        ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(parameters);
+    if (message_arena != submessage_arena) {
+      parameters = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, parameters, submessage_arena);
+    }
+    
+  } else {
+    
+  }
+  _impl_.parameters_ = parameters;
+  // @@protoc_insertion_point(field_set_allocated:kaikosdk.IndexOBRateDetail.parameters)
+}
+
+// repeated .kaikosdk.IndexOBRateGridPoint data = 2;
+inline int IndexOBRateDetail::_internal_data_size() const {
+  return _impl_.data_.size();
+}
+inline int IndexOBRateDetail::data_size() const {
+  return _internal_data_size();
+}
+inline void IndexOBRateDetail::clear_data() {
+  _impl_.data_.Clear();
+}
+inline ::kaikosdk::IndexOBRateGridPoint* IndexOBRateDetail::mutable_data(int index) {
+  // @@protoc_insertion_point(field_mutable:kaikosdk.IndexOBRateDetail.data)
+  return _impl_.data_.Mutable(index);
+}
+inline ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::kaikosdk::IndexOBRateGridPoint >*
+IndexOBRateDetail::mutable_data() {
+  // @@protoc_insertion_point(field_mutable_list:kaikosdk.IndexOBRateDetail.data)
+  return &_impl_.data_;
+}
+inline const ::kaikosdk::IndexOBRateGridPoint& IndexOBRateDetail::_internal_data(int index) const {
+  return _impl_.data_.Get(index);
+}
+inline const ::kaikosdk::IndexOBRateGridPoint& IndexOBRateDetail::data(int index) const {
+  // @@protoc_insertion_point(field_get:kaikosdk.IndexOBRateDetail.data)
+  return _internal_data(index);
+}
+inline ::kaikosdk::IndexOBRateGridPoint* IndexOBRateDetail::_internal_add_data() {
+  return _impl_.data_.Add();
+}
+inline ::kaikosdk::IndexOBRateGridPoint* IndexOBRateDetail::add_data() {
+  ::kaikosdk::IndexOBRateGridPoint* _add = _internal_add_data();
+  // @@protoc_insertion_point(field_add:kaikosdk.IndexOBRateDetail.data)
+  return _add;
+}
+inline const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::kaikosdk::IndexOBRateGridPoint >&
+IndexOBRateDetail::data() const {
+  // @@protoc_insertion_point(field_list:kaikosdk.IndexOBRateDetail.data)
+  return _impl_.data_;
+}
+
+// -------------------------------------------------------------------
+
 // StreamIndexOBRateResponseV1
 
 // string index_name = 1;
@@ -800,54 +1365,54 @@ inline void StreamIndexOBRateResponseV1::set_allocated_index_name(std::string* i
   // @@protoc_insertion_point(field_set_allocated:kaikosdk.StreamIndexOBRateResponseV1.index_name)
 }
 
-// string code = 2;
-inline void StreamIndexOBRateResponseV1::clear_code() {
-  _impl_.code_.ClearToEmpty();
+// string pair = 2;
+inline void StreamIndexOBRateResponseV1::clear_pair() {
+  _impl_.pair_.ClearToEmpty();
 }
-inline const std::string& StreamIndexOBRateResponseV1::code() const {
-  // @@protoc_insertion_point(field_get:kaikosdk.StreamIndexOBRateResponseV1.code)
-  return _internal_code();
+inline const std::string& StreamIndexOBRateResponseV1::pair() const {
+  // @@protoc_insertion_point(field_get:kaikosdk.StreamIndexOBRateResponseV1.pair)
+  return _internal_pair();
 }
 template <typename ArgT0, typename... ArgT>
 inline PROTOBUF_ALWAYS_INLINE
-void StreamIndexOBRateResponseV1::set_code(ArgT0&& arg0, ArgT... args) {
+void StreamIndexOBRateResponseV1::set_pair(ArgT0&& arg0, ArgT... args) {
  
- _impl_.code_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
-  // @@protoc_insertion_point(field_set:kaikosdk.StreamIndexOBRateResponseV1.code)
+ _impl_.pair_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:kaikosdk.StreamIndexOBRateResponseV1.pair)
 }
-inline std::string* StreamIndexOBRateResponseV1::mutable_code() {
-  std::string* _s = _internal_mutable_code();
-  // @@protoc_insertion_point(field_mutable:kaikosdk.StreamIndexOBRateResponseV1.code)
+inline std::string* StreamIndexOBRateResponseV1::mutable_pair() {
+  std::string* _s = _internal_mutable_pair();
+  // @@protoc_insertion_point(field_mutable:kaikosdk.StreamIndexOBRateResponseV1.pair)
   return _s;
 }
-inline const std::string& StreamIndexOBRateResponseV1::_internal_code() const {
-  return _impl_.code_.Get();
+inline const std::string& StreamIndexOBRateResponseV1::_internal_pair() const {
+  return _impl_.pair_.Get();
 }
-inline void StreamIndexOBRateResponseV1::_internal_set_code(const std::string& value) {
+inline void StreamIndexOBRateResponseV1::_internal_set_pair(const std::string& value) {
   
-  _impl_.code_.Set(value, GetArenaForAllocation());
+  _impl_.pair_.Set(value, GetArenaForAllocation());
 }
-inline std::string* StreamIndexOBRateResponseV1::_internal_mutable_code() {
+inline std::string* StreamIndexOBRateResponseV1::_internal_mutable_pair() {
   
-  return _impl_.code_.Mutable(GetArenaForAllocation());
+  return _impl_.pair_.Mutable(GetArenaForAllocation());
 }
-inline std::string* StreamIndexOBRateResponseV1::release_code() {
-  // @@protoc_insertion_point(field_release:kaikosdk.StreamIndexOBRateResponseV1.code)
-  return _impl_.code_.Release();
+inline std::string* StreamIndexOBRateResponseV1::release_pair() {
+  // @@protoc_insertion_point(field_release:kaikosdk.StreamIndexOBRateResponseV1.pair)
+  return _impl_.pair_.Release();
 }
-inline void StreamIndexOBRateResponseV1::set_allocated_code(std::string* code) {
-  if (code != nullptr) {
+inline void StreamIndexOBRateResponseV1::set_allocated_pair(std::string* pair) {
+  if (pair != nullptr) {
     
   } else {
     
   }
-  _impl_.code_.SetAllocated(code, GetArenaForAllocation());
+  _impl_.pair_.SetAllocated(pair, GetArenaForAllocation());
 #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
-  if (_impl_.code_.IsDefault()) {
-    _impl_.code_.Set("", GetArenaForAllocation());
+  if (_impl_.pair_.IsDefault()) {
+    _impl_.pair_.Set("", GetArenaForAllocation());
   }
 #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
-  // @@protoc_insertion_point(field_set_allocated:kaikosdk.StreamIndexOBRateResponseV1.code)
+  // @@protoc_insertion_point(field_set_allocated:kaikosdk.StreamIndexOBRateResponseV1.pair)
 }
 
 // string instrument_class = 3;
@@ -950,6 +1515,81 @@ inline void StreamIndexOBRateResponseV1::set_allocated_source_feed(std::string* 
   // @@protoc_insertion_point(field_set_allocated:kaikosdk.StreamIndexOBRateResponseV1.source_feed)
 }
 
+// repeated string exchange_list = 17;
+inline int StreamIndexOBRateResponseV1::_internal_exchange_list_size() const {
+  return _impl_.exchange_list_.size();
+}
+inline int StreamIndexOBRateResponseV1::exchange_list_size() const {
+  return _internal_exchange_list_size();
+}
+inline void StreamIndexOBRateResponseV1::clear_exchange_list() {
+  _impl_.exchange_list_.Clear();
+}
+inline std::string* StreamIndexOBRateResponseV1::add_exchange_list() {
+  std::string* _s = _internal_add_exchange_list();
+  // @@protoc_insertion_point(field_add_mutable:kaikosdk.StreamIndexOBRateResponseV1.exchange_list)
+  return _s;
+}
+inline const std::string& StreamIndexOBRateResponseV1::_internal_exchange_list(int index) const {
+  return _impl_.exchange_list_.Get(index);
+}
+inline const std::string& StreamIndexOBRateResponseV1::exchange_list(int index) const {
+  // @@protoc_insertion_point(field_get:kaikosdk.StreamIndexOBRateResponseV1.exchange_list)
+  return _internal_exchange_list(index);
+}
+inline std::string* StreamIndexOBRateResponseV1::mutable_exchange_list(int index) {
+  // @@protoc_insertion_point(field_mutable:kaikosdk.StreamIndexOBRateResponseV1.exchange_list)
+  return _impl_.exchange_list_.Mutable(index);
+}
+inline void StreamIndexOBRateResponseV1::set_exchange_list(int index, const std::string& value) {
+  _impl_.exchange_list_.Mutable(index)->assign(value);
+  // @@protoc_insertion_point(field_set:kaikosdk.StreamIndexOBRateResponseV1.exchange_list)
+}
+inline void StreamIndexOBRateResponseV1::set_exchange_list(int index, std::string&& value) {
+  _impl_.exchange_list_.Mutable(index)->assign(std::move(value));
+  // @@protoc_insertion_point(field_set:kaikosdk.StreamIndexOBRateResponseV1.exchange_list)
+}
+inline void StreamIndexOBRateResponseV1::set_exchange_list(int index, const char* value) {
+  GOOGLE_DCHECK(value != nullptr);
+  _impl_.exchange_list_.Mutable(index)->assign(value);
+  // @@protoc_insertion_point(field_set_char:kaikosdk.StreamIndexOBRateResponseV1.exchange_list)
+}
+inline void StreamIndexOBRateResponseV1::set_exchange_list(int index, const char* value, size_t size) {
+  _impl_.exchange_list_.Mutable(index)->assign(
+    reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_set_pointer:kaikosdk.StreamIndexOBRateResponseV1.exchange_list)
+}
+inline std::string* StreamIndexOBRateResponseV1::_internal_add_exchange_list() {
+  return _impl_.exchange_list_.Add();
+}
+inline void StreamIndexOBRateResponseV1::add_exchange_list(const std::string& value) {
+  _impl_.exchange_list_.Add()->assign(value);
+  // @@protoc_insertion_point(field_add:kaikosdk.StreamIndexOBRateResponseV1.exchange_list)
+}
+inline void StreamIndexOBRateResponseV1::add_exchange_list(std::string&& value) {
+  _impl_.exchange_list_.Add(std::move(value));
+  // @@protoc_insertion_point(field_add:kaikosdk.StreamIndexOBRateResponseV1.exchange_list)
+}
+inline void StreamIndexOBRateResponseV1::add_exchange_list(const char* value) {
+  GOOGLE_DCHECK(value != nullptr);
+  _impl_.exchange_list_.Add()->assign(value);
+  // @@protoc_insertion_point(field_add_char:kaikosdk.StreamIndexOBRateResponseV1.exchange_list)
+}
+inline void StreamIndexOBRateResponseV1::add_exchange_list(const char* value, size_t size) {
+  _impl_.exchange_list_.Add()->assign(reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_add_pointer:kaikosdk.StreamIndexOBRateResponseV1.exchange_list)
+}
+inline const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string>&
+StreamIndexOBRateResponseV1::exchange_list() const {
+  // @@protoc_insertion_point(field_list:kaikosdk.StreamIndexOBRateResponseV1.exchange_list)
+  return _impl_.exchange_list_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string>*
+StreamIndexOBRateResponseV1::mutable_exchange_list() {
+  // @@protoc_insertion_point(field_mutable_list:kaikosdk.StreamIndexOBRateResponseV1.exchange_list)
+  return &_impl_.exchange_list_;
+}
+
 // repeated string contributing_exchanges = 5;
 inline int StreamIndexOBRateResponseV1::_internal_contributing_exchanges_size() const {
   return _impl_.contributing_exchanges_.size();
@@ -1023,301 +1663,6 @@ inline ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string>*
 StreamIndexOBRateResponseV1::mutable_contributing_exchanges() {
   // @@protoc_insertion_point(field_mutable_list:kaikosdk.StreamIndexOBRateResponseV1.contributing_exchanges)
   return &_impl_.contributing_exchanges_;
-}
-
-// double price = 6;
-inline void StreamIndexOBRateResponseV1::clear_price() {
-  _impl_.price_ = 0;
-}
-inline double StreamIndexOBRateResponseV1::_internal_price() const {
-  return _impl_.price_;
-}
-inline double StreamIndexOBRateResponseV1::price() const {
-  // @@protoc_insertion_point(field_get:kaikosdk.StreamIndexOBRateResponseV1.price)
-  return _internal_price();
-}
-inline void StreamIndexOBRateResponseV1::_internal_set_price(double value) {
-  
-  _impl_.price_ = value;
-}
-inline void StreamIndexOBRateResponseV1::set_price(double value) {
-  _internal_set_price(value);
-  // @@protoc_insertion_point(field_set:kaikosdk.StreamIndexOBRateResponseV1.price)
-}
-
-// double utilized_depth = 7;
-inline void StreamIndexOBRateResponseV1::clear_utilized_depth() {
-  _impl_.utilized_depth_ = 0;
-}
-inline double StreamIndexOBRateResponseV1::_internal_utilized_depth() const {
-  return _impl_.utilized_depth_;
-}
-inline double StreamIndexOBRateResponseV1::utilized_depth() const {
-  // @@protoc_insertion_point(field_get:kaikosdk.StreamIndexOBRateResponseV1.utilized_depth)
-  return _internal_utilized_depth();
-}
-inline void StreamIndexOBRateResponseV1::_internal_set_utilized_depth(double value) {
-  
-  _impl_.utilized_depth_ = value;
-}
-inline void StreamIndexOBRateResponseV1::set_utilized_depth(double value) {
-  _internal_set_utilized_depth(value);
-  // @@protoc_insertion_point(field_set:kaikosdk.StreamIndexOBRateResponseV1.utilized_depth)
-}
-
-// double lambda = 8;
-inline void StreamIndexOBRateResponseV1::clear_lambda() {
-  _impl_.lambda_ = 0;
-}
-inline double StreamIndexOBRateResponseV1::_internal_lambda() const {
-  return _impl_.lambda_;
-}
-inline double StreamIndexOBRateResponseV1::lambda() const {
-  // @@protoc_insertion_point(field_get:kaikosdk.StreamIndexOBRateResponseV1.lambda)
-  return _internal_lambda();
-}
-inline void StreamIndexOBRateResponseV1::_internal_set_lambda(double value) {
-  
-  _impl_.lambda_ = value;
-}
-inline void StreamIndexOBRateResponseV1::set_lambda(double value) {
-  _internal_set_lambda(value);
-  // @@protoc_insertion_point(field_set:kaikosdk.StreamIndexOBRateResponseV1.lambda)
-}
-
-// double nf = 9;
-inline void StreamIndexOBRateResponseV1::clear_nf() {
-  _impl_.nf_ = 0;
-}
-inline double StreamIndexOBRateResponseV1::_internal_nf() const {
-  return _impl_.nf_;
-}
-inline double StreamIndexOBRateResponseV1::nf() const {
-  // @@protoc_insertion_point(field_get:kaikosdk.StreamIndexOBRateResponseV1.nf)
-  return _internal_nf();
-}
-inline void StreamIndexOBRateResponseV1::_internal_set_nf(double value) {
-  
-  _impl_.nf_ = value;
-}
-inline void StreamIndexOBRateResponseV1::set_nf(double value) {
-  _internal_set_nf(value);
-  // @@protoc_insertion_point(field_set:kaikosdk.StreamIndexOBRateResponseV1.nf)
-}
-
-// repeated .kaikosdk.IndexOBRateGridPoint data = 10;
-inline int StreamIndexOBRateResponseV1::_internal_data_size() const {
-  return _impl_.data_.size();
-}
-inline int StreamIndexOBRateResponseV1::data_size() const {
-  return _internal_data_size();
-}
-inline void StreamIndexOBRateResponseV1::clear_data() {
-  _impl_.data_.Clear();
-}
-inline ::kaikosdk::IndexOBRateGridPoint* StreamIndexOBRateResponseV1::mutable_data(int index) {
-  // @@protoc_insertion_point(field_mutable:kaikosdk.StreamIndexOBRateResponseV1.data)
-  return _impl_.data_.Mutable(index);
-}
-inline ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::kaikosdk::IndexOBRateGridPoint >*
-StreamIndexOBRateResponseV1::mutable_data() {
-  // @@protoc_insertion_point(field_mutable_list:kaikosdk.StreamIndexOBRateResponseV1.data)
-  return &_impl_.data_;
-}
-inline const ::kaikosdk::IndexOBRateGridPoint& StreamIndexOBRateResponseV1::_internal_data(int index) const {
-  return _impl_.data_.Get(index);
-}
-inline const ::kaikosdk::IndexOBRateGridPoint& StreamIndexOBRateResponseV1::data(int index) const {
-  // @@protoc_insertion_point(field_get:kaikosdk.StreamIndexOBRateResponseV1.data)
-  return _internal_data(index);
-}
-inline ::kaikosdk::IndexOBRateGridPoint* StreamIndexOBRateResponseV1::_internal_add_data() {
-  return _impl_.data_.Add();
-}
-inline ::kaikosdk::IndexOBRateGridPoint* StreamIndexOBRateResponseV1::add_data() {
-  ::kaikosdk::IndexOBRateGridPoint* _add = _internal_add_data();
-  // @@protoc_insertion_point(field_add:kaikosdk.StreamIndexOBRateResponseV1.data)
-  return _add;
-}
-inline const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::kaikosdk::IndexOBRateGridPoint >&
-StreamIndexOBRateResponseV1::data() const {
-  // @@protoc_insertion_point(field_list:kaikosdk.StreamIndexOBRateResponseV1.data)
-  return _impl_.data_;
-}
-
-// .google.protobuf.Timestamp ts_event = 11;
-inline bool StreamIndexOBRateResponseV1::_internal_has_ts_event() const {
-  return this != internal_default_instance() && _impl_.ts_event_ != nullptr;
-}
-inline bool StreamIndexOBRateResponseV1::has_ts_event() const {
-  return _internal_has_ts_event();
-}
-inline const ::PROTOBUF_NAMESPACE_ID::Timestamp& StreamIndexOBRateResponseV1::_internal_ts_event() const {
-  const ::PROTOBUF_NAMESPACE_ID::Timestamp* p = _impl_.ts_event_;
-  return p != nullptr ? *p : reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Timestamp&>(
-      ::PROTOBUF_NAMESPACE_ID::_Timestamp_default_instance_);
-}
-inline const ::PROTOBUF_NAMESPACE_ID::Timestamp& StreamIndexOBRateResponseV1::ts_event() const {
-  // @@protoc_insertion_point(field_get:kaikosdk.StreamIndexOBRateResponseV1.ts_event)
-  return _internal_ts_event();
-}
-inline void StreamIndexOBRateResponseV1::unsafe_arena_set_allocated_ts_event(
-    ::PROTOBUF_NAMESPACE_ID::Timestamp* ts_event) {
-  if (GetArenaForAllocation() == nullptr) {
-    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.ts_event_);
-  }
-  _impl_.ts_event_ = ts_event;
-  if (ts_event) {
-    
-  } else {
-    
-  }
-  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:kaikosdk.StreamIndexOBRateResponseV1.ts_event)
-}
-inline ::PROTOBUF_NAMESPACE_ID::Timestamp* StreamIndexOBRateResponseV1::release_ts_event() {
-  
-  ::PROTOBUF_NAMESPACE_ID::Timestamp* temp = _impl_.ts_event_;
-  _impl_.ts_event_ = nullptr;
-#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
-  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
-  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
-  if (GetArenaForAllocation() == nullptr) { delete old; }
-#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
-  if (GetArenaForAllocation() != nullptr) {
-    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
-  }
-#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
-  return temp;
-}
-inline ::PROTOBUF_NAMESPACE_ID::Timestamp* StreamIndexOBRateResponseV1::unsafe_arena_release_ts_event() {
-  // @@protoc_insertion_point(field_release:kaikosdk.StreamIndexOBRateResponseV1.ts_event)
-  
-  ::PROTOBUF_NAMESPACE_ID::Timestamp* temp = _impl_.ts_event_;
-  _impl_.ts_event_ = nullptr;
-  return temp;
-}
-inline ::PROTOBUF_NAMESPACE_ID::Timestamp* StreamIndexOBRateResponseV1::_internal_mutable_ts_event() {
-  
-  if (_impl_.ts_event_ == nullptr) {
-    auto* p = CreateMaybeMessage<::PROTOBUF_NAMESPACE_ID::Timestamp>(GetArenaForAllocation());
-    _impl_.ts_event_ = p;
-  }
-  return _impl_.ts_event_;
-}
-inline ::PROTOBUF_NAMESPACE_ID::Timestamp* StreamIndexOBRateResponseV1::mutable_ts_event() {
-  ::PROTOBUF_NAMESPACE_ID::Timestamp* _msg = _internal_mutable_ts_event();
-  // @@protoc_insertion_point(field_mutable:kaikosdk.StreamIndexOBRateResponseV1.ts_event)
-  return _msg;
-}
-inline void StreamIndexOBRateResponseV1::set_allocated_ts_event(::PROTOBUF_NAMESPACE_ID::Timestamp* ts_event) {
-  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
-  if (message_arena == nullptr) {
-    delete reinterpret_cast< ::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.ts_event_);
-  }
-  if (ts_event) {
-    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
-        ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(
-                reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(ts_event));
-    if (message_arena != submessage_arena) {
-      ts_event = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
-          message_arena, ts_event, submessage_arena);
-    }
-    
-  } else {
-    
-  }
-  _impl_.ts_event_ = ts_event;
-  // @@protoc_insertion_point(field_set_allocated:kaikosdk.StreamIndexOBRateResponseV1.ts_event)
-}
-
-// string sequence_id = 12;
-inline void StreamIndexOBRateResponseV1::clear_sequence_id() {
-  _impl_.sequence_id_.ClearToEmpty();
-}
-inline const std::string& StreamIndexOBRateResponseV1::sequence_id() const {
-  // @@protoc_insertion_point(field_get:kaikosdk.StreamIndexOBRateResponseV1.sequence_id)
-  return _internal_sequence_id();
-}
-template <typename ArgT0, typename... ArgT>
-inline PROTOBUF_ALWAYS_INLINE
-void StreamIndexOBRateResponseV1::set_sequence_id(ArgT0&& arg0, ArgT... args) {
- 
- _impl_.sequence_id_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
-  // @@protoc_insertion_point(field_set:kaikosdk.StreamIndexOBRateResponseV1.sequence_id)
-}
-inline std::string* StreamIndexOBRateResponseV1::mutable_sequence_id() {
-  std::string* _s = _internal_mutable_sequence_id();
-  // @@protoc_insertion_point(field_mutable:kaikosdk.StreamIndexOBRateResponseV1.sequence_id)
-  return _s;
-}
-inline const std::string& StreamIndexOBRateResponseV1::_internal_sequence_id() const {
-  return _impl_.sequence_id_.Get();
-}
-inline void StreamIndexOBRateResponseV1::_internal_set_sequence_id(const std::string& value) {
-  
-  _impl_.sequence_id_.Set(value, GetArenaForAllocation());
-}
-inline std::string* StreamIndexOBRateResponseV1::_internal_mutable_sequence_id() {
-  
-  return _impl_.sequence_id_.Mutable(GetArenaForAllocation());
-}
-inline std::string* StreamIndexOBRateResponseV1::release_sequence_id() {
-  // @@protoc_insertion_point(field_release:kaikosdk.StreamIndexOBRateResponseV1.sequence_id)
-  return _impl_.sequence_id_.Release();
-}
-inline void StreamIndexOBRateResponseV1::set_allocated_sequence_id(std::string* sequence_id) {
-  if (sequence_id != nullptr) {
-    
-  } else {
-    
-  }
-  _impl_.sequence_id_.SetAllocated(sequence_id, GetArenaForAllocation());
-#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
-  if (_impl_.sequence_id_.IsDefault()) {
-    _impl_.sequence_id_.Set("", GetArenaForAllocation());
-  }
-#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
-  // @@protoc_insertion_point(field_set_allocated:kaikosdk.StreamIndexOBRateResponseV1.sequence_id)
-}
-
-// double spacing = 13;
-inline void StreamIndexOBRateResponseV1::clear_spacing() {
-  _impl_.spacing_ = 0;
-}
-inline double StreamIndexOBRateResponseV1::_internal_spacing() const {
-  return _impl_.spacing_;
-}
-inline double StreamIndexOBRateResponseV1::spacing() const {
-  // @@protoc_insertion_point(field_get:kaikosdk.StreamIndexOBRateResponseV1.spacing)
-  return _internal_spacing();
-}
-inline void StreamIndexOBRateResponseV1::_internal_set_spacing(double value) {
-  
-  _impl_.spacing_ = value;
-}
-inline void StreamIndexOBRateResponseV1::set_spacing(double value) {
-  _internal_set_spacing(value);
-  // @@protoc_insertion_point(field_set:kaikosdk.StreamIndexOBRateResponseV1.spacing)
-}
-
-// double deviation_from_mid = 14;
-inline void StreamIndexOBRateResponseV1::clear_deviation_from_mid() {
-  _impl_.deviation_from_mid_ = 0;
-}
-inline double StreamIndexOBRateResponseV1::_internal_deviation_from_mid() const {
-  return _impl_.deviation_from_mid_;
-}
-inline double StreamIndexOBRateResponseV1::deviation_from_mid() const {
-  // @@protoc_insertion_point(field_get:kaikosdk.StreamIndexOBRateResponseV1.deviation_from_mid)
-  return _internal_deviation_from_mid();
-}
-inline void StreamIndexOBRateResponseV1::_internal_set_deviation_from_mid(double value) {
-  
-  _impl_.deviation_from_mid_ = value;
-}
-inline void StreamIndexOBRateResponseV1::set_deviation_from_mid(double value) {
-  _internal_set_deviation_from_mid(value);
-  // @@protoc_insertion_point(field_set:kaikosdk.StreamIndexOBRateResponseV1.deviation_from_mid)
 }
 
 // .google.protobuf.Timestamp ob_timestamp = 15;
@@ -1490,84 +1835,266 @@ inline void StreamIndexOBRateResponseV1::set_allocated_timestamp(::PROTOBUF_NAME
   // @@protoc_insertion_point(field_set_allocated:kaikosdk.StreamIndexOBRateResponseV1.timestamp)
 }
 
-// repeated string exchange_list = 17;
-inline int StreamIndexOBRateResponseV1::_internal_exchange_list_size() const {
-  return _impl_.exchange_list_.size();
+// optional double price = 6;
+inline bool StreamIndexOBRateResponseV1::_internal_has_price() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000001u) != 0;
+  return value;
 }
-inline int StreamIndexOBRateResponseV1::exchange_list_size() const {
-  return _internal_exchange_list_size();
+inline bool StreamIndexOBRateResponseV1::has_price() const {
+  return _internal_has_price();
 }
-inline void StreamIndexOBRateResponseV1::clear_exchange_list() {
-  _impl_.exchange_list_.Clear();
+inline void StreamIndexOBRateResponseV1::clear_price() {
+  _impl_.price_ = 0;
+  _impl_._has_bits_[0] &= ~0x00000001u;
 }
-inline std::string* StreamIndexOBRateResponseV1::add_exchange_list() {
-  std::string* _s = _internal_add_exchange_list();
-  // @@protoc_insertion_point(field_add_mutable:kaikosdk.StreamIndexOBRateResponseV1.exchange_list)
+inline double StreamIndexOBRateResponseV1::_internal_price() const {
+  return _impl_.price_;
+}
+inline double StreamIndexOBRateResponseV1::price() const {
+  // @@protoc_insertion_point(field_get:kaikosdk.StreamIndexOBRateResponseV1.price)
+  return _internal_price();
+}
+inline void StreamIndexOBRateResponseV1::_internal_set_price(double value) {
+  _impl_._has_bits_[0] |= 0x00000001u;
+  _impl_.price_ = value;
+}
+inline void StreamIndexOBRateResponseV1::set_price(double value) {
+  _internal_set_price(value);
+  // @@protoc_insertion_point(field_set:kaikosdk.StreamIndexOBRateResponseV1.price)
+}
+
+// .kaikosdk.IndexOBRateDetail detail = 18;
+inline bool StreamIndexOBRateResponseV1::_internal_has_detail() const {
+  return this != internal_default_instance() && _impl_.detail_ != nullptr;
+}
+inline bool StreamIndexOBRateResponseV1::has_detail() const {
+  return _internal_has_detail();
+}
+inline void StreamIndexOBRateResponseV1::clear_detail() {
+  if (GetArenaForAllocation() == nullptr && _impl_.detail_ != nullptr) {
+    delete _impl_.detail_;
+  }
+  _impl_.detail_ = nullptr;
+}
+inline const ::kaikosdk::IndexOBRateDetail& StreamIndexOBRateResponseV1::_internal_detail() const {
+  const ::kaikosdk::IndexOBRateDetail* p = _impl_.detail_;
+  return p != nullptr ? *p : reinterpret_cast<const ::kaikosdk::IndexOBRateDetail&>(
+      ::kaikosdk::_IndexOBRateDetail_default_instance_);
+}
+inline const ::kaikosdk::IndexOBRateDetail& StreamIndexOBRateResponseV1::detail() const {
+  // @@protoc_insertion_point(field_get:kaikosdk.StreamIndexOBRateResponseV1.detail)
+  return _internal_detail();
+}
+inline void StreamIndexOBRateResponseV1::unsafe_arena_set_allocated_detail(
+    ::kaikosdk::IndexOBRateDetail* detail) {
+  if (GetArenaForAllocation() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.detail_);
+  }
+  _impl_.detail_ = detail;
+  if (detail) {
+    
+  } else {
+    
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:kaikosdk.StreamIndexOBRateResponseV1.detail)
+}
+inline ::kaikosdk::IndexOBRateDetail* StreamIndexOBRateResponseV1::release_detail() {
+  
+  ::kaikosdk::IndexOBRateDetail* temp = _impl_.detail_;
+  _impl_.detail_ = nullptr;
+#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
+  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
+  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  if (GetArenaForAllocation() == nullptr) { delete old; }
+#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
+  if (GetArenaForAllocation() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
+  return temp;
+}
+inline ::kaikosdk::IndexOBRateDetail* StreamIndexOBRateResponseV1::unsafe_arena_release_detail() {
+  // @@protoc_insertion_point(field_release:kaikosdk.StreamIndexOBRateResponseV1.detail)
+  
+  ::kaikosdk::IndexOBRateDetail* temp = _impl_.detail_;
+  _impl_.detail_ = nullptr;
+  return temp;
+}
+inline ::kaikosdk::IndexOBRateDetail* StreamIndexOBRateResponseV1::_internal_mutable_detail() {
+  
+  if (_impl_.detail_ == nullptr) {
+    auto* p = CreateMaybeMessage<::kaikosdk::IndexOBRateDetail>(GetArenaForAllocation());
+    _impl_.detail_ = p;
+  }
+  return _impl_.detail_;
+}
+inline ::kaikosdk::IndexOBRateDetail* StreamIndexOBRateResponseV1::mutable_detail() {
+  ::kaikosdk::IndexOBRateDetail* _msg = _internal_mutable_detail();
+  // @@protoc_insertion_point(field_mutable:kaikosdk.StreamIndexOBRateResponseV1.detail)
+  return _msg;
+}
+inline void StreamIndexOBRateResponseV1::set_allocated_detail(::kaikosdk::IndexOBRateDetail* detail) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  if (message_arena == nullptr) {
+    delete _impl_.detail_;
+  }
+  if (detail) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+        ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(detail);
+    if (message_arena != submessage_arena) {
+      detail = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, detail, submessage_arena);
+    }
+    
+  } else {
+    
+  }
+  _impl_.detail_ = detail;
+  // @@protoc_insertion_point(field_set_allocated:kaikosdk.StreamIndexOBRateResponseV1.detail)
+}
+
+// .google.protobuf.Timestamp ts_event = 11;
+inline bool StreamIndexOBRateResponseV1::_internal_has_ts_event() const {
+  return this != internal_default_instance() && _impl_.ts_event_ != nullptr;
+}
+inline bool StreamIndexOBRateResponseV1::has_ts_event() const {
+  return _internal_has_ts_event();
+}
+inline const ::PROTOBUF_NAMESPACE_ID::Timestamp& StreamIndexOBRateResponseV1::_internal_ts_event() const {
+  const ::PROTOBUF_NAMESPACE_ID::Timestamp* p = _impl_.ts_event_;
+  return p != nullptr ? *p : reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Timestamp&>(
+      ::PROTOBUF_NAMESPACE_ID::_Timestamp_default_instance_);
+}
+inline const ::PROTOBUF_NAMESPACE_ID::Timestamp& StreamIndexOBRateResponseV1::ts_event() const {
+  // @@protoc_insertion_point(field_get:kaikosdk.StreamIndexOBRateResponseV1.ts_event)
+  return _internal_ts_event();
+}
+inline void StreamIndexOBRateResponseV1::unsafe_arena_set_allocated_ts_event(
+    ::PROTOBUF_NAMESPACE_ID::Timestamp* ts_event) {
+  if (GetArenaForAllocation() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.ts_event_);
+  }
+  _impl_.ts_event_ = ts_event;
+  if (ts_event) {
+    
+  } else {
+    
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:kaikosdk.StreamIndexOBRateResponseV1.ts_event)
+}
+inline ::PROTOBUF_NAMESPACE_ID::Timestamp* StreamIndexOBRateResponseV1::release_ts_event() {
+  
+  ::PROTOBUF_NAMESPACE_ID::Timestamp* temp = _impl_.ts_event_;
+  _impl_.ts_event_ = nullptr;
+#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
+  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
+  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  if (GetArenaForAllocation() == nullptr) { delete old; }
+#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
+  if (GetArenaForAllocation() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
+  return temp;
+}
+inline ::PROTOBUF_NAMESPACE_ID::Timestamp* StreamIndexOBRateResponseV1::unsafe_arena_release_ts_event() {
+  // @@protoc_insertion_point(field_release:kaikosdk.StreamIndexOBRateResponseV1.ts_event)
+  
+  ::PROTOBUF_NAMESPACE_ID::Timestamp* temp = _impl_.ts_event_;
+  _impl_.ts_event_ = nullptr;
+  return temp;
+}
+inline ::PROTOBUF_NAMESPACE_ID::Timestamp* StreamIndexOBRateResponseV1::_internal_mutable_ts_event() {
+  
+  if (_impl_.ts_event_ == nullptr) {
+    auto* p = CreateMaybeMessage<::PROTOBUF_NAMESPACE_ID::Timestamp>(GetArenaForAllocation());
+    _impl_.ts_event_ = p;
+  }
+  return _impl_.ts_event_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::Timestamp* StreamIndexOBRateResponseV1::mutable_ts_event() {
+  ::PROTOBUF_NAMESPACE_ID::Timestamp* _msg = _internal_mutable_ts_event();
+  // @@protoc_insertion_point(field_mutable:kaikosdk.StreamIndexOBRateResponseV1.ts_event)
+  return _msg;
+}
+inline void StreamIndexOBRateResponseV1::set_allocated_ts_event(::PROTOBUF_NAMESPACE_ID::Timestamp* ts_event) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  if (message_arena == nullptr) {
+    delete reinterpret_cast< ::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.ts_event_);
+  }
+  if (ts_event) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+        ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(
+                reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(ts_event));
+    if (message_arena != submessage_arena) {
+      ts_event = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, ts_event, submessage_arena);
+    }
+    
+  } else {
+    
+  }
+  _impl_.ts_event_ = ts_event;
+  // @@protoc_insertion_point(field_set_allocated:kaikosdk.StreamIndexOBRateResponseV1.ts_event)
+}
+
+// string sequence_id = 12;
+inline void StreamIndexOBRateResponseV1::clear_sequence_id() {
+  _impl_.sequence_id_.ClearToEmpty();
+}
+inline const std::string& StreamIndexOBRateResponseV1::sequence_id() const {
+  // @@protoc_insertion_point(field_get:kaikosdk.StreamIndexOBRateResponseV1.sequence_id)
+  return _internal_sequence_id();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void StreamIndexOBRateResponseV1::set_sequence_id(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.sequence_id_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:kaikosdk.StreamIndexOBRateResponseV1.sequence_id)
+}
+inline std::string* StreamIndexOBRateResponseV1::mutable_sequence_id() {
+  std::string* _s = _internal_mutable_sequence_id();
+  // @@protoc_insertion_point(field_mutable:kaikosdk.StreamIndexOBRateResponseV1.sequence_id)
   return _s;
 }
-inline const std::string& StreamIndexOBRateResponseV1::_internal_exchange_list(int index) const {
-  return _impl_.exchange_list_.Get(index);
+inline const std::string& StreamIndexOBRateResponseV1::_internal_sequence_id() const {
+  return _impl_.sequence_id_.Get();
 }
-inline const std::string& StreamIndexOBRateResponseV1::exchange_list(int index) const {
-  // @@protoc_insertion_point(field_get:kaikosdk.StreamIndexOBRateResponseV1.exchange_list)
-  return _internal_exchange_list(index);
+inline void StreamIndexOBRateResponseV1::_internal_set_sequence_id(const std::string& value) {
+  
+  _impl_.sequence_id_.Set(value, GetArenaForAllocation());
 }
-inline std::string* StreamIndexOBRateResponseV1::mutable_exchange_list(int index) {
-  // @@protoc_insertion_point(field_mutable:kaikosdk.StreamIndexOBRateResponseV1.exchange_list)
-  return _impl_.exchange_list_.Mutable(index);
+inline std::string* StreamIndexOBRateResponseV1::_internal_mutable_sequence_id() {
+  
+  return _impl_.sequence_id_.Mutable(GetArenaForAllocation());
 }
-inline void StreamIndexOBRateResponseV1::set_exchange_list(int index, const std::string& value) {
-  _impl_.exchange_list_.Mutable(index)->assign(value);
-  // @@protoc_insertion_point(field_set:kaikosdk.StreamIndexOBRateResponseV1.exchange_list)
+inline std::string* StreamIndexOBRateResponseV1::release_sequence_id() {
+  // @@protoc_insertion_point(field_release:kaikosdk.StreamIndexOBRateResponseV1.sequence_id)
+  return _impl_.sequence_id_.Release();
 }
-inline void StreamIndexOBRateResponseV1::set_exchange_list(int index, std::string&& value) {
-  _impl_.exchange_list_.Mutable(index)->assign(std::move(value));
-  // @@protoc_insertion_point(field_set:kaikosdk.StreamIndexOBRateResponseV1.exchange_list)
-}
-inline void StreamIndexOBRateResponseV1::set_exchange_list(int index, const char* value) {
-  GOOGLE_DCHECK(value != nullptr);
-  _impl_.exchange_list_.Mutable(index)->assign(value);
-  // @@protoc_insertion_point(field_set_char:kaikosdk.StreamIndexOBRateResponseV1.exchange_list)
-}
-inline void StreamIndexOBRateResponseV1::set_exchange_list(int index, const char* value, size_t size) {
-  _impl_.exchange_list_.Mutable(index)->assign(
-    reinterpret_cast<const char*>(value), size);
-  // @@protoc_insertion_point(field_set_pointer:kaikosdk.StreamIndexOBRateResponseV1.exchange_list)
-}
-inline std::string* StreamIndexOBRateResponseV1::_internal_add_exchange_list() {
-  return _impl_.exchange_list_.Add();
-}
-inline void StreamIndexOBRateResponseV1::add_exchange_list(const std::string& value) {
-  _impl_.exchange_list_.Add()->assign(value);
-  // @@protoc_insertion_point(field_add:kaikosdk.StreamIndexOBRateResponseV1.exchange_list)
-}
-inline void StreamIndexOBRateResponseV1::add_exchange_list(std::string&& value) {
-  _impl_.exchange_list_.Add(std::move(value));
-  // @@protoc_insertion_point(field_add:kaikosdk.StreamIndexOBRateResponseV1.exchange_list)
-}
-inline void StreamIndexOBRateResponseV1::add_exchange_list(const char* value) {
-  GOOGLE_DCHECK(value != nullptr);
-  _impl_.exchange_list_.Add()->assign(value);
-  // @@protoc_insertion_point(field_add_char:kaikosdk.StreamIndexOBRateResponseV1.exchange_list)
-}
-inline void StreamIndexOBRateResponseV1::add_exchange_list(const char* value, size_t size) {
-  _impl_.exchange_list_.Add()->assign(reinterpret_cast<const char*>(value), size);
-  // @@protoc_insertion_point(field_add_pointer:kaikosdk.StreamIndexOBRateResponseV1.exchange_list)
-}
-inline const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string>&
-StreamIndexOBRateResponseV1::exchange_list() const {
-  // @@protoc_insertion_point(field_list:kaikosdk.StreamIndexOBRateResponseV1.exchange_list)
-  return _impl_.exchange_list_;
-}
-inline ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string>*
-StreamIndexOBRateResponseV1::mutable_exchange_list() {
-  // @@protoc_insertion_point(field_mutable_list:kaikosdk.StreamIndexOBRateResponseV1.exchange_list)
-  return &_impl_.exchange_list_;
+inline void StreamIndexOBRateResponseV1::set_allocated_sequence_id(std::string* sequence_id) {
+  if (sequence_id != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.sequence_id_.SetAllocated(sequence_id, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.sequence_id_.IsDefault()) {
+    _impl_.sequence_id_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:kaikosdk.StreamIndexOBRateResponseV1.sequence_id)
 }
 
 #ifdef __GNUC__
   #pragma GCC diagnostic pop
 #endif  // __GNUC__
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
 // -------------------------------------------------------------------
 
 

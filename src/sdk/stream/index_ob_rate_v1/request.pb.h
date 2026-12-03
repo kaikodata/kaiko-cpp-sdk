@@ -183,6 +183,7 @@ class StreamIndexOBRateRequestV1 final :
 
   enum : int {
     kIndexCodesFieldNumber = 1,
+    kDetailFieldNumber = 2,
   };
   // repeated string index_codes = 1;
   int index_codes_size() const;
@@ -208,6 +209,15 @@ class StreamIndexOBRateRequestV1 final :
   std::string* _internal_add_index_codes();
   public:
 
+  // bool detail = 2;
+  void clear_detail();
+  bool detail() const;
+  void set_detail(bool value);
+  private:
+  bool _internal_detail() const;
+  void _internal_set_detail(bool value);
+  public:
+
   // @@protoc_insertion_point(class_scope:kaikosdk.StreamIndexOBRateRequestV1)
  private:
   class _Internal;
@@ -217,6 +227,7 @@ class StreamIndexOBRateRequestV1 final :
   typedef void DestructorSkippable_;
   struct Impl_ {
     ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string> index_codes_;
+    bool detail_;
     mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   };
   union { Impl_ _impl_; };
@@ -347,6 +358,7 @@ class StreamIndexOBRateReplayRequestV1 final :
   enum : int {
     kIndexCodesFieldNumber = 1,
     kIntervalFieldNumber = 2,
+    kDetailFieldNumber = 3,
   };
   // repeated string index_codes = 1;
   int index_codes_size() const;
@@ -390,6 +402,15 @@ class StreamIndexOBRateReplayRequestV1 final :
       ::kaikosdk::DataInterval* interval);
   ::kaikosdk::DataInterval* unsafe_arena_release_interval();
 
+  // bool detail = 3;
+  void clear_detail();
+  bool detail() const;
+  void set_detail(bool value);
+  private:
+  bool _internal_detail() const;
+  void _internal_set_detail(bool value);
+  public:
+
   // @@protoc_insertion_point(class_scope:kaikosdk.StreamIndexOBRateReplayRequestV1)
  private:
   class _Internal;
@@ -400,6 +421,7 @@ class StreamIndexOBRateReplayRequestV1 final :
   struct Impl_ {
     ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string> index_codes_;
     ::kaikosdk::DataInterval* interval_;
+    bool detail_;
     mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   };
   union { Impl_ _impl_; };
@@ -489,6 +511,26 @@ inline ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string>*
 StreamIndexOBRateRequestV1::mutable_index_codes() {
   // @@protoc_insertion_point(field_mutable_list:kaikosdk.StreamIndexOBRateRequestV1.index_codes)
   return &_impl_.index_codes_;
+}
+
+// bool detail = 2;
+inline void StreamIndexOBRateRequestV1::clear_detail() {
+  _impl_.detail_ = false;
+}
+inline bool StreamIndexOBRateRequestV1::_internal_detail() const {
+  return _impl_.detail_;
+}
+inline bool StreamIndexOBRateRequestV1::detail() const {
+  // @@protoc_insertion_point(field_get:kaikosdk.StreamIndexOBRateRequestV1.detail)
+  return _internal_detail();
+}
+inline void StreamIndexOBRateRequestV1::_internal_set_detail(bool value) {
+  
+  _impl_.detail_ = value;
+}
+inline void StreamIndexOBRateRequestV1::set_detail(bool value) {
+  _internal_set_detail(value);
+  // @@protoc_insertion_point(field_set:kaikosdk.StreamIndexOBRateRequestV1.detail)
 }
 
 // -------------------------------------------------------------------
@@ -653,6 +695,26 @@ inline void StreamIndexOBRateReplayRequestV1::set_allocated_interval(::kaikosdk:
   }
   _impl_.interval_ = interval;
   // @@protoc_insertion_point(field_set_allocated:kaikosdk.StreamIndexOBRateReplayRequestV1.interval)
+}
+
+// bool detail = 3;
+inline void StreamIndexOBRateReplayRequestV1::clear_detail() {
+  _impl_.detail_ = false;
+}
+inline bool StreamIndexOBRateReplayRequestV1::_internal_detail() const {
+  return _impl_.detail_;
+}
+inline bool StreamIndexOBRateReplayRequestV1::detail() const {
+  // @@protoc_insertion_point(field_get:kaikosdk.StreamIndexOBRateReplayRequestV1.detail)
+  return _internal_detail();
+}
+inline void StreamIndexOBRateReplayRequestV1::_internal_set_detail(bool value) {
+  
+  _impl_.detail_ = value;
+}
+inline void StreamIndexOBRateReplayRequestV1::set_detail(bool value) {
+  _internal_set_detail(value);
+  // @@protoc_insertion_point(field_set:kaikosdk.StreamIndexOBRateReplayRequestV1.detail)
 }
 
 #ifdef __GNUC__
