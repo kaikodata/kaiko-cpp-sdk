@@ -27,7 +27,9 @@
 
 namespace kaikosdk {
 
-// Service for streaming Aggregated Quote V2
+// StreamAggregatedQuoteServiceV2 streams the best bid and best ask of instruments, aggregated
+// across exchanges over a sliding window: one message per instrument and side at each update.
+// Live, or a replay of a past time range.
 class StreamAggregatedQuoteServiceV2 final {
  public:
   static constexpr char const* service_full_name() {
@@ -36,7 +38,11 @@ class StreamAggregatedQuoteServiceV2 final {
   class StubInterface {
    public:
     virtual ~StubInterface() {}
-    // Subscribe
+    // Subscribe streams live values when the request has no interval, until the client cancels
+    // the call; Kaiko may also end it with status OK when its configuration changes, so
+    // resubscribe. With an interval it replays that range, then ends. Fails with
+    // PERMISSION_DENIED when the API key has no access to aggregated quotes or to the
+    // instruments, and with INVALID_ARGUMENT when the interval is incomplete or reversed.
     std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamAggregatedQuoteResponseV2>> Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamAggregatedQuoteRequestV2& request) {
       return std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamAggregatedQuoteResponseV2>>(SubscribeRaw(context, request));
     }
@@ -49,7 +55,11 @@ class StreamAggregatedQuoteServiceV2 final {
     class async_interface {
      public:
       virtual ~async_interface() {}
-      // Subscribe
+      // Subscribe streams live values when the request has no interval, until the client cancels
+      // the call; Kaiko may also end it with status OK when its configuration changes, so
+      // resubscribe. With an interval it replays that range, then ends. Fails with
+      // PERMISSION_DENIED when the API key has no access to aggregated quotes or to the
+      // instruments, and with INVALID_ARGUMENT when the interval is incomplete or reversed.
       virtual void Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamAggregatedQuoteRequestV2* request, ::grpc::ClientReadReactor< ::kaikosdk::StreamAggregatedQuoteResponseV2>* reactor) = 0;
     };
     typedef class async_interface experimental_async_interface;
@@ -98,7 +108,11 @@ class StreamAggregatedQuoteServiceV2 final {
    public:
     Service();
     virtual ~Service();
-    // Subscribe
+    // Subscribe streams live values when the request has no interval, until the client cancels
+    // the call; Kaiko may also end it with status OK when its configuration changes, so
+    // resubscribe. With an interval it replays that range, then ends. Fails with
+    // PERMISSION_DENIED when the API key has no access to aggregated quotes or to the
+    // instruments, and with INVALID_ARGUMENT when the interval is incomplete or reversed.
     virtual ::grpc::Status Subscribe(::grpc::ServerContext* context, const ::kaikosdk::StreamAggregatedQuoteRequestV2* request, ::grpc::ServerWriter< ::kaikosdk::StreamAggregatedQuoteResponseV2>* writer);
   };
   template <class BaseClass>
@@ -237,8 +251,10 @@ class StreamAggregatedQuoteServiceV2 final {
   typedef WithSplitStreamingMethod_Subscribe<Service > StreamedService;
 };
 
-// Service for streaming Aggregated Price V1
-// Service is deprecated, use `StreamAggregatedQuoteServiceV1` instead.
+// StreamAggregatedPriceServiceV1 streams the best bid and best ask of instruments, aggregated
+// over a sliding window across the exchanges configured for your API key. Live, or a replay
+// of a past time range.
+// Deprecated: use StreamAggregatedQuoteServiceV2 instead.
 class StreamAggregatedPriceServiceV1 final {
  public:
   static constexpr char const* service_full_name() {
@@ -247,7 +263,11 @@ class StreamAggregatedPriceServiceV1 final {
   class StubInterface {
    public:
     virtual ~StubInterface() {}
-    // Subscribe
+    // Subscribe streams live values when the request has no interval, until the client cancels
+    // the call; Kaiko may also end it with status OK when its configuration changes, so
+    // resubscribe. With an interval it replays that range, then ends. Fails with
+    // PERMISSION_DENIED when the API key has no access to aggregated prices or to the
+    // instruments, and with INVALID_ARGUMENT when the interval is incomplete or reversed.
     std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamAggregatedPriceResponseV1>> Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamAggregatedPriceRequestV1& request) {
       return std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamAggregatedPriceResponseV1>>(SubscribeRaw(context, request));
     }
@@ -260,7 +280,11 @@ class StreamAggregatedPriceServiceV1 final {
     class async_interface {
      public:
       virtual ~async_interface() {}
-      // Subscribe
+      // Subscribe streams live values when the request has no interval, until the client cancels
+      // the call; Kaiko may also end it with status OK when its configuration changes, so
+      // resubscribe. With an interval it replays that range, then ends. Fails with
+      // PERMISSION_DENIED when the API key has no access to aggregated prices or to the
+      // instruments, and with INVALID_ARGUMENT when the interval is incomplete or reversed.
       virtual void Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamAggregatedPriceRequestV1* request, ::grpc::ClientReadReactor< ::kaikosdk::StreamAggregatedPriceResponseV1>* reactor) = 0;
     };
     typedef class async_interface experimental_async_interface;
@@ -309,7 +333,11 @@ class StreamAggregatedPriceServiceV1 final {
    public:
     Service();
     virtual ~Service();
-    // Subscribe
+    // Subscribe streams live values when the request has no interval, until the client cancels
+    // the call; Kaiko may also end it with status OK when its configuration changes, so
+    // resubscribe. With an interval it replays that range, then ends. Fails with
+    // PERMISSION_DENIED when the API key has no access to aggregated prices or to the
+    // instruments, and with INVALID_ARGUMENT when the interval is incomplete or reversed.
     virtual ::grpc::Status Subscribe(::grpc::ServerContext* context, const ::kaikosdk::StreamAggregatedPriceRequestV1* request, ::grpc::ServerWriter< ::kaikosdk::StreamAggregatedPriceResponseV1>* writer);
   };
   template <class BaseClass>
@@ -448,7 +476,8 @@ class StreamAggregatedPriceServiceV1 final {
   typedef WithSplitStreamingMethod_Subscribe<Service > StreamedService;
 };
 
-// Service for streaming OHLCV V1
+// StreamAggregatesOHLCVServiceV1 streams live OHLCV candles for the instruments and interval
+// you select, one candle per instrument and interval, re-sent as new trades update it.
 class StreamAggregatesOHLCVServiceV1 final {
  public:
   static constexpr char const* service_full_name() {
@@ -457,7 +486,10 @@ class StreamAggregatesOHLCVServiceV1 final {
   class StubInterface {
    public:
     virtual ~StubInterface() {}
-    // Subscribe
+    // Subscribe streams candles of the selected instruments and interval as they are computed,
+    // until the client cancels the call. It sends no history: only candles updated after the call
+    // starts. Fails with PERMISSION_DENIED when the API key has no access to OHLCV or to the
+    // interval, or the instrument criteria is empty.
     std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamAggregatesOHLCVResponseV1>> Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamAggregatesOHLCVRequestV1& request) {
       return std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamAggregatesOHLCVResponseV1>>(SubscribeRaw(context, request));
     }
@@ -470,7 +502,10 @@ class StreamAggregatesOHLCVServiceV1 final {
     class async_interface {
      public:
       virtual ~async_interface() {}
-      // Subscribe
+      // Subscribe streams candles of the selected instruments and interval as they are computed,
+      // until the client cancels the call. It sends no history: only candles updated after the call
+      // starts. Fails with PERMISSION_DENIED when the API key has no access to OHLCV or to the
+      // interval, or the instrument criteria is empty.
       virtual void Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamAggregatesOHLCVRequestV1* request, ::grpc::ClientReadReactor< ::kaikosdk::StreamAggregatesOHLCVResponseV1>* reactor) = 0;
     };
     typedef class async_interface experimental_async_interface;
@@ -519,7 +554,10 @@ class StreamAggregatesOHLCVServiceV1 final {
    public:
     Service();
     virtual ~Service();
-    // Subscribe
+    // Subscribe streams candles of the selected instruments and interval as they are computed,
+    // until the client cancels the call. It sends no history: only candles updated after the call
+    // starts. Fails with PERMISSION_DENIED when the API key has no access to OHLCV or to the
+    // interval, or the instrument criteria is empty.
     virtual ::grpc::Status Subscribe(::grpc::ServerContext* context, const ::kaikosdk::StreamAggregatesOHLCVRequestV1* request, ::grpc::ServerWriter< ::kaikosdk::StreamAggregatesOHLCVResponseV1>* writer);
   };
   template <class BaseClass>
@@ -658,7 +696,7 @@ class StreamAggregatesOHLCVServiceV1 final {
   typedef WithSplitStreamingMethod_Subscribe<Service > StreamedService;
 };
 
-// Service for streaming trades V1
+// StreamTradesServiceV1 streams live trades, one message per trade, for the instruments you select.
 class StreamTradesServiceV1 final {
  public:
   static constexpr char const* service_full_name() {
@@ -667,7 +705,10 @@ class StreamTradesServiceV1 final {
   class StubInterface {
    public:
     virtual ~StubInterface() {}
-    // Subscribe
+    // Subscribe streams every trade on the selected instruments as it happens, until the
+    // client cancels the call. It sends no history: only trades from the moment the call
+    // starts. Fails with PERMISSION_DENIED when the API key has no access to trades
+    // or the instrument criteria is empty.
     std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamTradesResponseV1>> Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamTradesRequestV1& request) {
       return std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamTradesResponseV1>>(SubscribeRaw(context, request));
     }
@@ -680,7 +721,10 @@ class StreamTradesServiceV1 final {
     class async_interface {
      public:
       virtual ~async_interface() {}
-      // Subscribe
+      // Subscribe streams every trade on the selected instruments as it happens, until the
+      // client cancels the call. It sends no history: only trades from the moment the call
+      // starts. Fails with PERMISSION_DENIED when the API key has no access to trades
+      // or the instrument criteria is empty.
       virtual void Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamTradesRequestV1* request, ::grpc::ClientReadReactor< ::kaikosdk::StreamTradesResponseV1>* reactor) = 0;
     };
     typedef class async_interface experimental_async_interface;
@@ -729,7 +773,10 @@ class StreamTradesServiceV1 final {
    public:
     Service();
     virtual ~Service();
-    // Subscribe
+    // Subscribe streams every trade on the selected instruments as it happens, until the
+    // client cancels the call. It sends no history: only trades from the moment the call
+    // starts. Fails with PERMISSION_DENIED when the API key has no access to trades
+    // or the instrument criteria is empty.
     virtual ::grpc::Status Subscribe(::grpc::ServerContext* context, const ::kaikosdk::StreamTradesRequestV1* request, ::grpc::ServerWriter< ::kaikosdk::StreamTradesResponseV1>* writer);
   };
   template <class BaseClass>
@@ -868,7 +915,9 @@ class StreamTradesServiceV1 final {
   typedef WithSplitStreamingMethod_Subscribe<Service > StreamedService;
 };
 
-// Service for streaming VWAP V1
+// StreamAggregatesVWAPServiceV1 streams the live volume-weighted average trade price (VWAP) of
+// the instruments you select, one value per instrument and interval, re-sent as new trades
+// update it.
 class StreamAggregatesVWAPServiceV1 final {
  public:
   static constexpr char const* service_full_name() {
@@ -877,7 +926,11 @@ class StreamAggregatesVWAPServiceV1 final {
   class StubInterface {
    public:
     virtual ~StubInterface() {}
-    // Subscribe
+    // Subscribe streams VWAP values of the selected instruments and interval as they are
+    // computed, until the client cancels the call. It sends no history: only values updated after
+    // the call starts. Fails with INVALID_ARGUMENT when aggregate is not "1s", "1m" or "1h", and
+    // with PERMISSION_DENIED when the API key has no access to VWAP or to the interval, or the
+    // instrument criteria is empty.
     std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamAggregatesVWAPResponseV1>> Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamAggregatesVWAPRequestV1& request) {
       return std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamAggregatesVWAPResponseV1>>(SubscribeRaw(context, request));
     }
@@ -890,7 +943,11 @@ class StreamAggregatesVWAPServiceV1 final {
     class async_interface {
      public:
       virtual ~async_interface() {}
-      // Subscribe
+      // Subscribe streams VWAP values of the selected instruments and interval as they are
+      // computed, until the client cancels the call. It sends no history: only values updated after
+      // the call starts. Fails with INVALID_ARGUMENT when aggregate is not "1s", "1m" or "1h", and
+      // with PERMISSION_DENIED when the API key has no access to VWAP or to the interval, or the
+      // instrument criteria is empty.
       virtual void Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamAggregatesVWAPRequestV1* request, ::grpc::ClientReadReactor< ::kaikosdk::StreamAggregatesVWAPResponseV1>* reactor) = 0;
     };
     typedef class async_interface experimental_async_interface;
@@ -939,7 +996,11 @@ class StreamAggregatesVWAPServiceV1 final {
    public:
     Service();
     virtual ~Service();
-    // Subscribe
+    // Subscribe streams VWAP values of the selected instruments and interval as they are
+    // computed, until the client cancels the call. It sends no history: only values updated after
+    // the call starts. Fails with INVALID_ARGUMENT when aggregate is not "1s", "1m" or "1h", and
+    // with PERMISSION_DENIED when the API key has no access to VWAP or to the interval, or the
+    // instrument criteria is empty.
     virtual ::grpc::Status Subscribe(::grpc::ServerContext* context, const ::kaikosdk::StreamAggregatesVWAPRequestV1* request, ::grpc::ServerWriter< ::kaikosdk::StreamAggregatesVWAPResponseV1>* writer);
   };
   template <class BaseClass>
@@ -1078,7 +1139,8 @@ class StreamAggregatesVWAPServiceV1 final {
   typedef WithSplitStreamingMethod_Subscribe<Service > StreamedService;
 };
 
-// Service for streaming index V1
+// StreamIndexServiceV1 streams index rates, one message per index per real-time tick or fixing,
+// live or replayed from Kaiko's history.
 class StreamIndexServiceV1 final {
  public:
   static constexpr char const* service_full_name() {
@@ -1087,7 +1149,13 @@ class StreamIndexServiceV1 final {
   class StubInterface {
    public:
     virtual ~StubInterface() {}
-    // Subscribe
+    // Subscribe streams the publications of the selected indices. Without an interval it streams
+    // live publications until the client cancels the call; with one it replays the stored
+    // publications of that period, then ends. Fails with FAILED_PRECONDITION when index_code is
+    // empty, names an unknown index or a kind of publication it does not have, and with
+    // PERMISSION_DENIED when the API key has no access to index rates, to one of the indices or
+    // to the requested kinds. Without access to the sources, exchanges and the per-pair breakdown
+    // are left out of each message.
     std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamIndexServiceResponseV1>> Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamIndexServiceRequestV1& request) {
       return std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamIndexServiceResponseV1>>(SubscribeRaw(context, request));
     }
@@ -1100,7 +1168,13 @@ class StreamIndexServiceV1 final {
     class async_interface {
      public:
       virtual ~async_interface() {}
-      // Subscribe
+      // Subscribe streams the publications of the selected indices. Without an interval it streams
+      // live publications until the client cancels the call; with one it replays the stored
+      // publications of that period, then ends. Fails with FAILED_PRECONDITION when index_code is
+      // empty, names an unknown index or a kind of publication it does not have, and with
+      // PERMISSION_DENIED when the API key has no access to index rates, to one of the indices or
+      // to the requested kinds. Without access to the sources, exchanges and the per-pair breakdown
+      // are left out of each message.
       virtual void Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamIndexServiceRequestV1* request, ::grpc::ClientReadReactor< ::kaikosdk::StreamIndexServiceResponseV1>* reactor) = 0;
     };
     typedef class async_interface experimental_async_interface;
@@ -1149,7 +1223,13 @@ class StreamIndexServiceV1 final {
    public:
     Service();
     virtual ~Service();
-    // Subscribe
+    // Subscribe streams the publications of the selected indices. Without an interval it streams
+    // live publications until the client cancels the call; with one it replays the stored
+    // publications of that period, then ends. Fails with FAILED_PRECONDITION when index_code is
+    // empty, names an unknown index or a kind of publication it does not have, and with
+    // PERMISSION_DENIED when the API key has no access to index rates, to one of the indices or
+    // to the requested kinds. Without access to the sources, exchanges and the per-pair breakdown
+    // are left out of each message.
     virtual ::grpc::Status Subscribe(::grpc::ServerContext* context, const ::kaikosdk::StreamIndexServiceRequestV1* request, ::grpc::ServerWriter< ::kaikosdk::StreamIndexServiceResponseV1>* writer);
   };
   template <class BaseClass>
@@ -1288,7 +1368,8 @@ class StreamIndexServiceV1 final {
   typedef WithSplitStreamingMethod_Subscribe<Service > StreamedService;
 };
 
-// Service for streaming index multi assets V1
+// StreamIndexMultiAssetsServiceV1 streams multi-asset indices, one message per index per
+// real-time tick or fixing, live or replayed from Kaiko's history.
 class StreamIndexMultiAssetsServiceV1 final {
  public:
   static constexpr char const* service_full_name() {
@@ -1297,7 +1378,13 @@ class StreamIndexMultiAssetsServiceV1 final {
   class StubInterface {
    public:
     virtual ~StubInterface() {}
-    // Subscribe
+    // Subscribe streams the publications of the selected multi-asset indices. Without an interval
+    // it streams live publications until the client cancels the call; with one it replays the
+    // stored publications of that period, then ends. Fails with FAILED_PRECONDITION when
+    // index_code is empty, names an unknown index or a kind of publication it does not have, and
+    // with PERMISSION_DENIED when the API key has no access to multi-asset indices, to one of the
+    // indices or to the requested kinds. Without access to the sources, compositions and
+    // price.pairs are left out of each message.
     std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamIndexMultiAssetsServiceResponseV1>> Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamIndexMultiAssetsServiceRequestV1& request) {
       return std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamIndexMultiAssetsServiceResponseV1>>(SubscribeRaw(context, request));
     }
@@ -1310,7 +1397,13 @@ class StreamIndexMultiAssetsServiceV1 final {
     class async_interface {
      public:
       virtual ~async_interface() {}
-      // Subscribe
+      // Subscribe streams the publications of the selected multi-asset indices. Without an interval
+      // it streams live publications until the client cancels the call; with one it replays the
+      // stored publications of that period, then ends. Fails with FAILED_PRECONDITION when
+      // index_code is empty, names an unknown index or a kind of publication it does not have, and
+      // with PERMISSION_DENIED when the API key has no access to multi-asset indices, to one of the
+      // indices or to the requested kinds. Without access to the sources, compositions and
+      // price.pairs are left out of each message.
       virtual void Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamIndexMultiAssetsServiceRequestV1* request, ::grpc::ClientReadReactor< ::kaikosdk::StreamIndexMultiAssetsServiceResponseV1>* reactor) = 0;
     };
     typedef class async_interface experimental_async_interface;
@@ -1359,7 +1452,13 @@ class StreamIndexMultiAssetsServiceV1 final {
    public:
     Service();
     virtual ~Service();
-    // Subscribe
+    // Subscribe streams the publications of the selected multi-asset indices. Without an interval
+    // it streams live publications until the client cancels the call; with one it replays the
+    // stored publications of that period, then ends. Fails with FAILED_PRECONDITION when
+    // index_code is empty, names an unknown index or a kind of publication it does not have, and
+    // with PERMISSION_DENIED when the API key has no access to multi-asset indices, to one of the
+    // indices or to the requested kinds. Without access to the sources, compositions and
+    // price.pairs are left out of each message.
     virtual ::grpc::Status Subscribe(::grpc::ServerContext* context, const ::kaikosdk::StreamIndexMultiAssetsServiceRequestV1* request, ::grpc::ServerWriter< ::kaikosdk::StreamIndexMultiAssetsServiceResponseV1>* writer);
   };
   template <class BaseClass>
@@ -1498,7 +1597,8 @@ class StreamIndexMultiAssetsServiceV1 final {
   typedef WithSplitStreamingMethod_Subscribe<Service > StreamedService;
 };
 
-// Service for streaming market update V1
+// StreamMarketUpdateServiceV1 streams trades, best bid and ask changes and full order book events in one
+// stream, one message per event, live or replayed from the last 72 hours.
 class StreamMarketUpdateServiceV1 final {
  public:
   static constexpr char const* service_full_name() {
@@ -1507,7 +1607,14 @@ class StreamMarketUpdateServiceV1 final {
   class StubInterface {
    public:
     virtual ~StubInterface() {}
-    // Subscribe
+    // Subscribe streams the selected kinds of market data on the selected instruments. Without an
+    // interval it is live: it sends no history, only events from the moment the call starts, until the
+    // client cancels the call. With an interval it replays that window in collection-time order (a very
+    // large instrument selection is replayed in several consecutive passes), then ends; only the
+    // instruments with data in the first 30 minutes of the window are replayed. For the full order book,
+    // the first message of each instrument is a snapshot, live and in replay. Fails with PERMISSION_DENIED
+    // when the API key has no access to market updates or the instrument criteria is empty, and with
+    // INVALID_ARGUMENT for an unknown commodity or an invalid interval.
     std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamMarketUpdateResponseV1>> Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamMarketUpdateRequestV1& request) {
       return std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamMarketUpdateResponseV1>>(SubscribeRaw(context, request));
     }
@@ -1520,7 +1627,14 @@ class StreamMarketUpdateServiceV1 final {
     class async_interface {
      public:
       virtual ~async_interface() {}
-      // Subscribe
+      // Subscribe streams the selected kinds of market data on the selected instruments. Without an
+      // interval it is live: it sends no history, only events from the moment the call starts, until the
+      // client cancels the call. With an interval it replays that window in collection-time order (a very
+      // large instrument selection is replayed in several consecutive passes), then ends; only the
+      // instruments with data in the first 30 minutes of the window are replayed. For the full order book,
+      // the first message of each instrument is a snapshot, live and in replay. Fails with PERMISSION_DENIED
+      // when the API key has no access to market updates or the instrument criteria is empty, and with
+      // INVALID_ARGUMENT for an unknown commodity or an invalid interval.
       virtual void Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamMarketUpdateRequestV1* request, ::grpc::ClientReadReactor< ::kaikosdk::StreamMarketUpdateResponseV1>* reactor) = 0;
     };
     typedef class async_interface experimental_async_interface;
@@ -1569,7 +1683,14 @@ class StreamMarketUpdateServiceV1 final {
    public:
     Service();
     virtual ~Service();
-    // Subscribe
+    // Subscribe streams the selected kinds of market data on the selected instruments. Without an
+    // interval it is live: it sends no history, only events from the moment the call starts, until the
+    // client cancels the call. With an interval it replays that window in collection-time order (a very
+    // large instrument selection is replayed in several consecutive passes), then ends; only the
+    // instruments with data in the first 30 minutes of the window are replayed. For the full order book,
+    // the first message of each instrument is a snapshot, live and in replay. Fails with PERMISSION_DENIED
+    // when the API key has no access to market updates or the instrument criteria is empty, and with
+    // INVALID_ARGUMENT for an unknown commodity or an invalid interval.
     virtual ::grpc::Status Subscribe(::grpc::ServerContext* context, const ::kaikosdk::StreamMarketUpdateRequestV1* request, ::grpc::ServerWriter< ::kaikosdk::StreamMarketUpdateResponseV1>* writer);
   };
   template <class BaseClass>
@@ -1708,7 +1829,8 @@ class StreamMarketUpdateServiceV1 final {
   typedef WithSplitStreamingMethod_Subscribe<Service > StreamedService;
 };
 
-// Service for streaming Spot exchange rate V2 service V1
+// StreamAggregatesSpotExchangeRateV2ServiceV1 streams the live spot exchange rate of one asset
+// pair, computed over a sliding window, at the update frequency you choose.
 class StreamAggregatesSpotExchangeRateV2ServiceV1 final {
  public:
   static constexpr char const* service_full_name() {
@@ -1717,7 +1839,10 @@ class StreamAggregatesSpotExchangeRateV2ServiceV1 final {
   class StubInterface {
    public:
     virtual ~StubInterface() {}
-    // Subscribe
+    // Subscribe streams rates for the requested pair until the client cancels the call. It sends
+    // no history. Fails with PERMISSION_DENIED when the API key has no access to the spot
+    // exchange rate, and with INVALID_ARGUMENT when window or update_frequency is not an
+    // accepted value.
     std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamAggregatesSpotExchangeRateV2ResponseV1>> Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamAggregatesSpotExchangeRateV2RequestV1& request) {
       return std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamAggregatesSpotExchangeRateV2ResponseV1>>(SubscribeRaw(context, request));
     }
@@ -1730,7 +1855,10 @@ class StreamAggregatesSpotExchangeRateV2ServiceV1 final {
     class async_interface {
      public:
       virtual ~async_interface() {}
-      // Subscribe
+      // Subscribe streams rates for the requested pair until the client cancels the call. It sends
+      // no history. Fails with PERMISSION_DENIED when the API key has no access to the spot
+      // exchange rate, and with INVALID_ARGUMENT when window or update_frequency is not an
+      // accepted value.
       virtual void Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamAggregatesSpotExchangeRateV2RequestV1* request, ::grpc::ClientReadReactor< ::kaikosdk::StreamAggregatesSpotExchangeRateV2ResponseV1>* reactor) = 0;
     };
     typedef class async_interface experimental_async_interface;
@@ -1779,7 +1907,10 @@ class StreamAggregatesSpotExchangeRateV2ServiceV1 final {
    public:
     Service();
     virtual ~Service();
-    // Subscribe
+    // Subscribe streams rates for the requested pair until the client cancels the call. It sends
+    // no history. Fails with PERMISSION_DENIED when the API key has no access to the spot
+    // exchange rate, and with INVALID_ARGUMENT when window or update_frequency is not an
+    // accepted value.
     virtual ::grpc::Status Subscribe(::grpc::ServerContext* context, const ::kaikosdk::StreamAggregatesSpotExchangeRateV2RequestV1* request, ::grpc::ServerWriter< ::kaikosdk::StreamAggregatesSpotExchangeRateV2ResponseV1>* writer);
   };
   template <class BaseClass>
@@ -1918,7 +2049,8 @@ class StreamAggregatesSpotExchangeRateV2ServiceV1 final {
   typedef WithSplitStreamingMethod_Subscribe<Service > StreamedService;
 };
 
-// Service for streaming Direct exchange rate V2 service V1
+// StreamAggregatesSpotDirectExchangeRateV2ServiceV1 streams the live direct exchange rate of
+// one asset pair, computed over a sliding window, at the update frequency you choose.
 class StreamAggregatesSpotDirectExchangeRateV2ServiceV1 final {
  public:
   static constexpr char const* service_full_name() {
@@ -1927,7 +2059,10 @@ class StreamAggregatesSpotDirectExchangeRateV2ServiceV1 final {
   class StubInterface {
    public:
     virtual ~StubInterface() {}
-    // Subscribe
+    // Subscribe streams rates for the requested pair until the client cancels the call. It sends
+    // no history. Fails with PERMISSION_DENIED when the API key has no access to the direct
+    // exchange rate, and with INVALID_ARGUMENT when window or update_frequency is not an
+    // accepted value.
     std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamAggregatesDirectExchangeRateV2ResponseV1>> Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamAggregatesDirectExchangeRateV2RequestV1& request) {
       return std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamAggregatesDirectExchangeRateV2ResponseV1>>(SubscribeRaw(context, request));
     }
@@ -1940,7 +2075,10 @@ class StreamAggregatesSpotDirectExchangeRateV2ServiceV1 final {
     class async_interface {
      public:
       virtual ~async_interface() {}
-      // Subscribe
+      // Subscribe streams rates for the requested pair until the client cancels the call. It sends
+      // no history. Fails with PERMISSION_DENIED when the API key has no access to the direct
+      // exchange rate, and with INVALID_ARGUMENT when window or update_frequency is not an
+      // accepted value.
       virtual void Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamAggregatesDirectExchangeRateV2RequestV1* request, ::grpc::ClientReadReactor< ::kaikosdk::StreamAggregatesDirectExchangeRateV2ResponseV1>* reactor) = 0;
     };
     typedef class async_interface experimental_async_interface;
@@ -1989,7 +2127,10 @@ class StreamAggregatesSpotDirectExchangeRateV2ServiceV1 final {
    public:
     Service();
     virtual ~Service();
-    // Subscribe
+    // Subscribe streams rates for the requested pair until the client cancels the call. It sends
+    // no history. Fails with PERMISSION_DENIED when the API key has no access to the direct
+    // exchange rate, and with INVALID_ARGUMENT when window or update_frequency is not an
+    // accepted value.
     virtual ::grpc::Status Subscribe(::grpc::ServerContext* context, const ::kaikosdk::StreamAggregatesDirectExchangeRateV2RequestV1* request, ::grpc::ServerWriter< ::kaikosdk::StreamAggregatesDirectExchangeRateV2ResponseV1>* writer);
   };
   template <class BaseClass>
@@ -2128,7 +2269,8 @@ class StreamAggregatesSpotDirectExchangeRateV2ServiceV1 final {
   typedef WithSplitStreamingMethod_Subscribe<Service > StreamedService;
 };
 
-// Service for streaming index Forex rate assets V1
+// StreamIndexForexRateServiceV1 streams index rates converted into another currency, one message
+// per converted rate per publication of its underlying rate, live or replayed from Kaiko's history.
 class StreamIndexForexRateServiceV1 final {
  public:
   static constexpr char const* service_full_name() {
@@ -2137,7 +2279,12 @@ class StreamIndexForexRateServiceV1 final {
   class StubInterface {
    public:
     virtual ~StubInterface() {}
-    // Subscribe
+    // Subscribe streams the publications of the selected converted rates, real time and fixings.
+    // Without an interval it streams live publications until the client cancels the call; with
+    // one it replays the stored publications of that period, then ends. Fails with
+    // FAILED_PRECONDITION when index_code is empty or names an unknown converted rate, and with
+    // PERMISSION_DENIED when the API key has no access to converted rates or to one of the codes.
+    // Without access to the sources, detail is left out of each message.
     std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamIndexForexRateServiceResponseV1>> Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamIndexForexRateServiceRequestV1& request) {
       return std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamIndexForexRateServiceResponseV1>>(SubscribeRaw(context, request));
     }
@@ -2150,7 +2297,12 @@ class StreamIndexForexRateServiceV1 final {
     class async_interface {
      public:
       virtual ~async_interface() {}
-      // Subscribe
+      // Subscribe streams the publications of the selected converted rates, real time and fixings.
+      // Without an interval it streams live publications until the client cancels the call; with
+      // one it replays the stored publications of that period, then ends. Fails with
+      // FAILED_PRECONDITION when index_code is empty or names an unknown converted rate, and with
+      // PERMISSION_DENIED when the API key has no access to converted rates or to one of the codes.
+      // Without access to the sources, detail is left out of each message.
       virtual void Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamIndexForexRateServiceRequestV1* request, ::grpc::ClientReadReactor< ::kaikosdk::StreamIndexForexRateServiceResponseV1>* reactor) = 0;
     };
     typedef class async_interface experimental_async_interface;
@@ -2199,7 +2351,12 @@ class StreamIndexForexRateServiceV1 final {
    public:
     Service();
     virtual ~Service();
-    // Subscribe
+    // Subscribe streams the publications of the selected converted rates, real time and fixings.
+    // Without an interval it streams live publications until the client cancels the call; with
+    // one it replays the stored publications of that period, then ends. Fails with
+    // FAILED_PRECONDITION when index_code is empty or names an unknown converted rate, and with
+    // PERMISSION_DENIED when the API key has no access to converted rates or to one of the codes.
+    // Without access to the sources, detail is left out of each message.
     virtual ::grpc::Status Subscribe(::grpc::ServerContext* context, const ::kaikosdk::StreamIndexForexRateServiceRequestV1* request, ::grpc::ServerWriter< ::kaikosdk::StreamIndexForexRateServiceResponseV1>* writer);
   };
   template <class BaseClass>
@@ -2338,7 +2495,8 @@ class StreamIndexForexRateServiceV1 final {
   typedef WithSplitStreamingMethod_Subscribe<Service > StreamedService;
 };
 
-// Service for streaming derivatives instrument metrics V1
+// StreamDerivativesInstrumentMetricsServiceV1 streams live derivatives metrics (prices, open interest,
+// funding rates, greeks...), one message per metric value, for the instruments you select.
 class StreamDerivativesInstrumentMetricsServiceV1 final {
  public:
   static constexpr char const* service_full_name() {
@@ -2347,7 +2505,11 @@ class StreamDerivativesInstrumentMetricsServiceV1 final {
   class StubInterface {
    public:
     virtual ~StubInterface() {}
-    // Subscribe
+    // Subscribe streams the selected metric families on the selected instruments until the client
+    // cancels the call. It sends no history: only values published from the moment the call starts.
+    // Fails with PERMISSION_DENIED when the API key has no access to derivatives metrics or to a
+    // requested family, or the instrument criteria is empty, and with INVALID_ARGUMENT for an unknown
+    // commodity.
     std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamDerivativesInstrumentMetricsResponseV1>> Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamDerivativesInstrumentMetricsRequestV1& request) {
       return std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamDerivativesInstrumentMetricsResponseV1>>(SubscribeRaw(context, request));
     }
@@ -2360,7 +2522,11 @@ class StreamDerivativesInstrumentMetricsServiceV1 final {
     class async_interface {
      public:
       virtual ~async_interface() {}
-      // Subscribe
+      // Subscribe streams the selected metric families on the selected instruments until the client
+      // cancels the call. It sends no history: only values published from the moment the call starts.
+      // Fails with PERMISSION_DENIED when the API key has no access to derivatives metrics or to a
+      // requested family, or the instrument criteria is empty, and with INVALID_ARGUMENT for an unknown
+      // commodity.
       virtual void Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamDerivativesInstrumentMetricsRequestV1* request, ::grpc::ClientReadReactor< ::kaikosdk::StreamDerivativesInstrumentMetricsResponseV1>* reactor) = 0;
     };
     typedef class async_interface experimental_async_interface;
@@ -2409,7 +2575,11 @@ class StreamDerivativesInstrumentMetricsServiceV1 final {
    public:
     Service();
     virtual ~Service();
-    // Subscribe
+    // Subscribe streams the selected metric families on the selected instruments until the client
+    // cancels the call. It sends no history: only values published from the moment the call starts.
+    // Fails with PERMISSION_DENIED when the API key has no access to derivatives metrics or to a
+    // requested family, or the instrument criteria is empty, and with INVALID_ARGUMENT for an unknown
+    // commodity.
     virtual ::grpc::Status Subscribe(::grpc::ServerContext* context, const ::kaikosdk::StreamDerivativesInstrumentMetricsRequestV1* request, ::grpc::ServerWriter< ::kaikosdk::StreamDerivativesInstrumentMetricsResponseV1>* writer);
   };
   template <class BaseClass>
@@ -2548,7 +2718,8 @@ class StreamDerivativesInstrumentMetricsServiceV1 final {
   typedef WithSplitStreamingMethod_Subscribe<Service > StreamedService;
 };
 
-// Service for streaming IV SVI parameters V1
+// StreamIvSviParametersServiceV1 streams live implied volatility smiles as SVI jump-wings parameters,
+// one message per option expiry each time Kaiko computes them.
 class StreamIvSviParametersServiceV1 final {
  public:
   static constexpr char const* service_full_name() {
@@ -2557,7 +2728,11 @@ class StreamIvSviParametersServiceV1 final {
   class StubInterface {
    public:
     virtual ~StubInterface() {}
-    // Subscribe
+    // Subscribe streams the parameters of the selected base, quote and exchanges until the client
+    // cancels the call. It sends no history: only parameters computed from the moment the call starts.
+    // Fails with FAILED_PRECONDITION when the request matches none of the computed combinations (the
+    // message lists the valid ones), and with PERMISSION_DENIED when the API key has no access to IV SVI
+    // parameters.
     std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamIvSviParametersResponseV1>> Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamIvSviParametersRequestV1& request) {
       return std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamIvSviParametersResponseV1>>(SubscribeRaw(context, request));
     }
@@ -2570,7 +2745,11 @@ class StreamIvSviParametersServiceV1 final {
     class async_interface {
      public:
       virtual ~async_interface() {}
-      // Subscribe
+      // Subscribe streams the parameters of the selected base, quote and exchanges until the client
+      // cancels the call. It sends no history: only parameters computed from the moment the call starts.
+      // Fails with FAILED_PRECONDITION when the request matches none of the computed combinations (the
+      // message lists the valid ones), and with PERMISSION_DENIED when the API key has no access to IV SVI
+      // parameters.
       virtual void Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamIvSviParametersRequestV1* request, ::grpc::ClientReadReactor< ::kaikosdk::StreamIvSviParametersResponseV1>* reactor) = 0;
     };
     typedef class async_interface experimental_async_interface;
@@ -2619,7 +2798,11 @@ class StreamIvSviParametersServiceV1 final {
    public:
     Service();
     virtual ~Service();
-    // Subscribe
+    // Subscribe streams the parameters of the selected base, quote and exchanges until the client
+    // cancels the call. It sends no history: only parameters computed from the moment the call starts.
+    // Fails with FAILED_PRECONDITION when the request matches none of the computed combinations (the
+    // message lists the valid ones), and with PERMISSION_DENIED when the API key has no access to IV SVI
+    // parameters.
     virtual ::grpc::Status Subscribe(::grpc::ServerContext* context, const ::kaikosdk::StreamIvSviParametersRequestV1* request, ::grpc::ServerWriter< ::kaikosdk::StreamIvSviParametersResponseV1>* writer);
   };
   template <class BaseClass>
@@ -2758,7 +2941,8 @@ class StreamIvSviParametersServiceV1 final {
   typedef WithSplitStreamingMethod_Subscribe<Service > StreamedService;
 };
 
-// Service for streaming Exotic Indices V1
+// StreamExoticIndicesServiceV1 streams exotic index values, one message per published value, live or
+// replayed from history.
 class StreamExoticIndicesServiceV1 final {
  public:
   static constexpr char const* service_full_name() {
@@ -2767,7 +2951,13 @@ class StreamExoticIndicesServiceV1 final {
   class StubInterface {
    public:
     virtual ~StubInterface() {}
-    // Subscribe
+    // Subscribe streams the values of the selected indices. Without an interval it streams live values
+    // as they are published, until the client cancels the call; with one it replays the values of that
+    // period, then ends. The constituents' values (price.pairs) are sent only when the API key has access
+    // to index sources. Fails with FAILED_PRECONDITION when index_code is empty, names an unknown index,
+    // or asks for a publication the index does not have, and with PERMISSION_DENIED when the API key has
+    // no access to exotic indices, to one of the codes, or to a requested publication. An invalid
+    // interval fails the call with a message giving the reason.
     std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamExoticIndicesServiceResponseV1>> Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamExoticIndicesServiceRequestV1& request) {
       return std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamExoticIndicesServiceResponseV1>>(SubscribeRaw(context, request));
     }
@@ -2780,7 +2970,13 @@ class StreamExoticIndicesServiceV1 final {
     class async_interface {
      public:
       virtual ~async_interface() {}
-      // Subscribe
+      // Subscribe streams the values of the selected indices. Without an interval it streams live values
+      // as they are published, until the client cancels the call; with one it replays the values of that
+      // period, then ends. The constituents' values (price.pairs) are sent only when the API key has access
+      // to index sources. Fails with FAILED_PRECONDITION when index_code is empty, names an unknown index,
+      // or asks for a publication the index does not have, and with PERMISSION_DENIED when the API key has
+      // no access to exotic indices, to one of the codes, or to a requested publication. An invalid
+      // interval fails the call with a message giving the reason.
       virtual void Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamExoticIndicesServiceRequestV1* request, ::grpc::ClientReadReactor< ::kaikosdk::StreamExoticIndicesServiceResponseV1>* reactor) = 0;
     };
     typedef class async_interface experimental_async_interface;
@@ -2829,7 +3025,13 @@ class StreamExoticIndicesServiceV1 final {
    public:
     Service();
     virtual ~Service();
-    // Subscribe
+    // Subscribe streams the values of the selected indices. Without an interval it streams live values
+    // as they are published, until the client cancels the call; with one it replays the values of that
+    // period, then ends. The constituents' values (price.pairs) are sent only when the API key has access
+    // to index sources. Fails with FAILED_PRECONDITION when index_code is empty, names an unknown index,
+    // or asks for a publication the index does not have, and with PERMISSION_DENIED when the API key has
+    // no access to exotic indices, to one of the codes, or to a requested publication. An invalid
+    // interval fails the call with a message giving the reason.
     virtual ::grpc::Status Subscribe(::grpc::ServerContext* context, const ::kaikosdk::StreamExoticIndicesServiceRequestV1* request, ::grpc::ServerWriter< ::kaikosdk::StreamExoticIndicesServiceResponseV1>* writer);
   };
   template <class BaseClass>
@@ -2968,7 +3170,8 @@ class StreamExoticIndicesServiceV1 final {
   typedef WithSplitStreamingMethod_Subscribe<Service > StreamedService;
 };
 
-// Service for orderbookL2 V1.
+// StreamOrderbookL2ServiceV1 streams the live Level 2 order book of the instruments you select: a
+// snapshot of each book, then one message per change.
 class StreamOrderbookL2ServiceV1 final {
  public:
   static constexpr char const* service_full_name() {
@@ -2977,7 +3180,11 @@ class StreamOrderbookL2ServiceV1 final {
   class StubInterface {
    public:
     virtual ~StubInterface() {}
-    // Subscribe
+    // Subscribe streams the order book of the selected instruments until the client cancels the call.
+    // It sends no history: each instrument's first message is a SNAPSHOT of its current book, sent when
+    // the next snapshot is available, and every later message is an UPDATE to apply to it. Fails with
+    // PERMISSION_DENIED when the API key has no access to full order book data or the instrument
+    // criteria is empty.
     std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamOrderBookL2ResponseV1>> Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamOrderBookL2RequestV1& request) {
       return std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamOrderBookL2ResponseV1>>(SubscribeRaw(context, request));
     }
@@ -2990,7 +3197,11 @@ class StreamOrderbookL2ServiceV1 final {
     class async_interface {
      public:
       virtual ~async_interface() {}
-      // Subscribe
+      // Subscribe streams the order book of the selected instruments until the client cancels the call.
+      // It sends no history: each instrument's first message is a SNAPSHOT of its current book, sent when
+      // the next snapshot is available, and every later message is an UPDATE to apply to it. Fails with
+      // PERMISSION_DENIED when the API key has no access to full order book data or the instrument
+      // criteria is empty.
       virtual void Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamOrderBookL2RequestV1* request, ::grpc::ClientReadReactor< ::kaikosdk::StreamOrderBookL2ResponseV1>* reactor) = 0;
     };
     typedef class async_interface experimental_async_interface;
@@ -3039,7 +3250,11 @@ class StreamOrderbookL2ServiceV1 final {
    public:
     Service();
     virtual ~Service();
-    // Subscribe
+    // Subscribe streams the order book of the selected instruments until the client cancels the call.
+    // It sends no history: each instrument's first message is a SNAPSHOT of its current book, sent when
+    // the next snapshot is available, and every later message is an UPDATE to apply to it. Fails with
+    // PERMISSION_DENIED when the API key has no access to full order book data or the instrument
+    // criteria is empty.
     virtual ::grpc::Status Subscribe(::grpc::ServerContext* context, const ::kaikosdk::StreamOrderBookL2RequestV1* request, ::grpc::ServerWriter< ::kaikosdk::StreamOrderBookL2ResponseV1>* writer);
   };
   template <class BaseClass>
@@ -3178,7 +3393,8 @@ class StreamOrderbookL2ServiceV1 final {
   typedef WithSplitStreamingMethod_Subscribe<Service > StreamedService;
 };
 
-// Service for streaming aggregated state price V1
+// StreamAggregatedStatePriceServiceV1 streams the live price of DeFi assets aggregated from the
+// on-chain state of the DEX pools that trade them, about one message per asset per second.
 class StreamAggregatedStatePriceServiceV1 final {
  public:
   static constexpr char const* service_full_name() {
@@ -3187,7 +3403,9 @@ class StreamAggregatedStatePriceServiceV1 final {
   class StubInterface {
    public:
     virtual ~StubInterface() {}
-    // Subscribe
+    // Subscribe streams prices of the requested assets until the client cancels the call. It
+    // sends no history: only prices computed after the call starts. Fails with PERMISSION_DENIED
+    // when the API key has no access to aggregated state prices.
     std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamAggregatedStatePriceResponseV1>> Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamAggregatedStatePriceRequestV1& request) {
       return std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamAggregatedStatePriceResponseV1>>(SubscribeRaw(context, request));
     }
@@ -3200,7 +3418,9 @@ class StreamAggregatedStatePriceServiceV1 final {
     class async_interface {
      public:
       virtual ~async_interface() {}
-      // Subscribe
+      // Subscribe streams prices of the requested assets until the client cancels the call. It
+      // sends no history: only prices computed after the call starts. Fails with PERMISSION_DENIED
+      // when the API key has no access to aggregated state prices.
       virtual void Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamAggregatedStatePriceRequestV1* request, ::grpc::ClientReadReactor< ::kaikosdk::StreamAggregatedStatePriceResponseV1>* reactor) = 0;
     };
     typedef class async_interface experimental_async_interface;
@@ -3249,7 +3469,9 @@ class StreamAggregatedStatePriceServiceV1 final {
    public:
     Service();
     virtual ~Service();
-    // Subscribe
+    // Subscribe streams prices of the requested assets until the client cancels the call. It
+    // sends no history: only prices computed after the call starts. Fails with PERMISSION_DENIED
+    // when the API key has no access to aggregated state prices.
     virtual ::grpc::Status Subscribe(::grpc::ServerContext* context, const ::kaikosdk::StreamAggregatedStatePriceRequestV1* request, ::grpc::ServerWriter< ::kaikosdk::StreamAggregatedStatePriceResponseV1>* writer);
   };
   template <class BaseClass>
@@ -3388,7 +3610,8 @@ class StreamAggregatedStatePriceServiceV1 final {
   typedef WithSplitStreamingMethod_Subscribe<Service > StreamedService;
 };
 
-// Service for orderbookL2 V1 replay.
+// StreamOrderbookL2ReplayServiceV1 replays the Level 2 order book of the instruments you select over a
+// past time window of at most the last 48 hours, with the same messages as StreamOrderbookL2ServiceV1.
 class StreamOrderbookL2ReplayServiceV1 final {
  public:
   static constexpr char const* service_full_name() {
@@ -3397,7 +3620,13 @@ class StreamOrderbookL2ReplayServiceV1 final {
   class StubInterface {
    public:
     virtual ~StubInterface() {}
-    // Subscribe
+    // Subscribe replays the window in collection-time order (a very large instrument selection is
+    // replayed in several consecutive passes), then ends. Each instrument starts at its first SNAPSHOT
+    // in the window, followed by UPDATE messages; updates before that snapshot are not sent. Only the
+    // instruments with data in the first 30 minutes of the window are replayed. Fails with
+    // PERMISSION_DENIED when the API key has no access to full order book data or the instrument criteria
+    // is empty, and with INVALID_ARGUMENT when the interval is missing, reversed or starts more than
+    // 48 hours ago.
     std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamOrderBookL2ResponseV1>> Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamOrderBookL2ReplayRequestV1& request) {
       return std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamOrderBookL2ResponseV1>>(SubscribeRaw(context, request));
     }
@@ -3410,7 +3639,13 @@ class StreamOrderbookL2ReplayServiceV1 final {
     class async_interface {
      public:
       virtual ~async_interface() {}
-      // Subscribe
+      // Subscribe replays the window in collection-time order (a very large instrument selection is
+      // replayed in several consecutive passes), then ends. Each instrument starts at its first SNAPSHOT
+      // in the window, followed by UPDATE messages; updates before that snapshot are not sent. Only the
+      // instruments with data in the first 30 minutes of the window are replayed. Fails with
+      // PERMISSION_DENIED when the API key has no access to full order book data or the instrument criteria
+      // is empty, and with INVALID_ARGUMENT when the interval is missing, reversed or starts more than
+      // 48 hours ago.
       virtual void Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamOrderBookL2ReplayRequestV1* request, ::grpc::ClientReadReactor< ::kaikosdk::StreamOrderBookL2ResponseV1>* reactor) = 0;
     };
     typedef class async_interface experimental_async_interface;
@@ -3459,7 +3694,13 @@ class StreamOrderbookL2ReplayServiceV1 final {
    public:
     Service();
     virtual ~Service();
-    // Subscribe
+    // Subscribe replays the window in collection-time order (a very large instrument selection is
+    // replayed in several consecutive passes), then ends. Each instrument starts at its first SNAPSHOT
+    // in the window, followed by UPDATE messages; updates before that snapshot are not sent. Only the
+    // instruments with data in the first 30 minutes of the window are replayed. Fails with
+    // PERMISSION_DENIED when the API key has no access to full order book data or the instrument criteria
+    // is empty, and with INVALID_ARGUMENT when the interval is missing, reversed or starts more than
+    // 48 hours ago.
     virtual ::grpc::Status Subscribe(::grpc::ServerContext* context, const ::kaikosdk::StreamOrderBookL2ReplayRequestV1* request, ::grpc::ServerWriter< ::kaikosdk::StreamOrderBookL2ResponseV1>* writer);
   };
   template <class BaseClass>
@@ -3598,7 +3839,8 @@ class StreamOrderbookL2ReplayServiceV1 final {
   typedef WithSplitStreamingMethod_Subscribe<Service > StreamedService;
 };
 
-// Service for the consolidated (index aggregated) order book V1.
+// StreamIndexAggregatedOBServiceV1 streams the live consolidated order books behind order-book-based
+// index rates: one message per tick, each a whole book (SNAPSHOT).
 class StreamIndexAggregatedOBServiceV1 final {
  public:
   static constexpr char const* service_full_name() {
@@ -3607,7 +3849,12 @@ class StreamIndexAggregatedOBServiceV1 final {
   class StubInterface {
    public:
     virtual ~StubInterface() {}
-    // Subscribe
+    // Subscribe streams every tick of the selected feeds as it is published, until the client cancels
+    // the call. It sends no history: use StreamIndexAggregatedOBReplayServiceV1 for that. Consolidated
+    // order books need their own access, separate from order-book rates. Fails with INVALID_ARGUMENT
+    // when feed_names is empty or holds a malformed name, PERMISSION_DENIED when the API key has no
+    // access to consolidated order books or names a feed outside its access, and NOT_FOUND for an
+    // unknown feed.
     std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamIndexAggregatedOBResponseV1>> Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamIndexAggregatedOBRequestV1& request) {
       return std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamIndexAggregatedOBResponseV1>>(SubscribeRaw(context, request));
     }
@@ -3620,7 +3867,12 @@ class StreamIndexAggregatedOBServiceV1 final {
     class async_interface {
      public:
       virtual ~async_interface() {}
-      // Subscribe
+      // Subscribe streams every tick of the selected feeds as it is published, until the client cancels
+      // the call. It sends no history: use StreamIndexAggregatedOBReplayServiceV1 for that. Consolidated
+      // order books need their own access, separate from order-book rates. Fails with INVALID_ARGUMENT
+      // when feed_names is empty or holds a malformed name, PERMISSION_DENIED when the API key has no
+      // access to consolidated order books or names a feed outside its access, and NOT_FOUND for an
+      // unknown feed.
       virtual void Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamIndexAggregatedOBRequestV1* request, ::grpc::ClientReadReactor< ::kaikosdk::StreamIndexAggregatedOBResponseV1>* reactor) = 0;
     };
     typedef class async_interface experimental_async_interface;
@@ -3669,7 +3921,12 @@ class StreamIndexAggregatedOBServiceV1 final {
    public:
     Service();
     virtual ~Service();
-    // Subscribe
+    // Subscribe streams every tick of the selected feeds as it is published, until the client cancels
+    // the call. It sends no history: use StreamIndexAggregatedOBReplayServiceV1 for that. Consolidated
+    // order books need their own access, separate from order-book rates. Fails with INVALID_ARGUMENT
+    // when feed_names is empty or holds a malformed name, PERMISSION_DENIED when the API key has no
+    // access to consolidated order books or names a feed outside its access, and NOT_FOUND for an
+    // unknown feed.
     virtual ::grpc::Status Subscribe(::grpc::ServerContext* context, const ::kaikosdk::StreamIndexAggregatedOBRequestV1* request, ::grpc::ServerWriter< ::kaikosdk::StreamIndexAggregatedOBResponseV1>* writer);
   };
   template <class BaseClass>
@@ -3808,7 +4065,8 @@ class StreamIndexAggregatedOBServiceV1 final {
   typedef WithSplitStreamingMethod_Subscribe<Service > StreamedService;
 };
 
-// Service for the consolidated (index aggregated) order book V1 replay.
+// StreamIndexAggregatedOBReplayServiceV1 replays past consolidated order books, one message per tick:
+// a SNAPSHOT periodically and UPDATEs in between.
 class StreamIndexAggregatedOBReplayServiceV1 final {
  public:
   static constexpr char const* service_full_name() {
@@ -3817,7 +4075,15 @@ class StreamIndexAggregatedOBReplayServiceV1 final {
   class StubInterface {
    public:
     virtual ~StubInterface() {}
-    // Subscribe
+    // Subscribe sends the stored ticks of the selected feeds over the requested interval, then ends.
+    // Each feed starts at the SNAPSHOT preceding start_time, so the books can be rebuilt by applying
+    // the UPDATEs that follow in order. The interval can start at most 48 hours back (current limit). Fails
+    // with INVALID_ARGUMENT when feed_names is empty, holds a malformed name or is "*" for a key that
+    // may read every feed, or when the interval is missing, inverted or starts too far back;
+    // PERMISSION_DENIED when the API key has no access to consolidated order books or names a feed
+    // outside its access; NOT_FOUND for an unknown feed; FAILED_PRECONDITION when no SNAPSHOT before
+    // the interval is still stored; INTERNAL ("replay failed, please retry") when the history cannot
+    // be read.
     std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamIndexAggregatedOBResponseV1>> Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamIndexAggregatedOBReplayRequestV1& request) {
       return std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamIndexAggregatedOBResponseV1>>(SubscribeRaw(context, request));
     }
@@ -3830,7 +4096,15 @@ class StreamIndexAggregatedOBReplayServiceV1 final {
     class async_interface {
      public:
       virtual ~async_interface() {}
-      // Subscribe
+      // Subscribe sends the stored ticks of the selected feeds over the requested interval, then ends.
+      // Each feed starts at the SNAPSHOT preceding start_time, so the books can be rebuilt by applying
+      // the UPDATEs that follow in order. The interval can start at most 48 hours back (current limit). Fails
+      // with INVALID_ARGUMENT when feed_names is empty, holds a malformed name or is "*" for a key that
+      // may read every feed, or when the interval is missing, inverted or starts too far back;
+      // PERMISSION_DENIED when the API key has no access to consolidated order books or names a feed
+      // outside its access; NOT_FOUND for an unknown feed; FAILED_PRECONDITION when no SNAPSHOT before
+      // the interval is still stored; INTERNAL ("replay failed, please retry") when the history cannot
+      // be read.
       virtual void Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamIndexAggregatedOBReplayRequestV1* request, ::grpc::ClientReadReactor< ::kaikosdk::StreamIndexAggregatedOBResponseV1>* reactor) = 0;
     };
     typedef class async_interface experimental_async_interface;
@@ -3879,7 +4153,15 @@ class StreamIndexAggregatedOBReplayServiceV1 final {
    public:
     Service();
     virtual ~Service();
-    // Subscribe
+    // Subscribe sends the stored ticks of the selected feeds over the requested interval, then ends.
+    // Each feed starts at the SNAPSHOT preceding start_time, so the books can be rebuilt by applying
+    // the UPDATEs that follow in order. The interval can start at most 48 hours back (current limit). Fails
+    // with INVALID_ARGUMENT when feed_names is empty, holds a malformed name or is "*" for a key that
+    // may read every feed, or when the interval is missing, inverted or starts too far back;
+    // PERMISSION_DENIED when the API key has no access to consolidated order books or names a feed
+    // outside its access; NOT_FOUND for an unknown feed; FAILED_PRECONDITION when no SNAPSHOT before
+    // the interval is still stored; INTERNAL ("replay failed, please retry") when the history cannot
+    // be read.
     virtual ::grpc::Status Subscribe(::grpc::ServerContext* context, const ::kaikosdk::StreamIndexAggregatedOBReplayRequestV1* request, ::grpc::ServerWriter< ::kaikosdk::StreamIndexAggregatedOBResponseV1>* writer);
   };
   template <class BaseClass>
@@ -4018,7 +4300,7 @@ class StreamIndexAggregatedOBReplayServiceV1 final {
   typedef WithSplitStreamingMethod_Subscribe<Service > StreamedService;
 };
 
-// Service for the order book based index rate V1.
+// StreamIndexOBRateServiceV1 streams live order-book-based index rates, one message per fixing.
 class StreamIndexOBRateServiceV1 final {
  public:
   static constexpr char const* service_full_name() {
@@ -4027,7 +4309,12 @@ class StreamIndexOBRateServiceV1 final {
   class StubInterface {
    public:
     virtual ~StubInterface() {}
-    // Subscribe
+    // Subscribe streams every value of the selected rates as it is published, until the client cancels
+    // the call. It sends no history: use StreamIndexOBRateReplayServiceV1 for that. The calculation
+    // behind each value (detail) is sent only when the request sets detail. Order-book rates need their
+    // own access, separate from index_v1. Fails with INVALID_ARGUMENT when index_codes is empty or holds
+    // a malformed code, PERMISSION_DENIED when the API key has no access to order-book rates or names a
+    // code outside its access, and NOT_FOUND for an unknown index code.
     std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamIndexOBRateResponseV1>> Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamIndexOBRateRequestV1& request) {
       return std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamIndexOBRateResponseV1>>(SubscribeRaw(context, request));
     }
@@ -4040,7 +4327,12 @@ class StreamIndexOBRateServiceV1 final {
     class async_interface {
      public:
       virtual ~async_interface() {}
-      // Subscribe
+      // Subscribe streams every value of the selected rates as it is published, until the client cancels
+      // the call. It sends no history: use StreamIndexOBRateReplayServiceV1 for that. The calculation
+      // behind each value (detail) is sent only when the request sets detail. Order-book rates need their
+      // own access, separate from index_v1. Fails with INVALID_ARGUMENT when index_codes is empty or holds
+      // a malformed code, PERMISSION_DENIED when the API key has no access to order-book rates or names a
+      // code outside its access, and NOT_FOUND for an unknown index code.
       virtual void Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamIndexOBRateRequestV1* request, ::grpc::ClientReadReactor< ::kaikosdk::StreamIndexOBRateResponseV1>* reactor) = 0;
     };
     typedef class async_interface experimental_async_interface;
@@ -4089,7 +4381,12 @@ class StreamIndexOBRateServiceV1 final {
    public:
     Service();
     virtual ~Service();
-    // Subscribe
+    // Subscribe streams every value of the selected rates as it is published, until the client cancels
+    // the call. It sends no history: use StreamIndexOBRateReplayServiceV1 for that. The calculation
+    // behind each value (detail) is sent only when the request sets detail. Order-book rates need their
+    // own access, separate from index_v1. Fails with INVALID_ARGUMENT when index_codes is empty or holds
+    // a malformed code, PERMISSION_DENIED when the API key has no access to order-book rates or names a
+    // code outside its access, and NOT_FOUND for an unknown index code.
     virtual ::grpc::Status Subscribe(::grpc::ServerContext* context, const ::kaikosdk::StreamIndexOBRateRequestV1* request, ::grpc::ServerWriter< ::kaikosdk::StreamIndexOBRateResponseV1>* writer);
   };
   template <class BaseClass>
@@ -4228,7 +4525,7 @@ class StreamIndexOBRateServiceV1 final {
   typedef WithSplitStreamingMethod_Subscribe<Service > StreamedService;
 };
 
-// Service for the order book based index rate V1 replay.
+// StreamIndexOBRateReplayServiceV1 replays past order-book-based index rates, one message per fixing.
 class StreamIndexOBRateReplayServiceV1 final {
  public:
   static constexpr char const* service_full_name() {
@@ -4237,7 +4534,13 @@ class StreamIndexOBRateReplayServiceV1 final {
   class StubInterface {
    public:
     virtual ~StubInterface() {}
-    // Subscribe
+    // Subscribe sends the stored values of the selected rates over the requested interval, then ends.
+    // The interval can start at most 48 hours back (current limit). detail is sent only when the request sets
+    // it. Fails with INVALID_ARGUMENT when index_codes is empty, holds a malformed code or is "*" for a
+    // key that may read every code, or when the interval is missing, inverted or starts too far back;
+    // PERMISSION_DENIED when the API key has no access to order-book rates or names a code outside its
+    // access; NOT_FOUND for an unknown index code; INTERNAL ("replay failed, please retry") when the
+    // history cannot be read.
     std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamIndexOBRateResponseV1>> Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamIndexOBRateReplayRequestV1& request) {
       return std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamIndexOBRateResponseV1>>(SubscribeRaw(context, request));
     }
@@ -4250,7 +4553,13 @@ class StreamIndexOBRateReplayServiceV1 final {
     class async_interface {
      public:
       virtual ~async_interface() {}
-      // Subscribe
+      // Subscribe sends the stored values of the selected rates over the requested interval, then ends.
+      // The interval can start at most 48 hours back (current limit). detail is sent only when the request sets
+      // it. Fails with INVALID_ARGUMENT when index_codes is empty, holds a malformed code or is "*" for a
+      // key that may read every code, or when the interval is missing, inverted or starts too far back;
+      // PERMISSION_DENIED when the API key has no access to order-book rates or names a code outside its
+      // access; NOT_FOUND for an unknown index code; INTERNAL ("replay failed, please retry") when the
+      // history cannot be read.
       virtual void Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamIndexOBRateReplayRequestV1* request, ::grpc::ClientReadReactor< ::kaikosdk::StreamIndexOBRateResponseV1>* reactor) = 0;
     };
     typedef class async_interface experimental_async_interface;
@@ -4299,7 +4608,13 @@ class StreamIndexOBRateReplayServiceV1 final {
    public:
     Service();
     virtual ~Service();
-    // Subscribe
+    // Subscribe sends the stored values of the selected rates over the requested interval, then ends.
+    // The interval can start at most 48 hours back (current limit). detail is sent only when the request sets
+    // it. Fails with INVALID_ARGUMENT when index_codes is empty, holds a malformed code or is "*" for a
+    // key that may read every code, or when the interval is missing, inverted or starts too far back;
+    // PERMISSION_DENIED when the API key has no access to order-book rates or names a code outside its
+    // access; NOT_FOUND for an unknown index code; INTERNAL ("replay failed, please retry") when the
+    // history cannot be read.
     virtual ::grpc::Status Subscribe(::grpc::ServerContext* context, const ::kaikosdk::StreamIndexOBRateReplayRequestV1* request, ::grpc::ServerWriter< ::kaikosdk::StreamIndexOBRateResponseV1>* writer);
   };
   template <class BaseClass>
@@ -4438,7 +4753,8 @@ class StreamIndexOBRateReplayServiceV1 final {
   typedef WithSplitStreamingMethod_Subscribe<Service > StreamedService;
 };
 
-// Service for streaming Constant Duration Indices V1
+// StreamConstantDurationIndicesServiceV1 streams constant duration index values, one message per
+// published value, live or replayed from history.
 class StreamConstantDurationIndicesServiceV1 final {
  public:
   static constexpr char const* service_full_name() {
@@ -4447,7 +4763,12 @@ class StreamConstantDurationIndicesServiceV1 final {
   class StubInterface {
    public:
     virtual ~StubInterface() {}
-    // Subscribe
+    // Subscribe streams the values of the selected indices. Without an interval it streams live values
+    // as they are published, until the client cancels the call; with one it replays the values of that
+    // period, then ends. Fails with FAILED_PRECONDITION when index_code is empty, names an unknown index,
+    // or asks for a publication the index does not have, and with PERMISSION_DENIED when the API key has
+    // no access to constant duration indices, to one of the codes, or to a requested publication. An
+    // invalid interval fails the call with a message giving the reason.
     std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>> Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1& request) {
       return std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>>(SubscribeRaw(context, request));
     }
@@ -4460,7 +4781,12 @@ class StreamConstantDurationIndicesServiceV1 final {
     class async_interface {
      public:
       virtual ~async_interface() {}
-      // Subscribe
+      // Subscribe streams the values of the selected indices. Without an interval it streams live values
+      // as they are published, until the client cancels the call; with one it replays the values of that
+      // period, then ends. Fails with FAILED_PRECONDITION when index_code is empty, names an unknown index,
+      // or asks for a publication the index does not have, and with PERMISSION_DENIED when the API key has
+      // no access to constant duration indices, to one of the codes, or to a requested publication. An
+      // invalid interval fails the call with a message giving the reason.
       virtual void Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1* request, ::grpc::ClientReadReactor< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>* reactor) = 0;
     };
     typedef class async_interface experimental_async_interface;
@@ -4509,7 +4835,12 @@ class StreamConstantDurationIndicesServiceV1 final {
    public:
     Service();
     virtual ~Service();
-    // Subscribe
+    // Subscribe streams the values of the selected indices. Without an interval it streams live values
+    // as they are published, until the client cancels the call; with one it replays the values of that
+    // period, then ends. Fails with FAILED_PRECONDITION when index_code is empty, names an unknown index,
+    // or asks for a publication the index does not have, and with PERMISSION_DENIED when the API key has
+    // no access to constant duration indices, to one of the codes, or to a requested publication. An
+    // invalid interval fails the call with a message giving the reason.
     virtual ::grpc::Status Subscribe(::grpc::ServerContext* context, const ::kaikosdk::StreamConstantDurationIndicesServiceRequestV1* request, ::grpc::ServerWriter< ::kaikosdk::StreamConstantDurationIndicesServiceResponseV1>* writer);
   };
   template <class BaseClass>
@@ -4648,7 +4979,8 @@ class StreamConstantDurationIndicesServiceV1 final {
   typedef WithSplitStreamingMethod_Subscribe<Service > StreamedService;
 };
 
-// Service for streaming Composite Indices V1
+// StreamCompositeIndicesServiceV1 streams composite index values, one message per published value,
+// live or replayed from history.
 class StreamCompositeIndicesServiceV1 final {
  public:
   static constexpr char const* service_full_name() {
@@ -4657,7 +4989,12 @@ class StreamCompositeIndicesServiceV1 final {
   class StubInterface {
    public:
     virtual ~StubInterface() {}
-    // Subscribe
+    // Subscribe streams the values of the selected indices. Without an interval it streams live values
+    // as they are published, until the client cancels the call; with one it replays the values of that
+    // period, then ends. Fails with FAILED_PRECONDITION when index_code is empty, names an unknown index,
+    // or asks for a publication the index does not have, and with PERMISSION_DENIED when the API key has
+    // no access to composite indices, to one of the codes, or to a requested publication. An invalid
+    // interval fails the call with a message giving the reason.
     std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>> Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamCompositeIndicesServiceRequestV1& request) {
       return std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>>(SubscribeRaw(context, request));
     }
@@ -4670,7 +5007,12 @@ class StreamCompositeIndicesServiceV1 final {
     class async_interface {
      public:
       virtual ~async_interface() {}
-      // Subscribe
+      // Subscribe streams the values of the selected indices. Without an interval it streams live values
+      // as they are published, until the client cancels the call; with one it replays the values of that
+      // period, then ends. Fails with FAILED_PRECONDITION when index_code is empty, names an unknown index,
+      // or asks for a publication the index does not have, and with PERMISSION_DENIED when the API key has
+      // no access to composite indices, to one of the codes, or to a requested publication. An invalid
+      // interval fails the call with a message giving the reason.
       virtual void Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamCompositeIndicesServiceRequestV1* request, ::grpc::ClientReadReactor< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>* reactor) = 0;
     };
     typedef class async_interface experimental_async_interface;
@@ -4719,7 +5061,12 @@ class StreamCompositeIndicesServiceV1 final {
    public:
     Service();
     virtual ~Service();
-    // Subscribe
+    // Subscribe streams the values of the selected indices. Without an interval it streams live values
+    // as they are published, until the client cancels the call; with one it replays the values of that
+    // period, then ends. Fails with FAILED_PRECONDITION when index_code is empty, names an unknown index,
+    // or asks for a publication the index does not have, and with PERMISSION_DENIED when the API key has
+    // no access to composite indices, to one of the codes, or to a requested publication. An invalid
+    // interval fails the call with a message giving the reason.
     virtual ::grpc::Status Subscribe(::grpc::ServerContext* context, const ::kaikosdk::StreamCompositeIndicesServiceRequestV1* request, ::grpc::ServerWriter< ::kaikosdk::StreamCompositeIndicesServiceResponseV1>* writer);
   };
   template <class BaseClass>
@@ -4858,7 +5205,8 @@ class StreamCompositeIndicesServiceV1 final {
   typedef WithSplitStreamingMethod_Subscribe<Service > StreamedService;
 };
 
-// Service for streaming Staking Rates V1
+// StreamStakingRatesServiceV1 streams staking rates, one message per rate per publication, live
+// or replayed from Kaiko's history.
 class StreamStakingRatesServiceV1 final {
  public:
   static constexpr char const* service_full_name() {
@@ -4867,7 +5215,12 @@ class StreamStakingRatesServiceV1 final {
   class StubInterface {
    public:
     virtual ~StubInterface() {}
-    // Subscribe
+    // Subscribe streams the publications of the selected staking rates. Without an interval it
+    // streams live publications until the client cancels the call; with one it replays the stored
+    // publications of that period, then ends. Fails with FAILED_PRECONDITION when index_code is
+    // empty, names an unknown staking rate or a kind of publication it does not have, and with
+    // PERMISSION_DENIED when the API key has no access to staking rates, to one of the rates or
+    // to the requested kinds.
     std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamStakingRatesServiceResponseV1>> Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamStakingRatesServiceRequestV1& request) {
       return std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamStakingRatesServiceResponseV1>>(SubscribeRaw(context, request));
     }
@@ -4880,7 +5233,12 @@ class StreamStakingRatesServiceV1 final {
     class async_interface {
      public:
       virtual ~async_interface() {}
-      // Subscribe
+      // Subscribe streams the publications of the selected staking rates. Without an interval it
+      // streams live publications until the client cancels the call; with one it replays the stored
+      // publications of that period, then ends. Fails with FAILED_PRECONDITION when index_code is
+      // empty, names an unknown staking rate or a kind of publication it does not have, and with
+      // PERMISSION_DENIED when the API key has no access to staking rates, to one of the rates or
+      // to the requested kinds.
       virtual void Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamStakingRatesServiceRequestV1* request, ::grpc::ClientReadReactor< ::kaikosdk::StreamStakingRatesServiceResponseV1>* reactor) = 0;
     };
     typedef class async_interface experimental_async_interface;
@@ -4929,7 +5287,12 @@ class StreamStakingRatesServiceV1 final {
    public:
     Service();
     virtual ~Service();
-    // Subscribe
+    // Subscribe streams the publications of the selected staking rates. Without an interval it
+    // streams live publications until the client cancels the call; with one it replays the stored
+    // publications of that period, then ends. Fails with FAILED_PRECONDITION when index_code is
+    // empty, names an unknown staking rate or a kind of publication it does not have, and with
+    // PERMISSION_DENIED when the API key has no access to staking rates, to one of the rates or
+    // to the requested kinds.
     virtual ::grpc::Status Subscribe(::grpc::ServerContext* context, const ::kaikosdk::StreamStakingRatesServiceRequestV1* request, ::grpc::ServerWriter< ::kaikosdk::StreamStakingRatesServiceResponseV1>* writer);
   };
   template <class BaseClass>
@@ -5068,7 +5431,9 @@ class StreamStakingRatesServiceV1 final {
   typedef WithSplitStreamingMethod_Subscribe<Service > StreamedService;
 };
 
-// Service for streaming signed Pull Oracle V2 payloads (DataStandard.SignatureVerifierV1).
+// StreamCantonOracleServiceV2 streams Kaiko-signed oracle quotes for the Canton ledger, one message per price
+// update of each selected feed. Each message carries the payload, its signature and the verifier contract a
+// client submits on-ledger to verify the quote.
 class StreamCantonOracleServiceV2 final {
  public:
   static constexpr char const* service_full_name() {
@@ -5077,7 +5442,12 @@ class StreamCantonOracleServiceV2 final {
   class StubInterface {
    public:
     virtual ~StubInterface() {}
-    // Subscribe
+    // Subscribe streams a signed quote for every price update of the selected feeds on the selected network,
+    // until the client cancels the call. It sends no history and no heartbeat: only updates from the moment the
+    // call starts, and nothing while no feed updates. Fails with INVALID_ARGUMENT when network is not "mainnet"
+    // or "testnet", feeds is empty or too long, or a feed has an unknown category or an empty id; with
+    // PERMISSION_DENIED when the API key has no Canton oracle access (or no NAV oracle access, for "nav" feeds);
+    // with UNAVAILABLE when the network is not offered.
     std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamCantonOracleServiceResponseV2>> Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamCantonOracleServiceRequestV2& request) {
       return std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamCantonOracleServiceResponseV2>>(SubscribeRaw(context, request));
     }
@@ -5090,7 +5460,12 @@ class StreamCantonOracleServiceV2 final {
     class async_interface {
      public:
       virtual ~async_interface() {}
-      // Subscribe
+      // Subscribe streams a signed quote for every price update of the selected feeds on the selected network,
+      // until the client cancels the call. It sends no history and no heartbeat: only updates from the moment the
+      // call starts, and nothing while no feed updates. Fails with INVALID_ARGUMENT when network is not "mainnet"
+      // or "testnet", feeds is empty or too long, or a feed has an unknown category or an empty id; with
+      // PERMISSION_DENIED when the API key has no Canton oracle access (or no NAV oracle access, for "nav" feeds);
+      // with UNAVAILABLE when the network is not offered.
       virtual void Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamCantonOracleServiceRequestV2* request, ::grpc::ClientReadReactor< ::kaikosdk::StreamCantonOracleServiceResponseV2>* reactor) = 0;
     };
     typedef class async_interface experimental_async_interface;
@@ -5139,7 +5514,12 @@ class StreamCantonOracleServiceV2 final {
    public:
     Service();
     virtual ~Service();
-    // Subscribe
+    // Subscribe streams a signed quote for every price update of the selected feeds on the selected network,
+    // until the client cancels the call. It sends no history and no heartbeat: only updates from the moment the
+    // call starts, and nothing while no feed updates. Fails with INVALID_ARGUMENT when network is not "mainnet"
+    // or "testnet", feeds is empty or too long, or a feed has an unknown category or an empty id; with
+    // PERMISSION_DENIED when the API key has no Canton oracle access (or no NAV oracle access, for "nav" feeds);
+    // with UNAVAILABLE when the network is not offered.
     virtual ::grpc::Status Subscribe(::grpc::ServerContext* context, const ::kaikosdk::StreamCantonOracleServiceRequestV2* request, ::grpc::ServerWriter< ::kaikosdk::StreamCantonOracleServiceResponseV2>* writer);
   };
   template <class BaseClass>
@@ -5278,7 +5658,8 @@ class StreamCantonOracleServiceV2 final {
   typedef WithSplitStreamingMethod_Subscribe<Service > StreamedService;
 };
 
-// Service for streaming EVM pull-oracle EIP-712 signed prices V1
+// StreamEvmOracleServiceV1 streams Kaiko-signed prices for EVM blockchains, one message per price update of
+// each selected instrument, signed as EIP-712 typed data for the selected blockchain's oracle contract.
 class StreamEvmOracleServiceV1 final {
  public:
   static constexpr char const* service_full_name() {
@@ -5287,7 +5668,12 @@ class StreamEvmOracleServiceV1 final {
   class StubInterface {
    public:
     virtual ~StubInterface() {}
-    // Subscribe
+    // Subscribe streams a signed price for every price update of the selected instruments, until the client
+    // cancels the call. It sends no history and no heartbeat: only updates from the moment the call starts, and
+    // nothing while an instrument's market is closed, so enable gRPC keepalive to hold an idle stream open.
+    // Fails with INVALID_ARGUMENT when blockchain or instrument_ids is empty or instrument_ids is too long; with
+    // NOT_FOUND for an unknown blockchain or instrument; with PERMISSION_DENIED when the API key has no EVM oracle
+    // access or its grant does not cover the blockchain or an instrument.
     std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamEvmOracleServiceResponseV1>> Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamEvmOracleServiceRequestV1& request) {
       return std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamEvmOracleServiceResponseV1>>(SubscribeRaw(context, request));
     }
@@ -5300,7 +5686,12 @@ class StreamEvmOracleServiceV1 final {
     class async_interface {
      public:
       virtual ~async_interface() {}
-      // Subscribe
+      // Subscribe streams a signed price for every price update of the selected instruments, until the client
+      // cancels the call. It sends no history and no heartbeat: only updates from the moment the call starts, and
+      // nothing while an instrument's market is closed, so enable gRPC keepalive to hold an idle stream open.
+      // Fails with INVALID_ARGUMENT when blockchain or instrument_ids is empty or instrument_ids is too long; with
+      // NOT_FOUND for an unknown blockchain or instrument; with PERMISSION_DENIED when the API key has no EVM oracle
+      // access or its grant does not cover the blockchain or an instrument.
       virtual void Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamEvmOracleServiceRequestV1* request, ::grpc::ClientReadReactor< ::kaikosdk::StreamEvmOracleServiceResponseV1>* reactor) = 0;
     };
     typedef class async_interface experimental_async_interface;
@@ -5349,7 +5740,12 @@ class StreamEvmOracleServiceV1 final {
    public:
     Service();
     virtual ~Service();
-    // Subscribe
+    // Subscribe streams a signed price for every price update of the selected instruments, until the client
+    // cancels the call. It sends no history and no heartbeat: only updates from the moment the call starts, and
+    // nothing while an instrument's market is closed, so enable gRPC keepalive to hold an idle stream open.
+    // Fails with INVALID_ARGUMENT when blockchain or instrument_ids is empty or instrument_ids is too long; with
+    // NOT_FOUND for an unknown blockchain or instrument; with PERMISSION_DENIED when the API key has no EVM oracle
+    // access or its grant does not cover the blockchain or an instrument.
     virtual ::grpc::Status Subscribe(::grpc::ServerContext* context, const ::kaikosdk::StreamEvmOracleServiceRequestV1* request, ::grpc::ServerWriter< ::kaikosdk::StreamEvmOracleServiceResponseV1>* writer);
   };
   template <class BaseClass>
@@ -5488,7 +5884,8 @@ class StreamEvmOracleServiceV1 final {
   typedef WithSplitStreamingMethod_Subscribe<Service > StreamedService;
 };
 
-// Service for streaming liquidation events V1
+// StreamLiquidationEventsServiceV1 streams live forced liquidations on derivatives exchanges, one message
+// per liquidation, for the instruments you select.
 class StreamLiquidationEventsServiceV1 final {
  public:
   static constexpr char const* service_full_name() {
@@ -5497,7 +5894,10 @@ class StreamLiquidationEventsServiceV1 final {
   class StubInterface {
    public:
     virtual ~StubInterface() {}
-    // Subscribe
+    // Subscribe streams every liquidation on the selected instruments as it is reported, until the
+    // client cancels the call. It sends no history: only liquidations from the moment the call starts.
+    // Fails with PERMISSION_DENIED when the API key has no access to liquidation events or the
+    // instrument criteria is empty.
     std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamLiquidationEventsResponseV1>> Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamLiquidationEventsRequestV1& request) {
       return std::unique_ptr< ::grpc::ClientReaderInterface< ::kaikosdk::StreamLiquidationEventsResponseV1>>(SubscribeRaw(context, request));
     }
@@ -5510,7 +5910,10 @@ class StreamLiquidationEventsServiceV1 final {
     class async_interface {
      public:
       virtual ~async_interface() {}
-      // Subscribe
+      // Subscribe streams every liquidation on the selected instruments as it is reported, until the
+      // client cancels the call. It sends no history: only liquidations from the moment the call starts.
+      // Fails with PERMISSION_DENIED when the API key has no access to liquidation events or the
+      // instrument criteria is empty.
       virtual void Subscribe(::grpc::ClientContext* context, const ::kaikosdk::StreamLiquidationEventsRequestV1* request, ::grpc::ClientReadReactor< ::kaikosdk::StreamLiquidationEventsResponseV1>* reactor) = 0;
     };
     typedef class async_interface experimental_async_interface;
@@ -5559,7 +5962,10 @@ class StreamLiquidationEventsServiceV1 final {
    public:
     Service();
     virtual ~Service();
-    // Subscribe
+    // Subscribe streams every liquidation on the selected instruments as it is reported, until the
+    // client cancels the call. It sends no history: only liquidations from the moment the call starts.
+    // Fails with PERMISSION_DENIED when the API key has no access to liquidation events or the
+    // instrument criteria is empty.
     virtual ::grpc::Status Subscribe(::grpc::ServerContext* context, const ::kaikosdk::StreamLiquidationEventsRequestV1* request, ::grpc::ServerWriter< ::kaikosdk::StreamLiquidationEventsResponseV1>* writer);
   };
   template <class BaseClass>
